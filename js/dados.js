@@ -240,6 +240,33 @@ function removerOferta(id) {
   salvar();
 }
 
+// Cancela uma oferta pelo ID
+function cancelarOferta(id) {
+  const oferta = buscarOferta(id);
+
+  if (!oferta) {
+    throw new Error("Oferta não encontrada.");
+  }
+
+  oferta.status = "Cancelada";
+
+  salvar();
+}
+
+// Atualiza uma oferta pelo ID
+function editarOferta(id, ofertaAtualizada) {
+  const oferta = buscarOferta(id);
+
+  if (!oferta) {
+    throw new Error("Oferta não encontrada.");
+  }
+
+  // Atualiza os campos da oferta
+  Object.assign(oferta, ofertaAtualizada);
+
+  salvar();
+}
+
 // ==============================
 // SOLICITAÇÕES
 // ==============================
