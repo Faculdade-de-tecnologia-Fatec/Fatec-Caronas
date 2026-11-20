@@ -1,0 +1,373 @@
+
+const CHAVE_DADOS = 'fatec_caronas_dados';
+const CHAVE_ALUNO_ATUAL = 'fatec_caronas_aluno_atual';
+
+// Estrutura inicial com dados de exemplo
+function criarDadosIniciais() {
+  return {
+    alunos: [
+      {
+        ra: '2026001',
+        nome: 'Ana Silva',
+        curso: 'Desenvolvimento de Software Multiplataforma',
+        semestre: '1º semestre',
+        contato: 'ana@email.com'
+      },
+      {
+        ra: '2026002',
+        nome: 'Carlos Souza',
+        curso: 'Desenvolvimento de Software Multiplataforma',
+        semestre: '2º semestre',
+        contato: '11999990001'
+      },
+      {
+        ra: '2026003',
+        nome: 'Mariana Oliveira',
+        curso: 'Gestão Empresarial',
+        semestre: '3º semestre',
+        contato: 'mariana@email.com'
+      },
+      {
+        ra: '2026004',
+        nome: 'Pedro Santos',
+        curso: 'Desenvolvimento de Software Multiplataforma',
+        semestre: '4º semestre',
+        contato: '11999990002'
+      },
+      {
+        ra: '2026005',
+        nome: 'Juliana Costa',
+        curso: 'Gestão Empresarial',
+        semestre: '2º semestre',
+        contato: 'juliana@email.com'
+      }
+    ],
+
+    ofertas: [
+      {
+        id: 1,
+        raMotorista: '2026001',
+        sentido: 'Atibaia → Fatec',
+        regiao: 'Centro',
+        pontoEncontro: 'Praça da Matriz',
+        dias: 'Segunda a sexta',
+        horarios: '18:30',
+        vagas: 3,
+        combustivel: 'Dividido entre passageiros',
+        status: 'Ativa'
+      },
+      {
+        id: 2,
+        raMotorista: '2026002',
+        sentido: 'Bragança Paulista → Fatec',
+        regiao: 'Centro',
+        pontoEncontro: 'Terminal Rodoviário',
+        dias: 'Segunda, quarta e sexta',
+        horarios: '18:00',
+        vagas: 2,
+        combustivel: 'Dividido entre passageiros',
+        status: 'Ativa'
+      },
+      {
+        id: 3,
+        raMotorista: '2026004',
+        sentido: 'Piracaia → Atibaia',
+        regiao: 'Jardim Europa',
+        pontoEncontro: 'Entrada do bairro',
+        dias: 'Terça e quinta',
+        horarios: '17:45',
+        vagas: 3,
+        combustivel: 'Gratuito',
+        status: 'Ativa'
+      }
+    ],
+
+    solicitacoes: [
+      {
+        id: 1,
+        idOferta: 1,
+        raPassageiro: '2026002',
+        tipo: 'Fixa',
+        data: '2026-11-18',
+        status: 'Pendente'
+      },
+      {
+        id: 2,
+        idOferta: 1,
+        raPassageiro: '2026003',
+        tipo: 'Avulsa',
+        data: '2026-11-19',
+        status: 'Aceita'
+      },
+      {
+        id: 3,
+        idOferta: 2,
+        raPassageiro: '2026005',
+        tipo: 'Fixa',
+        data: '2026-11-18',
+        status: 'Recusada'
+      },
+      {
+        id: 4,
+        idOferta: 3,
+        raPassageiro: '2026001',
+        tipo: 'Avulsa',
+        data: '2026-11-17',
+        status: 'Cancelada'
+      }
+    ]
+  };
+}
+
+let dados = null;
+// Carrega os dados do localStorage
+function carregar() {
+  const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
+
+  if (dadosSalvos) {
+    try {
+      return JSON.parse(dadosSalvos);
+    } catch (erro) {
+      console.error('Erro ao ler os dados salvos:', erro);
+    }
+  }
+
+  const dadosIniciais = criarDadosIniciais();
+
+  dados = dadosIniciais;
+  salvar();
+
+  return dadosIniciais;
+}
+
+// Salva os dados no localStorage
+function salvar() {
+  localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
+}
+
+
+// Inicializa os dados do sistema
+dados = carregar();
+
+// ==============================
+// ALUNOS
+// ==============================
+
+// Lista todos os alunos
+function listarAlunos() {
+  return dados.alunos;
+}
+
+// Busca um aluno pelo RA
+function buscarAluno(ra) {
+  return dados.alunos.find(aluno => aluno.ra === String(ra));
+}
+
+// Adiciona um aluno
+function adicionarAluno(aluno) {
+  if (!aluno.ra || !aluno.nome) {
+    throw new Error('RA e nome são obrigatórios.');
+  }
+
+  if (buscarAluno(aluno.ra)) {
+    throw new Error('Já existe um aluno cadastrado com esse RA.');
+  }
+
+  dados.alunos.push({
+    ...aluno,
+    ra: String(aluno.ra)
+  });
+
+  salvar();
+}
+
+// Remove um aluno pelo RA
+function removerAluno(ra) {
+  dados.alunos = dados.alunos.filter(
+    aluno => aluno.ra !== String(ra)
+  );
+
+  salvar();
+}
+
+// ==============================
+// OFERTAS
+// ==============================
+
+// Lista todas as ofertas
+function listarOfertas() {
+  return dados.ofertas;
+}
+
+// Busca uma oferta pelo ID
+function buscarOferta(id) {
+  return dados.ofertas.find(
+    oferta => String(oferta.id) === String(id)
+  );
+}
+
+// Adiciona uma oferta
+function adicionarOferta(oferta) {
+  // RN11: somente aluno cadastrado pode publicar
+  if (!buscarAluno(oferta.raMotorista)) {
+    throw new Error('Somente alunos cadastrados podem publicar ofertas.');
+  }
+
+  if (!oferta.sentido || !oferta.regiao || !oferta.vagas) {
+    throw new Error('Preencha os dados obrigatórios da oferta.');
+  }
+
+  const novaOferta = {
+    ...oferta,
+    id: Date.now(),
+    vagas: Number(oferta.vagas),
+    status: oferta.status || 'Ativa'
+  };
+
+  dados.ofertas.push(novaOferta);
+
+  salvar();
+
+  return novaOferta;
+}
+
+// Remove uma oferta pelo ID
+function removerOferta(id) {
+  dados.ofertas = dados.ofertas.filter(
+    oferta => String(oferta.id) !== String(id)
+  );
+
+  salvar();
+}
+
+// ==============================
+// SOLICITAÇÕES
+// ==============================
+
+// Lista todas as solicitações
+function listarSolicitacoes() {
+  return dados.solicitacoes;
+}
+
+// Busca uma solicitação pelo ID
+function buscarSolicitacao(id) {
+  return dados.solicitacoes.find(
+    solicitacao => String(solicitacao.id) === String(id)
+  );
+}
+
+// Adiciona uma solicitação
+function adicionarSolicitacao(solicitacao) {
+  // RN11: somente aluno cadastrado pode solicitar
+  if (!buscarAluno(solicitacao.raPassageiro)) {
+    throw new Error('Somente alunos cadastrados podem solicitar caronas.');
+  }
+
+  const oferta = buscarOferta(solicitacao.idOferta);
+
+  if (!oferta || oferta.status !== 'Ativa') {
+    throw new Error('Oferta não encontrada ou indisponível.');
+  }
+
+  if (calcularVagasLivres(oferta.id) <= 0) {
+    throw new Error('Não existem vagas disponíveis nesta oferta.');
+  }
+
+  const novaSolicitacao = {
+    ...solicitacao,
+    id: Date.now(),
+    status: 'Pendente'
+  };
+
+  dados.solicitacoes.push(novaSolicitacao);
+
+  salvar();
+
+  return novaSolicitacao;
+}
+
+// Remove uma solicitação pelo ID
+function removerSolicitacao(id) {
+  dados.solicitacoes = dados.solicitacoes.filter(
+    solicitacao => String(solicitacao.id) !== String(id)
+  );
+
+  salvar();
+}
+
+// Atualiza o status de uma solicitação
+function atualizarStatusSolicitacao(id, novoStatus) {
+  const solicitacao = buscarSolicitacao(id);
+
+  if (!solicitacao) {
+    throw new Error('Solicitação não encontrada.');
+  }
+
+  const statusPermitidos = [
+    'Pendente',
+    'Aceita',
+    'Recusada',
+    'Cancelada'
+  ];
+
+  if (!statusPermitidos.includes(novoStatus)) {
+    throw new Error('Status inválido.');
+  }
+
+  if (novoStatus === 'Aceita') {
+    const oferta = buscarOferta(solicitacao.idOferta);
+
+    if (!oferta || calcularVagasLivres(oferta.id) <= 0) {
+      throw new Error('Não existem vagas disponíveis.');
+    }
+  }
+
+  solicitacao.status = novoStatus;
+
+  salvar();
+}
+
+// ==============================
+// REGRAS DE NEGÓCIO
+// ==============================
+
+// RN14: calcula vagas descontando solicitações aceitas
+function calcularVagasLivres(idOferta) {
+  const oferta = buscarOferta(idOferta);
+
+  if (!oferta) {
+    return 0;
+  }
+
+  const vagasOcupadas = dados.solicitacoes.filter(
+    solicitacao =>
+      String(solicitacao.idOferta) === String(idOferta) &&
+      solicitacao.status === 'Aceita'
+  ).length;
+
+  return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
+}
+
+// ==============================
+// ALUNO EM USO
+// ==============================
+
+// Seleciona o aluno que está utilizando o sistema
+function selecionarAlunoAtual(ra) {
+  if (!buscarAluno(ra)) {
+    throw new Error('Aluno não encontrado.');
+  }
+
+  localStorage.setItem(CHAVE_ALUNO_ATUAL, String(ra));
+}
+
+// Recupera o aluno atualmente selecionado
+function obterAlunoAtual() {
+  const ra = localStorage.getItem(CHAVE_ALUNO_ATUAL);
+
+  if (!ra) {
+    return null;
+  }
+
+  return buscarAluno(ra) || null;
+}
