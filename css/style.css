@@ -324,3 +324,191 @@ a {
     padding-bottom: calc(var(--espacamento-l) + 72px);
   }
 }
+
+
+
+/* ========================================
+   FORMULÁRIO — FATEC CARONAS
+======================================== */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.formulario__cabecalho {
+  margin-bottom: 8px;
+}
+
+.formulario__cabecalho h1 {
+  font-size: var(--texto-titulo-1);
+  margin-bottom: 8px;
+}
+
+.formulario__cabecalho p {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  line-height: 1.5;
+}
+
+.formulario__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.formulario__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formulario__campo--completo {
+  grid-column: 1 / -1;
+}
+
+.formulario__label {
+  font-size: var(--texto-legenda);
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.formulario__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-family: inherit;
+  font-size: var(--texto-legenda);
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+.formulario__input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+.formulario__input:hover {
+  border-color: var(--cor-texto-secundario);
+}
+
+.formulario__input:focus {
+  outline: none;
+  border-color: var(--cor-texto);
+  box-shadow: 0 0 0 3px rgba(31, 31, 31, 0.12);
+}
+
+.formulario__input--erro {
+  border-color: var(--cor-primaria);
+}
+
+.formulario__input--erro:focus {
+  box-shadow: 0 0 0 3px rgba(178, 0, 0, 0.12);
+}
+
+.formulario__input--sucesso {
+  border-color: var(--cor-sucesso);
+}
+
+.formulario__mensagem {
+  min-height: 16px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.formulario__mensagem--erro {
+  color: var(--cor-primaria);
+}
+
+.formulario__mensagem--sucesso {
+  color: var(--cor-sucesso);
+}
+
+.formulario__aviso {
+  padding: 16px;
+  border-radius: var(--raio);
+  background-color: var(--cor-neutro);
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  line-height: 1.5;
+}
+
+.formulario__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.formulario__botao {
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: var(--raio-pill);
+  font-family: inherit;
+  font-size: var(--texto-legenda);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicao),
+              border-color var(--transicao),
+              color var(--transicao);
+}
+
+.formulario__botao--primario {
+  border: 1px solid var(--cor-primaria);
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.formulario__botao--primario:hover {
+  background-color: var(--cor-primaria-escura);
+  border-color: var(--cor-primaria-escura);
+}
+
+.formulario__botao--secundario {
+  border: 1px solid var(--cor-primaria);
+  background-color: transparent;
+  color: var(--cor-primaria);
+}
+
+.formulario__botao--secundario:hover {
+  background-color: var(--cor-primaria-clara);
+}
+
+.formulario__botao:focus-visible {
+  outline: 3px solid var(--cor-texto);
+  outline-offset: 2px;
+}
+
+.formulario__botao:disabled {
+  border-color: var(--cor-neutro);
+  background-color: var(--cor-neutro);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .formulario__campos {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario__campo--completo {
+    grid-column: auto;
+  }
+
+  .formulario__acoes {
+    flex-direction: column-reverse;
+  }
+
+  .formulario__botao {
+    width: 100%;
+  }
+
+  .formulario__cabecalho h1 {
+    font-size: var(--texto-titulo-2);
+  }
+}

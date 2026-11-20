@@ -1,6 +1,5 @@
-const telas = {};
 
-function navegar(nomeTela) {
+function navegar(nomeTela, parametro = null) {
   const app = document.getElementById('app');
   const links = document.querySelectorAll('[data-tela]');
 
@@ -10,7 +9,12 @@ function navegar(nomeTela) {
 
   if (telas[nomeTela]) {
     app.innerHTML = '';
-    app.appendChild(telas[nomeTela]());
+
+    app.appendChild(
+      parametro !== null
+        ? telas[nomeTela](parametro)
+        : telas[nomeTela]()
+    );
   }
 }
 

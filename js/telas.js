@@ -1,5 +1,9 @@
 
 const telas = {
+  // ==============================
+  // INÍCIO
+  // ==============================
+
   inicio() {
     return criarTela(`
       <section class="cartao">
@@ -15,13 +19,21 @@ const telas = {
     `);
   },
 
+  // ==============================
+  // ALUNOS
+  // ==============================
+
   alunos() {
     const alunos = listarAlunos();
 
-    return criarTela(`
+    const elemento = criarTela(`
       <section class="cartao">
         <h1>Alunos cadastrados</h1>
         <p>Consulte os alunos registrados no sistema.</p>
+
+        <button type="button" class="botao" id="cadastrar-aluno">
+          Cadastrar aluno
+        </button>
 
         <div class="lista">
           ${alunos.length
@@ -32,6 +44,14 @@ const telas = {
                 <p><strong>Curso:</strong> ${escaparHTML(aluno.curso)}</p>
                 <p><strong>Semestre:</strong> ${escaparHTML(aluno.semestre)}</p>
                 <p><strong>Contato:</strong> ${escaparHTML(aluno.contato)}</p>
+
+                <button
+                  type="button"
+                  class="botao"
+                  data-editar="${escaparHTML(aluno.ra)}"
+                >
+                  Editar
+                </button>
               </article>
             `).join('')
             : '<p>Nenhum aluno cadastrado.</p>'
@@ -39,7 +59,270 @@ const telas = {
         </div>
       </section>
     `);
+
+    elemento.querySelector('#cadastrar-aluno')
+      .addEventListener('click', () => {
+        navegar('cadastroAluno');
+      });
+
+    elemento.querySelectorAll('[data-editar]').forEach(botao => {
+      botao.addEventListener('click', () => {
+        navegar('editarAluno', botao.dataset.editar);
+      });
+    });
+
+    return elemento;
   },
+
+  // ==============================
+  // CADASTRO E EDIÇÃO DE ALUNO
+  // ==============================
+
+  cadastroAluno() {
+    return telas.formularioAluno();
+  },
+
+  editarAluno(ra) {
+    return telas.formularioAluno(ra);
+  },
+
+  formularioAluno(raOriginal = null) {
+    const aluno = raOriginal ? buscarAluno(raOriginal) : null;
+
+    if (raOriginal && !aluno) {
+      const elemento = criarTela(`
+        <section class="cartao">
+          <h1>Aluno não encontrado</h1>
+          <p>Não foi possível localizar o aluno solicitado.</p>
+
+          <button type="button" class="botao" id="voltar-alunos">
+            Voltar
+          </button>
+        </section>
+      `);
+
+      elemento.querySelector('#voltar-alunos')
+        .addEventListener('click', () => {
+          navegar('alunos');
+        });
+
+      return elemento;
+    }
+
+    const elemento = criarTela(`
+      <section class="cartao formulario">
+
+        <header class="formulario__cabecalho">
+          <h1>${aluno ? 'Editar aluno' : 'Cadastrar aluno'}</h1>
+
+          <p>
+            ${aluno
+              ? 'Atualize suas informações cadastrais.'
+              : 'Preencha os campos abaixo para cadastrar um aluno no FATEC Caronas.'
+            }
+          </p>
+        </header>
+
+        <form id="formulario-aluno" novalidate>
+
+          <div class="formulario__campos">
+
+            <div class="formulario__campo formulario__campo--completo">
+              <label class="formulario__label" for="nome">
+                Nome completo
+              </label>
+
+              <input
+                class="formulario__input"
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite seu nome completo"
+                value="${escaparHTML(aluno?.nome || '')}"
+                required
+              >
+
+              <small class="formulario__mensagem" id="erro-nome"></small>
+            </div>
+
+            <div class="formulario__campo">
+              <label class="formulario__label" for="ra">
+                Registro Acadêmico (RA)
+              </label>
+
+              <input
+                class="formulario__input"
+                type="text"
+                id="ra"
+                name="ra"
+                placeholder="Digite seu RA"
+                value="${escaparHTML(aluno?.ra || '')}"
+                required
+              >
+
+              <small class="formulario__mensagem" id="erro-ra"></small>
+            </div>
+
+            <div class="formulario__campo">
+              <label class="formulario__label" for="curso">
+                Curso
+              </label>
+
+              <input
+                class="formulario__input"
+                type="text"
+                id="curso"
+                name="curso"
+                placeholder="Digite seu curso"
+                value="${escaparHTML(aluno?.curso || '')}"
+                required
+              >
+
+              <small class="formulario__mensagem" id="erro-curso"></small>
+            </div>
+
+            <div class="formulario__campo">
+              <label class="formulario__label" for="semestre">
+                Semestre
+              </label>
+
+              <input
+                class="formulario__input"
+                type="text"
+                id="semestre"
+                name="semestre"
+                placeholder="Ex.: 1º semestre"
+                value="${escaparHTML(aluno?.semestre || '')}"
+                required
+              >
+
+              <small class="formulario__mensagem" id="erro-semestre"></small>
+            </div>
+
+            <div class="formulario__campo">
+              <label class="formulario__label" for="contato">
+                Contato
+              </label>
+
+              <input
+                class="formulario__input"
+                type="text"
+                id="contato"
+                name="contato"
+                placeholder="Telefone ou WhatsApp"
+                value="${escaparHTML(aluno?.contato || '')}"
+                required
+              >
+
+              <small class="formulario__mensagem" id="erro-contato"></small>
+            </div>
+
+          </div>
+
+          <div class="formulario__aviso">
+            Todos os campos são obrigatórios. Confira seus dados antes de salvar.
+          </div>
+
+          <div class="formulario__acoes">
+
+            <button
+              type="button"
+              class="formulario__botao formulario__botao--secundario"
+              id="cancelar-aluno"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="formulario__botao formulario__botao--primario"
+            >
+              ${aluno ? 'Salvar alterações' : 'Cadastrar aluno'}
+            </button>
+
+          </div>
+
+        </form>
+      </section>
+    `);
+
+    const form = elemento.querySelector('#formulario-aluno');
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const dadosFormulario = {
+        nome: form.elements.namedItem('nome').value.trim(),
+        ra: form.elements.namedItem('ra').value.trim(),
+        curso: form.elements.namedItem('curso').value.trim(),
+        semestre: form.elements.namedItem('semestre').value.trim(),
+        contato: form.elements.namedItem('contato').value.trim()
+      };
+
+      const erros = validarAluno(dadosFormulario, raOriginal) || {};
+
+      const campos = [
+        'nome',
+        'ra',
+        'curso',
+        'semestre',
+        'contato'
+      ];
+
+      // Limpa os erros anteriores
+      campos.forEach(campo => {
+        const input = form.elements.namedItem(campo);
+        const mensagem = elemento.querySelector(`#erro-${campo}`);
+
+        input.classList.remove('formulario__input--erro');
+        mensagem.classList.remove('formulario__mensagem--erro');
+        mensagem.textContent = '';
+      });
+
+      // Exibe os erros de validação
+      campos.forEach(campo => {
+        const mensagemErro = erros[campo];
+
+        if (mensagemErro) {
+          const input = form.elements.namedItem(campo);
+          const mensagem = elemento.querySelector(`#erro-${campo}`);
+
+          input.classList.add('formulario__input--erro');
+          mensagem.classList.add('formulario__mensagem--erro');
+          mensagem.textContent = mensagemErro;
+        }
+      });
+
+      // Impede o envio se houver algum erro
+      if (Object.values(erros).some(Boolean)) {
+        return;
+      }
+
+      try {
+        if (aluno) {
+          editarAluno(raOriginal, dadosFormulario);
+        } else {
+          adicionarAluno(dadosFormulario);
+        }
+
+        navegar('alunos');
+
+      } catch (erro) {
+        alert(erro.message);
+      }
+    });
+
+    elemento.querySelector('#cancelar-aluno')
+      .addEventListener('click', () => {
+        navegar('alunos');
+      });
+
+    return elemento;
+  },
+
+  // ==============================
+  // OFERTAS
+  // ==============================
 
   ofertas() {
     const ofertas = listarOfertas();
@@ -76,6 +359,10 @@ const telas = {
     `);
   },
 
+  // ==============================
+  // SOLICITAÇÕES
+  // ==============================
+
   solicitacoes() {
     const solicitacoes = listarSolicitacoes();
 
@@ -108,6 +395,10 @@ const telas = {
     `);
   },
 
+  // ==============================
+  // MINHA CONTA
+  // ==============================
+
   conta() {
     const aluno = obterAlunoAtual();
 
@@ -128,6 +419,11 @@ const telas = {
     `);
   }
 };
+
+
+// ==============================
+// FUNÇÕES AUXILIARES
+// ==============================
 
 function criarTela(conteudo) {
   const elemento = document.createElement('div');
