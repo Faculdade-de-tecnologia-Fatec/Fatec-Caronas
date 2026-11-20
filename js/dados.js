@@ -149,6 +149,7 @@ function salvar() {
 // Inicializa os dados do sistema
 dados = carregar();
 
+
 // ==============================
 // ALUNOS
 // ==============================
@@ -160,25 +161,90 @@ function listarAlunos() {
 
 // Busca um aluno pelo RA
 function buscarAluno(ra) {
-  return dados.alunos.find(aluno => aluno.ra === String(ra));
+  return dados.alunos.find(
+    aluno => aluno.ra === String(ra)
+  );
+}
+
+// Valida os campos e verifica RA duplicado
+function validarAluno(dadosAluno, raOriginal = null) {
+  const erros = {};
+
+  const campos = ['nome', 'ra', 'curso', 'semestre', 'contato'];
+
+  campos.forEach(campo => {
+    if (!String(dadosAluno[campo] ?? '').trim()) {
+      erros[campo] = 'Este campo é obrigatório.';
+    }
+  });
+
+  const ra = String(dadosAluno.ra ?? '').trim();
+
+  const raDuplicado = dados.alunos.some(aluno =>
+    aluno.ra === ra && aluno.ra !== String(raOriginal)
+  );
+
+  if (ra && raDuplicado) {
+    erros.ra = 'Já existe um aluno cadastrado com esse RA.';
+  }
+
+  return erros;
 }
 
 // Adiciona um aluno
 function adicionarAluno(aluno) {
-  if (!aluno.ra || !aluno.nome) {
-    throw new Error('RA e nome são obrigatórios.');
+  const erros = validarAluno(aluno);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para cadastro.');
   }
 
-  if (buscarAluno(aluno.ra)) {
-    throw new Error('Já existe um aluno cadastrado com esse RA.');
+  const novoAluno = {
+    nome: aluno.nome.trim(),
+    ra: String(aluno.ra).trim(),
+    curso: aluno.curso.trim(),
+    semestre: aluno.semestre.trim(),
+    contato: aluno.contato.trim()
+  };
+
+  dados.alunos.push(novoAluno);
+  salvar();
+
+  return novoAluno;
+}
+
+// Edita um aluno existente
+function editarAluno(raOriginal, novosDados) {
+  const aluno = buscarAluno(raOriginal);
+
+  if (!aluno) {
+    throw new Error('Aluno não encontrado.');
   }
 
-  dados.alunos.push({
-    ...aluno,
-    ra: String(aluno.ra)
-  });
+  const erros = validarAluno(novosDados, raOriginal);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para edição.');
+  }
+
+  const raAntigo = aluno.ra;
+
+  aluno.nome = novosDados.nome.trim();
+  aluno.ra = String(novosDados.ra).trim();
+  aluno.curso = novosDados.curso.trim();
+  aluno.semestre = novosDados.semestre.trim();
+  aluno.contato = novosDados.contato.trim();
+
+  // Atualiza o aluno selecionado, caso o RA tenha mudado
+  if (
+    localStorage.getItem(CHAVE_ALUNO_ATUAL) === raAntigo
+  ) {
+    localStorage.setItem(CHAVE_ALUNO_ATUAL, aluno.ra);
+  }
 
   salvar();
+
+  return aluno;
 }
 
 // Remove um aluno pelo RA
@@ -188,186 +254,4 @@ function removerAluno(ra) {
   );
 
   salvar();
-}
-
-// ==============================
-// OFERTAS
-// ==============================
-
-// Lista todas as ofertas
-function listarOfertas() {
-  return dados.ofertas;
-}
-
-// Busca uma oferta pelo ID
-function buscarOferta(id) {
-  return dados.ofertas.find(
-    oferta => String(oferta.id) === String(id)
-  );
-}
-
-// Adiciona uma oferta
-function adicionarOferta(oferta) {
-  // RN11: somente aluno cadastrado pode publicar
-  if (!buscarAluno(oferta.raMotorista)) {
-    throw new Error('Somente alunos cadastrados podem publicar ofertas.');
-  }
-
-  if (!oferta.sentido || !oferta.regiao || !oferta.vagas) {
-    throw new Error('Preencha os dados obrigatórios da oferta.');
-  }
-
-  const novaOferta = {
-    ...oferta,
-    id: Date.now(),
-    vagas: Number(oferta.vagas),
-    status: oferta.status || 'Ativa'
-  };
-
-  dados.ofertas.push(novaOferta);
-
-  salvar();
-
-  return novaOferta;
-}
-
-// Remove uma oferta pelo ID
-function removerOferta(id) {
-  dados.ofertas = dados.ofertas.filter(
-    oferta => String(oferta.id) !== String(id)
-  );
-
-  salvar();
-}
-
-// ==============================
-// SOLICITAÇÕES
-// ==============================
-
-// Lista todas as solicitações
-function listarSolicitacoes() {
-  return dados.solicitacoes;
-}
-
-// Busca uma solicitação pelo ID
-function buscarSolicitacao(id) {
-  return dados.solicitacoes.find(
-    solicitacao => String(solicitacao.id) === String(id)
-  );
-}
-
-// Adiciona uma solicitação
-function adicionarSolicitacao(solicitacao) {
-  // RN11: somente aluno cadastrado pode solicitar
-  if (!buscarAluno(solicitacao.raPassageiro)) {
-    throw new Error('Somente alunos cadastrados podem solicitar caronas.');
-  }
-
-  const oferta = buscarOferta(solicitacao.idOferta);
-
-  if (!oferta || oferta.status !== 'Ativa') {
-    throw new Error('Oferta não encontrada ou indisponível.');
-  }
-
-  if (calcularVagasLivres(oferta.id) <= 0) {
-    throw new Error('Não existem vagas disponíveis nesta oferta.');
-  }
-
-  const novaSolicitacao = {
-    ...solicitacao,
-    id: Date.now(),
-    status: 'Pendente'
-  };
-
-  dados.solicitacoes.push(novaSolicitacao);
-
-  salvar();
-
-  return novaSolicitacao;
-}
-
-// Remove uma solicitação pelo ID
-function removerSolicitacao(id) {
-  dados.solicitacoes = dados.solicitacoes.filter(
-    solicitacao => String(solicitacao.id) !== String(id)
-  );
-
-  salvar();
-}
-
-// Atualiza o status de uma solicitação
-function atualizarStatusSolicitacao(id, novoStatus) {
-  const solicitacao = buscarSolicitacao(id);
-
-  if (!solicitacao) {
-    throw new Error('Solicitação não encontrada.');
-  }
-
-  const statusPermitidos = [
-    'Pendente',
-    'Aceita',
-    'Recusada',
-    'Cancelada'
-  ];
-
-  if (!statusPermitidos.includes(novoStatus)) {
-    throw new Error('Status inválido.');
-  }
-
-  if (novoStatus === 'Aceita') {
-    const oferta = buscarOferta(solicitacao.idOferta);
-
-    if (!oferta || calcularVagasLivres(oferta.id) <= 0) {
-      throw new Error('Não existem vagas disponíveis.');
-    }
-  }
-
-  solicitacao.status = novoStatus;
-
-  salvar();
-}
-
-// ==============================
-// REGRAS DE NEGÓCIO
-// ==============================
-
-// RN14: calcula vagas descontando solicitações aceitas
-function calcularVagasLivres(idOferta) {
-  const oferta = buscarOferta(idOferta);
-
-  if (!oferta) {
-    return 0;
-  }
-
-  const vagasOcupadas = dados.solicitacoes.filter(
-    solicitacao =>
-      String(solicitacao.idOferta) === String(idOferta) &&
-      solicitacao.status === 'Aceita'
-  ).length;
-
-  return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
-}
-
-// ==============================
-// ALUNO EM USO
-// ==============================
-
-// Seleciona o aluno que está utilizando o sistema
-function selecionarAlunoAtual(ra) {
-  if (!buscarAluno(ra)) {
-    throw new Error('Aluno não encontrado.');
-  }
-
-  localStorage.setItem(CHAVE_ALUNO_ATUAL, String(ra));
-}
-
-// Recupera o aluno atualmente selecionado
-function obterAlunoAtual() {
-  const ra = localStorage.getItem(CHAVE_ALUNO_ATUAL);
-
-  if (!ra) {
-    return null;
-  }
-
-  return buscarAluno(ra) || null;
 }
