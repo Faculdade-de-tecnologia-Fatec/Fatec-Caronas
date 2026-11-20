@@ -206,6 +206,22 @@ function buscarOferta(id) {
   );
 }
 
+//Filtra ofertas por sentido e região
+function filtrarOfertas(sentido, regiao) {
+  return dados.ofertas.filter((oferta) => {
+    const sentidoMatch = sentido ? oferta.sentido === sentido : true;
+    const regiaoMatch = regiao ? oferta.regiao === regiao : true;
+    return sentidoMatch && regiaoMatch;
+  });
+}
+
+// Filtra ofertas por RA do motorista
+function filtrarOfertasPorMotorista(raMotorista) {
+  return dados.ofertas.filter(
+    (oferta) => String(oferta.raMotorista) === String(raMotorista),
+  );
+}
+
 // Adiciona uma oferta
 function adicionarOferta(oferta) {
   // RN11: somente aluno cadastrado pode publicar
