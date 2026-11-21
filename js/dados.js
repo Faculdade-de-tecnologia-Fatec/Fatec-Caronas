@@ -2,7 +2,6 @@
 const CHAVE_DADOS = 'fatec_caronas_dados';
 const CHAVE_ALUNO_ATUAL = 'fatec_caronas_aluno_atual';
 
-// Estrutura inicial com dados de exemplo
 function criarDadosIniciais() {
   return {
     alunos: [
@@ -11,35 +10,35 @@ function criarDadosIniciais() {
         nome: 'Ana Silva',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '1º semestre',
-        contato: 'ana@email.com'
+        contato: 'ana.silva@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026002',
         nome: 'Carlos Souza',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '2º semestre',
-        contato: '11999990001'
+        contato: 'carlos.souza@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026003',
         nome: 'Mariana Oliveira',
         curso: 'Gestão Empresarial',
         semestre: '3º semestre',
-        contato: 'mariana@email.com'
+        contato: 'mariana.oliveira@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026004',
         nome: 'Pedro Santos',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '4º semestre',
-        contato: '11999990002'
+        contato: 'pedro.santos@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026005',
         nome: 'Juliana Costa',
         curso: 'Gestão Empresarial',
         semestre: '2º semestre',
-        contato: 'juliana@email.com'
+        contato: 'juliana.costa@alunos.cps.sp.gv.br'
       }
     ],
 
@@ -120,7 +119,6 @@ function criarDadosIniciais() {
 }
 
 let dados = null;
-// Carrega os dados do localStorage
 function carregar() {
   const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
 
@@ -140,33 +138,22 @@ function carregar() {
   return dadosIniciais;
 }
 
-// Salva os dados no localStorage
 function salvar() {
   localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
 }
 
-
-// Inicializa os dados do sistema
 dados = carregar();
 
-
-// ==============================
-// ALUNOS
-// ==============================
-
-// Lista todos os alunos
 function listarAlunos() {
   return dados.alunos;
 }
 
-// Busca um aluno pelo RA
 function buscarAluno(ra) {
   return dados.alunos.find(
     aluno => aluno.ra === String(ra)
   );
 }
 
-// Valida os campos e verifica RA duplicado
 function validarAluno(dadosAluno, raOriginal = null) {
   const erros = {};
 
@@ -191,7 +178,6 @@ function validarAluno(dadosAluno, raOriginal = null) {
   return erros;
 }
 
-// Adiciona um aluno
 function adicionarAluno(aluno) {
   const erros = validarAluno(aluno);
 
@@ -213,7 +199,6 @@ function adicionarAluno(aluno) {
   return novoAluno;
 }
 
-// Edita um aluno existente
 function editarAluno(raOriginal, novosDados) {
   const aluno = buscarAluno(raOriginal);
 
@@ -235,7 +220,6 @@ function editarAluno(raOriginal, novosDados) {
   aluno.semestre = novosDados.semestre.trim();
   aluno.contato = novosDados.contato.trim();
 
-  // Atualiza o aluno selecionado, caso o RA tenha mudado
   if (
     localStorage.getItem(CHAVE_ALUNO_ATUAL) === raAntigo
   ) {
@@ -247,7 +231,6 @@ function editarAluno(raOriginal, novosDados) {
   return aluno;
 }
 
-// Remove um aluno pelo RA
 function removerAluno(ra) {
   dados.alunos = dados.alunos.filter(
     aluno => aluno.ra !== String(ra)
