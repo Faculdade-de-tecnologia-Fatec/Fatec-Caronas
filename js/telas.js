@@ -26,61 +26,6 @@ const telas = {
   },
 
   // ==============================
-  // ALUNOS
-  // ==============================
-
-  alunos() {
-    const alunos = listarAlunos();
-
-    const elemento = criarTela(`
-      <section class="cartao">
-        <h1>Alunos cadastrados</h1>
-        <p>Consulte os alunos registrados no sistema.</p>
-
-        <button type="button" class="botao" id="cadastrar-aluno">
-          Cadastrar aluno
-        </button>
-
-        <div class="lista">
-          ${alunos.length
-            ? alunos.map(aluno => `
-              <article class="cartao">
-                <h3>${escaparHTML(aluno.nome)}</h3>
-                <p><strong>RA:</strong> ${escaparHTML(aluno.ra)}</p>
-                <p><strong>Curso:</strong> ${escaparHTML(aluno.curso)}</p>
-                <p><strong>Semestre:</strong> ${escaparHTML(aluno.semestre)}</p>
-                <p><strong>Contato:</strong> ${escaparHTML(aluno.contato)}</p>
-
-                <button
-                  type="button"
-                  class="botao"
-                  data-editar="${escaparHTML(aluno.ra)}"
-                >
-                  Editar
-                </button>
-              </article>
-            `).join('')
-            : '<p>Nenhum aluno cadastrado.</p>'
-          }
-        </div>
-      </section>
-    `);
-
-    elemento.querySelector('#cadastrar-aluno')
-      .addEventListener('click', () => {
-        navegar('cadastroAluno');
-      });
-
-    elemento.querySelectorAll('[data-editar]').forEach(botao => {
-      botao.addEventListener('click', () => {
-        navegar('editarAluno', botao.dataset.editar);
-      });
-    });
-
-    return elemento;
-  },
-
-  // ==============================
   // CADASTRO E EDIÇÃO DE ALUNO
   // ==============================
 
@@ -118,7 +63,7 @@ const telas = {
     const elemento = criarTela(`
       <section class="cartao formulario">
 
-        <header class="formulario__cabecalho">
+        <header class="formulario_cabecalho">
           <h1>${aluno ? 'Editar aluno' : 'Cadastrar aluno'}</h1>
 
           <p>
@@ -131,15 +76,15 @@ const telas = {
 
         <form id="formulario-aluno" novalidate>
 
-          <div class="formulario__campos">
+          <div class="formulario_campos">
 
-            <div class="formulario__campo formulario__campo--completo">
-              <label class="formulario__label" for="nome">
+            <div class="formulario_campo formulario_campo--completo">
+              <label class="formulario_label" for="nome">
                 Nome completo
               </label>
 
               <input
-                class="formulario__input"
+                class="formulario_input"
                 type="text"
                 id="nome"
                 name="nome"
@@ -148,16 +93,16 @@ const telas = {
                 required
               >
 
-              <small class="formulario__mensagem" id="erro-nome"></small>
+              <small class="formulario_mensagem" id="erro-nome"></small>
             </div>
 
-            <div class="formulario__campo">
-              <label class="formulario__label" for="ra">
+            <div class="formulario_campo">
+              <label class="formulario_label" for="ra">
                 Registro Acadêmico (RA)
               </label>
 
               <input
-                class="formulario__input"
+                class="formulario_input"
                 type="text"
                 id="ra"
                 name="ra"
@@ -166,16 +111,16 @@ const telas = {
                 required
               >
 
-              <small class="formulario__mensagem" id="erro-ra"></small>
+              <small class="formulario_mensagem" id="erro-ra"></small>
             </div>
 
-            <div class="formulario__campo">
-              <label class="formulario__label" for="curso">
+            <div class="formulario_campo">
+              <label class="formulario_label" for="curso">
                 Curso
               </label>
 
               <input
-                class="formulario__input"
+                class="formulario_input"
                 type="text"
                 id="curso"
                 name="curso"
@@ -184,16 +129,16 @@ const telas = {
                 required
               >
 
-              <small class="formulario__mensagem" id="erro-curso"></small>
+              <small class="formulario_mensagem" id="erro-curso"></small>
             </div>
 
-            <div class="formulario__campo">
-              <label class="formulario__label" for="semestre">
+            <div class="formulario_campo">
+              <label class="formulario_label" for="semestre">
                 Semestre
               </label>
 
               <input
-                class="formulario__input"
+                class="formulario_input"
                 type="text"
                 id="semestre"
                 name="semestre"
@@ -202,16 +147,16 @@ const telas = {
                 required
               >
 
-              <small class="formulario__mensagem" id="erro-semestre"></small>
+              <small class="formulario_mensagem" id="erro-semestre"></small>
             </div>
 
-            <div class="formulario__campo">
-              <label class="formulario__label" for="contato">
+            <div class="formulario_campo">
+              <label class="formulario_label" for="contato">
                 Contato
               </label>
 
               <input
-                class="formulario__input"
+                class="formulario_input"
                 type="text"
                 id="contato"
                 name="contato"
@@ -220,20 +165,20 @@ const telas = {
                 required
               >
 
-              <small class="formulario__mensagem" id="erro-contato"></small>
+              <small class="formulario_mensagem" id="erro-contato"></small>
             </div>
 
           </div>
 
-          <div class="formulario__aviso">
+          <div class="formulario_aviso">
             Todos os campos são obrigatórios. Confira seus dados antes de salvar.
           </div>
 
-          <div class="formulario__acoes">
+          <div class="formulario_acoes">
 
             <button
               type="button"
-              class="formulario__botao formulario__botao--secundario"
+              class="formulario_botao formulario_botao--secundario"
               id="cancelar-aluno"
             >
               Cancelar
@@ -241,7 +186,7 @@ const telas = {
 
             <button
               type="submit"
-              class="formulario__botao formulario__botao--primario"
+              class="formulario_botao formulario_botao--primario"
             >
               ${aluno ? 'Salvar alterações' : 'Cadastrar aluno'}
             </button>
@@ -275,17 +220,15 @@ const telas = {
         'contato'
       ];
 
-      // Limpa os erros anteriores
       campos.forEach(campo => {
         const input = form.elements.namedItem(campo);
         const mensagem = elemento.querySelector(`#erro-${campo}`);
 
-        input.classList.remove('formulario__input--erro');
-        mensagem.classList.remove('formulario__mensagem--erro');
+        input.classList.remove('formulario_input--erro');
+        mensagem.classList.remove('formulario_mensagem--erro');
         mensagem.textContent = '';
       });
 
-      // Exibe os erros de validação
       campos.forEach(campo => {
         const mensagemErro = erros[campo];
 
@@ -293,13 +236,12 @@ const telas = {
           const input = form.elements.namedItem(campo);
           const mensagem = elemento.querySelector(`#erro-${campo}`);
 
-          input.classList.add('formulario__input--erro');
-          mensagem.classList.add('formulario__mensagem--erro');
+          input.classList.add('formulario_input--erro');
+          mensagem.classList.add('formulario_mensagem--erro');
           mensagem.textContent = mensagemErro;
         }
       });
 
-      // Impede o envio se houver algum erro
       if (Object.values(erros).some(Boolean)) {
         return;
       }
