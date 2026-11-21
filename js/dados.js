@@ -120,6 +120,7 @@ function criarDadosIniciais() {
 }
 
 let dados = null;
+
 // Carrega os dados do localStorage
 function carregar() {
   const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
@@ -144,7 +145,6 @@ function carregar() {
 function salvar() {
   localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
 }
-
 
 // Inicializa os dados do sistema
 dados = carregar();
@@ -254,4 +254,273 @@ function removerAluno(ra) {
   );
 
   salvar();
+}
+
+// ==============================
+// OFERTAS
+// ==============================
+
+// Lista todas as ofertas
+function listarOfertas() {
+  return dados.ofertas;
+}
+
+// Busca uma oferta pelo ID
+function buscarOferta(id) {
+  return dados.ofertas.find(
+    oferta => String(oferta.id) === String(id)
+  );
+}
+
+// Valida os dados da oferta
+function validarOferta(dadosOferta) {
+  const erros = [];
+
+  if (!dadosOferta.sentido) {
+    erros.push({
+      campo: 'sentido',
+      mensagem: 'Selecione o sentido da carona.'
+    });
+  }
+
+  if (!dadosOferta.regiao) {
+    erros.push({
+      campo: 'regiao',
+      mensagem: 'Selecione uma região.'
+    });
+  }
+
+  if (!dadosOferta.pontoEncontro ||
+      !dadosOferta.pontoEncontro.trim()) {
+    erros.push({
+      campo: 'pontoEncontro',
+      mensagem: 'Informe o ponto aproximado de encontro.'
+    });
+  }
+
+  if (!dadosOferta.dias ||
+      (Array.isArray(dadosOferta.dias) &&
+       dadosOferta.dias.length === 0)) {
+    erros.push({
+      campo: 'dias',
+      mensagem: 'Selecione pelo menos um dia da semana.'
+    });
+  }
+
+  if (!dadosOferta.horarios) {
+    erros.push({
+      campo: 'horarios',
+      mensagem: 'Selecione um horário.'
+    });
+  }
+
+  if (
+    dadosOferta.vagas === '' ||
+    dadosOferta.vagas === null ||
+    dadosOferta.vagas === undefined ||
+    Number(dadosOferta.vagas) <= 0
+  ) {
+    erros.push({
+      campo: 'vagas',
+      mensagem: 'A quantidade de vagas deve ser maior que zero.'
+    });
+  }
+
+  if (!dadosOferta.combustivel) {
+    erros.push({
+      campo: 'combustivel',
+      mensagem: 'Selecione uma opção de combustível.'
+    });
+  }
+
+  return erros;
+}
+
+// Adiciona uma oferta
+function adicionarOferta(oferta) {
+  // RN11: somente aluno cadastrado pode publicar.
+  if (!buscarAluno(oferta.raMotorista)) {
+    throw new Error('Somente alunos cadastrados podem publicar ofertas.');
+  }
+
+  // Verifica os campos obrigatórios.
+  if (
+    !oferta.sentido ||
+    !oferta.regiao ||
+    !oferta.pontoEncontro ||
+    !oferta.dias ||
+    !oferta.horarios ||
+    !oferta.combustivel
+  ) {
+    throw new Error('Preencha todos os campos da oferta.');
+  }
+
+  // Verifica se a quantidade de vagas é válida.
+  const quantidadeVagas = Number(oferta.vagas);
+
+  if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
+    throw new Error('A quantidade de vagas deve ser maior que zero.');
+  }
+
+  const maiorId = dados.ofertas.reduce((maior, ofertaAtual) => {
+  return Math.max(maior, Number(ofertaAtual.id) || 0);
+}, 0);
+
+const novaOferta = {
+  ...oferta,
+  id: maiorId + 1,
+  vagas: Number(oferta.vagas),
+  status: 'Ativa'
+};
+
+  // Adiciona a oferta à lista.
+  dados.ofertas.push(novaOferta);
+
+  // Salva os dados no localStorage.
+  salvar();
+
+  return novaOferta;
+}
+
+// Remove uma oferta pelo ID
+function removerOferta(id) {
+  dados.ofertas = dados.ofertas.filter(
+    oferta => String(oferta.id) !== String(id)
+  );
+
+  salvar();
+}
+
+// ==============================
+// SOLICITAÇÕES
+// ==============================
+
+// Lista todas as solicitações
+function listarSolicitacoes() {
+  return dados.solicitacoes;
+}
+
+// Busca uma solicitação pelo ID
+function buscarSolicitacao(id) {
+  return dados.solicitacoes.find(
+    solicitacao => String(solicitacao.id) === String(id)
+  );
+}
+
+// Adiciona uma solicitação
+function adicionarSolicitacao(solicitacao) {
+  // RN11: somente aluno cadastrado pode solicitar
+  if (!buscarAluno(solicitacao.raPassageiro)) {
+    throw new Error('Somente alunos cadastrados podem solicitar caronas.');
+  }
+
+  const oferta = buscarOferta(solicitacao.idOferta);
+
+  if (!oferta || oferta.status !== 'Ativa') {
+    throw new Error('Oferta não encontrada ou indisponível.');
+  }
+
+  if (calcularVagasLivres(oferta.id) <= 0) {
+    throw new Error('Não existem vagas disponíveis nesta oferta.');
+  }
+
+  const novaSolicitacao = {
+    ...solicitacao,
+    id: dados.solicitacoes.length
+      ? Math.max(...dados.solicitacoes.map(solicitacao => Number(solicitacao.id))) + 1
+      : 1,
+    status: 'Pendente'
+  };
+
+  dados.solicitacoes.push(novaSolicitacao);
+
+  salvar();
+
+  return novaSolicitacao;
+}
+
+// Remove uma solicitação pelo ID
+function removerSolicitacao(id) {
+  dados.solicitacoes = dados.solicitacoes.filter(
+    solicitacao => String(solicitacao.id) !== String(id)
+  );
+
+  salvar();
+}
+
+// Atualiza o status de uma solicitação
+function atualizarStatusSolicitacao(id, novoStatus) {
+  const solicitacao = buscarSolicitacao(id);
+
+  if (!solicitacao) {
+    throw new Error('Solicitação não encontrada.');
+  }
+
+  const statusPermitidos = [
+    'Pendente',
+    'Aceita',
+    'Recusada',
+    'Cancelada'
+  ];
+
+  if (!statusPermitidos.includes(novoStatus)) {
+    throw new Error('Status inválido.');
+  }
+
+  if (novoStatus === 'Aceita') {
+    const oferta = buscarOferta(solicitacao.idOferta);
+
+    if (!oferta || calcularVagasLivres(oferta.id) <= 0) {
+      throw new Error('Não existem vagas disponíveis.');
+    }
+  }
+
+  solicitacao.status = novoStatus;
+
+  salvar();
+}
+
+// ==============================
+// REGRAS DE NEGÓCIO
+// ==============================
+
+// RN14: calcula vagas descontando solicitações aceitas
+function calcularVagasLivres(idOferta) {
+  const oferta = buscarOferta(idOferta);
+
+  if (!oferta) {
+    return 0;
+  }
+
+  const vagasOcupadas = dados.solicitacoes.filter(
+    solicitacao =>
+      String(solicitacao.idOferta) === String(idOferta) &&
+      solicitacao.status === 'Aceita'
+  ).length;
+
+  return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
+}
+
+// ==============================
+// ALUNO EM USO
+// ==============================
+
+// Seleciona o aluno que está utilizando o sistema
+function selecionarAlunoAtual(ra) {
+  if (!buscarAluno(ra)) {
+    throw new Error('Aluno não encontrado.');
+  }
+
+  localStorage.setItem(CHAVE_ALUNO_ATUAL, String(ra));
+}
+
+// Recupera o aluno atualmente selecionado
+function obterAlunoAtual() {
+  const ra = localStorage.getItem(CHAVE_ALUNO_ATUAL);
+
+  if (!ra) {
+    return null;
+  }
+
+  return buscarAluno(ra) || null;
 }

@@ -326,6 +326,614 @@ a {
 }
 
 
+/* Organização dos campos do formulário */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Mensagens de validação */
+.mensagem-erro {
+  display: block;
+  color: #b20000;
+  font-size: 13px;
+  min-height: 16px;
+}
+
+/* Mensagens gerais */
+.erro-geral {
+  color: #b20000;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* Botões desabilitados */
+.botao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   PUBLICAÇÃO E RESULTADOS
+===================================== */
+
+.pagina-ofertas,
+.pagina-resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cabecalho-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cabecalho-pagina h1 {
+  font-size: var(--texto-titulo-1);
+  margin-bottom: 8px;
+}
+
+.cabecalho-pagina p {
+  color: var(--cor-texto-secundario);
+}
+
+/* Resultados e filtros */
+
+.resultados-layout {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.filtros-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filtros-card h2 {
+  font-size: var(--texto-titulo-3);
+}
+
+.resultados-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.resultados-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resultado-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.resultado-card__topo,
+.resultado-card__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.resultado-card__topo strong {
+  font-size: var(--texto-titulo-3);
+}
+
+.resultado-rota {
+  border-left: 2px solid var(--cor-primaria);
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resultado-card__rodape {
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 16px;
+}
+
+.resultado-card__rodape p {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  margin-top: 4px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+  .cabecalho-pagina {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resultados-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .filtros-card {
+    width: 100%;
+  }
+
+  .cabecalho-pagina h1 {
+    font-size: 26px;
+  }
+}
+
+
+/* =====================================
+   TELA DE PUBLICAÇÃO DE CARONA
+===================================== */
+
+.publicar-cabecalho {
+  margin-bottom: 28px;
+}
+
+.publicar-breadcrumb {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  margin-bottom: 16px;
+}
+
+.publicar-cabecalho h1 {
+  font-size: var(--texto-titulo-1);
+  margin-bottom: 8px;
+}
+
+.publicar-cabecalho > p:last-child {
+  color: var(--cor-texto-secundario);
+}
+
+.publicar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 0.9fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.publicar-card h2,
+.resumo-carona h2 {
+  font-size: var(--texto-titulo-3);
+  margin-bottom: 20px;
+}
+
+.publicar-card .formulario {
+  margin-top: 20px;
+}
+
+.publicar-duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.sentido-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background: var(--cor-fundo);
+  border-radius: var(--raio-pill);
+}
+
+.opcao-sentido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: var(--raio-pill);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: var(--texto-legenda);
+}
+
+.opcao-sentido:has(input:checked) {
+  background: #fff;
+  color: var(--cor-primaria);
+}
+
+.dias-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.dias-opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--texto-legenda);
+}
+
+.publicar-acoes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.publicar-acoes .botao {
+  min-height: 48px;
+  border-radius: var(--raio-pill);
+}
+
+.botao--publicar {
+  width: 100%;
+}
+
+/* RESUMO LATERAL */
+
+.resumo-carona {
+  position: sticky;
+  top: 105px;
+}
+
+.resumo-rota {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.resumo-ponto {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.resumo-ponto div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resumo-ponto strong {
+  font-size: var(--texto-corpo);
+}
+
+.resumo-ponto small {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+}
+
+.resumo-circulo {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+}
+
+.resumo-circulo--final {
+  background: var(--cor-primaria);
+}
+
+.resumo-carona hr {
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  margin: 20px 0;
+}
+
+.resumo-carona h3 {
+  font-size: var(--texto-corpo);
+  margin-bottom: 16px;
+}
+
+.resumo-carona > p {
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  margin-bottom: 18px;
+}
+
+.resumo-aviso {
+  padding: 16px;
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  line-height: 1.5;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 900px) {
+  .publicar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-carona {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .publicar-duas-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .sentido-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .publicar-acoes {
+    grid-template-columns: 1fr;
+  }
+
+  .publicar-cabecalho h1 {
+    font-size: 26px;
+  }
+}
+
+/* =====================================
+   AJUSTES VISUAIS — PUBLICAR CARONA
+   Referência: tela enviada
+===================================== */
+
+.publicar-cabecalho {
+  margin-bottom: 26px;
+}
+
+.publicar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.publicar-cabecalho h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.publicar-cabecalho > p:last-child {
+  font-size: 16px;
+  color: var(--cor-texto-secundario);
+}
+
+.publicar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 0.9fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.publicar-card,
+.resumo-carona {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.publicar-card h2,
+.resumo-carona h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.publicar-card .formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 0;
+}
+
+.publicar-card .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.publicar-card .campo__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.publicar-card .campo__input {
+  width: 100%;
+  min-height: 45px;
+  padding: 0 13px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  font-size: 15px;
+  background: #fff;
+}
+
+.publicar-card .campo__input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(178, 0, 0, 0.10);
+}
+
+.publicar-duas-colunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.sentido-opcoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  background: #f4f4f5;
+  border-radius: 999px;
+}
+
+.opcao-sentido {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.opcao-sentido:has(input:checked) {
+  background: #fff;
+  color: var(--cor-primaria);
+}
+
+.publicar-acoes {
+  display: grid;
+  grid-template-columns: 85px minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 18px;
+  margin-top: 2px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.publicar-acoes .botao {
+  min-height: 45px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.publicar-acoes .botao--secundario {
+  background: #fff;
+  border: 1px solid var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.publicar-acoes .botao--secundario:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.publicar-acoes .botao--publicar {
+  width: 100%;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Resumo lateral */
+
+.resumo-carona {
+  position: sticky;
+  top: 105px;
+}
+
+.resumo-rota {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.resumo-ponto {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.resumo-ponto div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resumo-ponto strong {
+  font-size: 15px;
+}
+
+.resumo-ponto small {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.resumo-circulo {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+}
+
+.resumo-circulo--final {
+  background: var(--cor-primaria);
+}
+
+.resumo-carona hr {
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  margin: 20px 0;
+}
+
+.resumo-carona h3 {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.resumo-carona > p {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 18px;
+}
+
+.resumo-aviso {
+  display: flex;
+  gap: 12px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f4f4f5;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+  .publicar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-carona {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .publicar-duas-colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .sentido-opcoes {
+    grid-template-columns: 1fr;
+  }
+
+  .publicar-acoes {
+    grid-template-columns: 1fr;
+  }
+
+  .publicar-cabecalho h1 {
+    font-size: 26px;
+  }
+}
 
 /* ========================================
    FORMULÁRIO — FATEC CARONAS
