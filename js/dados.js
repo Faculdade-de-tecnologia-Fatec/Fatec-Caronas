@@ -149,6 +149,7 @@ function salvar() {
 // Inicializa os dados do sistema
 dados = carregar();
 
+
 // ==============================
 // ALUNOS
 // ==============================
@@ -160,25 +161,90 @@ function listarAlunos() {
 
 // Busca um aluno pelo RA
 function buscarAluno(ra) {
-  return dados.alunos.find(aluno => aluno.ra === String(ra));
+  return dados.alunos.find(
+    aluno => aluno.ra === String(ra)
+  );
+}
+
+// Valida os campos e verifica RA duplicado
+function validarAluno(dadosAluno, raOriginal = null) {
+  const erros = {};
+
+  const campos = ['nome', 'ra', 'curso', 'semestre', 'contato'];
+
+  campos.forEach(campo => {
+    if (!String(dadosAluno[campo] ?? '').trim()) {
+      erros[campo] = 'Este campo é obrigatório.';
+    }
+  });
+
+  const ra = String(dadosAluno.ra ?? '').trim();
+
+  const raDuplicado = dados.alunos.some(aluno =>
+    aluno.ra === ra && aluno.ra !== String(raOriginal)
+  );
+
+  if (ra && raDuplicado) {
+    erros.ra = 'Já existe um aluno cadastrado com esse RA.';
+  }
+
+  return erros;
 }
 
 // Adiciona um aluno
 function adicionarAluno(aluno) {
-  if (!aluno.ra || !aluno.nome) {
-    throw new Error('RA e nome são obrigatórios.');
+  const erros = validarAluno(aluno);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para cadastro.');
   }
 
-  if (buscarAluno(aluno.ra)) {
-    throw new Error('Já existe um aluno cadastrado com esse RA.');
+  const novoAluno = {
+    nome: aluno.nome.trim(),
+    ra: String(aluno.ra).trim(),
+    curso: aluno.curso.trim(),
+    semestre: aluno.semestre.trim(),
+    contato: aluno.contato.trim()
+  };
+
+  dados.alunos.push(novoAluno);
+  salvar();
+
+  return novoAluno;
+}
+
+// Edita um aluno existente
+function editarAluno(raOriginal, novosDados) {
+  const aluno = buscarAluno(raOriginal);
+
+  if (!aluno) {
+    throw new Error('Aluno não encontrado.');
   }
 
-  dados.alunos.push({
-    ...aluno,
-    ra: String(aluno.ra)
-  });
+  const erros = validarAluno(novosDados, raOriginal);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para edição.');
+  }
+
+  const raAntigo = aluno.ra;
+
+  aluno.nome = novosDados.nome.trim();
+  aluno.ra = String(novosDados.ra).trim();
+  aluno.curso = novosDados.curso.trim();
+  aluno.semestre = novosDados.semestre.trim();
+  aluno.contato = novosDados.contato.trim();
+
+  // Atualiza o aluno selecionado, caso o RA tenha mudado
+  if (
+    localStorage.getItem(CHAVE_ALUNO_ATUAL) === raAntigo
+  ) {
+    localStorage.setItem(CHAVE_ALUNO_ATUAL, aluno.ra);
+  }
 
   salvar();
+
+  return aluno;
 }
 
 // Remove um aluno pelo RA
@@ -189,6 +255,7 @@ function removerAluno(ra) {
 
   salvar();
 }
+<<<<<<< HEAD
 
 // ==============================
 // OFERTAS
@@ -458,3 +525,5 @@ function obterAlunoAtual() {
 
   return buscarAluno(ra) || null;
 }
+=======
+>>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
