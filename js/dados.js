@@ -255,7 +255,6 @@ function removerAluno(ra) {
 
   salvar();
 }
-<<<<<<< HEAD
 
 // ==============================
 // OFERTAS
@@ -427,8 +426,8 @@ function adicionarSolicitacao(solicitacao) {
 
   const novaSolicitacao = {
     ...solicitacao,
-    id: dados.ofertas.length
-      ? Math.max(...dados.ofertas.map(oferta => Number(oferta.id))) + 1
+    id: dados.solicitacoes.length
+      ? Math.max(...dados.solicitacoes.map(solicitacao => Number(solicitacao.id))) + 1
       : 1,
     status: 'Pendente'
   };
@@ -525,5 +524,3 @@ function obterAlunoAtual() {
 
   return buscarAluno(ra) || null;
 }
-=======
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b

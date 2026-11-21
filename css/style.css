@@ -326,7 +326,6 @@ a {
 }
 
 
-<<<<<<< HEAD
 /* Organização dos campos do formulário */
 .formulario {
   display: flex;
@@ -933,7 +932,8 @@ a {
 
   .publicar-cabecalho h1 {
     font-size: 26px;
-=======
+  }
+}
 
 /* ========================================
    FORMULÁRIO — FATEC CARONAS
@@ -1118,6 +1118,5 @@ a {
 
   .formulario__cabecalho h1 {
     font-size: var(--texto-titulo-2);
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
   }
 }

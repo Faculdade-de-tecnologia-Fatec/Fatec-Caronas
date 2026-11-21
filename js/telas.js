@@ -1,15 +1,9 @@
-
 const telas = {
-<<<<<<< HEAD
-  // =====================================
-  // TELA INICIAL
-  // =====================================
-=======
+
   // ==============================
   // INÍCIO
   // ==============================
 
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
   inicio() {
     const elemento = criarTela(`
       <section class="cartao">
@@ -31,16 +25,10 @@ const telas = {
     return elemento;
   },
 
-<<<<<<< HEAD
-  // =====================================
-  // TELA DE ALUNOS
-  // =====================================
-=======
   // ==============================
   // ALUNOS
   // ==============================
 
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
   alunos() {
     const alunos = listarAlunos();
 
@@ -92,20 +80,6 @@ const telas = {
     return elemento;
   },
 
-<<<<<<< HEAD
-  // =====================================
-  // TELA DE OFERTAS
-  // =====================================
- resultados() {
-  const elemento = criarTela(`
-    <section class="pagina-resultados">
-      <div class="cabecalho-pagina">
-        <div>
-          <h1>Resultados</h1>
-          <p>Encontre quem vai pelo mesmo caminho que você.</p>
-        </div>
-      </div>
-=======
   // ==============================
   // CADASTRO E EDIÇÃO DE ALUNO
   // ==============================
@@ -352,13 +326,20 @@ const telas = {
     return elemento;
   },
 
+
   // ==============================
-  // OFERTAS
+  // RESULTADOS E FILTROS
   // ==============================
 
-  ofertas() {
-    const ofertas = listarOfertas();
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
+ resultados() {
+  const elemento = criarTela(`
+    <section class="pagina-resultados">
+      <div class="cabecalho-pagina">
+        <div>
+          <h1>Resultados</h1>
+          <p>Encontre quem vai pelo mesmo caminho que você.</p>
+        </div>
+      </div>
 
       <div class="resultados-layout">
 
@@ -534,9 +515,10 @@ const telas = {
   return elemento;
 },
 
-// =====================================
-  // TELA MINHAS OFERTAS
-  // =====================================
+  // ==============================
+  // MINHAS OFERTAS
+  // ==============================
+
   ofertas() {
     const aluno = obterAlunoAtual();
 
@@ -608,10 +590,10 @@ const telas = {
     return elemento;
   },
 
-<<<<<<< HEAD
-  // =====================================
-  // FORMULÁRIO DE PUBLICAÇÃO
-  // =====================================
+  // ==============================
+  // PUBLICAR CARONA
+  // ==============================
+
   publicarOferta() {
     const aluno = obterAlunoAtual();
 
@@ -887,15 +869,10 @@ const telas = {
     return elemento;
   },
 
-  // =====================================
-  // TELA DE SOLICITAÇÕES
-  // =====================================
-=======
   // ==============================
   // SOLICITAÇÕES
   // ==============================
 
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
   solicitacoes() {
     const solicitacoes = listarSolicitacoes();
 
@@ -928,16 +905,10 @@ const telas = {
     `);
   },
 
-<<<<<<< HEAD
-  // =====================================
-  // TELA MINHA CONTA
-  // =====================================
-=======
   // ==============================
   // MINHA CONTA
   // ==============================
 
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
   conta() {
     const aluno = obterAlunoAtual();
 
@@ -959,62 +930,11 @@ const telas = {
   }
 };
 
-<<<<<<< HEAD
-// =====================================
-// VALIDAÇÃO DA OFERTA
-// =====================================
 
-function validarOferta(dadosOferta) {
-  const erros = [];
 
-  if (!dadosOferta.sentido) {
-    erros.push({
-      campo: 'sentido',
-      mensagem: 'Selecione o sentido da carona.'
-    });
-  }
-
-  if (!dadosOferta.regiao) {
-    erros.push({
-      campo: 'regiao',
-      mensagem: 'Selecione uma região.'
-    });
-  }
-
-  if (!dadosOferta.pontoEncontro) {
-    erros.push({
-      campo: 'pontoEncontro',
-      mensagem: 'Informe o ponto aproximado de encontro.'
-    });
-  }
-
-  if (!dadosOferta.dias) {
-    erros.push({
-      campo: 'dias',
-      mensagem: 'Selecione pelo menos um dia da semana.'
-    });
-  }
-
-  if (!dadosOferta.horarios) {
-    erros.push({
-      campo: 'horarios',
-      mensagem: 'Selecione um horário.'
-    });
-  }
-
-  if (!Number.isInteger(dadosOferta.vagas) || dadosOferta.vagas <= 0) {
-    erros.push({
-      campo: 'vagas',
-      mensagem: 'A quantidade de vagas deve ser maior que zero.'
-    });
-  }
-
-  return erros;
-}
-
-// =====================================
+// ==============================
 // FUNÇÕES DE MENSAGENS DE ERRO
-// =====================================
+// ==============================
 
 // Mostra a mensagem no campo correspondente.
 function mostrarErro(formulario, campo, mensagem) {
@@ -1041,18 +961,10 @@ function limparTodosErros(formulario) {
   });
 }
 
-// =====================================
-// FUNÇÕES AUXILIARES
-// =====================================
-
-// Cria um elemento HTML para a tela.
-=======
-
 // ==============================
 // FUNÇÕES AUXILIARES
 // ==============================
 
->>>>>>> ff7345d829a0c809c35cc739c3b8f44c555abf0b
 function criarTela(conteudo) {
   const elemento = document.createElement('div');
   elemento.innerHTML = conteudo;
