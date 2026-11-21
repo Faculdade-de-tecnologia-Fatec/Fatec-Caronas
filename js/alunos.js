@@ -135,11 +135,16 @@ async function confirmarExclusao() {
   const dados = localStorage.getItem(CHAVE_DADOS);
   const dadosParse = JSON.parse(dados);
   const solicitacao_vinculada = dadosParse.solicitacoes.find(solicitacao => solicitacao.raPassageiro === raParaExcluir);
+  const oferta_vinculada = dadosParse.ofertas.find(oferta => oferta.raMotorista === raParaExcluir);
   const aluno = dadosParse.alunos.find(usuarios => usuarios.ra === raParaExcluir);
 
-
+  oferta_vinculada ? console.log("Não é possível excluir este aluno, pois ele possui uma oferta de carona vinculada.") :
+   solicitacao_vinculada && (solicitacao_vinculada.status === "Pendente" || solicitacao_vinculada.status === "Aceita") ?
+   console.log("Não é possível excluir este aluno, pois ele possui uma solicitação de carona vinculada.") :
+  console.log("Aluno pode ser excluído.");
+  
   if (aluno.ra === raParaExcluir) {
-    if(solicitacao_vinculada && solicitacao_vinculada.status !== "Pendente" && solicitacao_vinculada.status !== "Aceita") {
+    if(solicitacao_vinculada && !oferta_vinculada && solicitacao_vinculada.status !== "Pendente" && solicitacao_vinculada.status !== "Aceita") {
     localStorage.removeItem(CHAVE_ALUNO_ATUAL);
     removerAluno(raParaExcluir);
   }
