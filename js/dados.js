@@ -120,6 +120,7 @@ function criarDadosIniciais() {
 }
 
 let dados = null;
+
 // Carrega os dados do localStorage
 function carregar() {
   const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
@@ -144,7 +145,6 @@ function carregar() {
 function salvar() {
   localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
 }
-
 
 // Inicializa os dados do sistema
 dados = carregar();
@@ -206,26 +206,111 @@ function buscarOferta(id) {
   );
 }
 
+// Valida os dados da oferta
+function validarOferta(dadosOferta) {
+  const erros = [];
+
+  if (!dadosOferta.sentido) {
+    erros.push({
+      campo: 'sentido',
+      mensagem: 'Selecione o sentido da carona.'
+    });
+  }
+
+  if (!dadosOferta.regiao) {
+    erros.push({
+      campo: 'regiao',
+      mensagem: 'Selecione uma região.'
+    });
+  }
+
+  if (!dadosOferta.pontoEncontro ||
+      !dadosOferta.pontoEncontro.trim()) {
+    erros.push({
+      campo: 'pontoEncontro',
+      mensagem: 'Informe o ponto aproximado de encontro.'
+    });
+  }
+
+  if (!dadosOferta.dias ||
+      (Array.isArray(dadosOferta.dias) &&
+       dadosOferta.dias.length === 0)) {
+    erros.push({
+      campo: 'dias',
+      mensagem: 'Selecione pelo menos um dia da semana.'
+    });
+  }
+
+  if (!dadosOferta.horarios) {
+    erros.push({
+      campo: 'horarios',
+      mensagem: 'Selecione um horário.'
+    });
+  }
+
+  if (
+    dadosOferta.vagas === '' ||
+    dadosOferta.vagas === null ||
+    dadosOferta.vagas === undefined ||
+    Number(dadosOferta.vagas) <= 0
+  ) {
+    erros.push({
+      campo: 'vagas',
+      mensagem: 'A quantidade de vagas deve ser maior que zero.'
+    });
+  }
+
+  if (!dadosOferta.combustivel) {
+    erros.push({
+      campo: 'combustivel',
+      mensagem: 'Selecione uma opção de combustível.'
+    });
+  }
+
+  return erros;
+}
+
 // Adiciona uma oferta
 function adicionarOferta(oferta) {
-  // RN11: somente aluno cadastrado pode publicar
+  // RN11: somente aluno cadastrado pode publicar.
   if (!buscarAluno(oferta.raMotorista)) {
     throw new Error('Somente alunos cadastrados podem publicar ofertas.');
   }
 
-  if (!oferta.sentido || !oferta.regiao || !oferta.vagas) {
-    throw new Error('Preencha os dados obrigatórios da oferta.');
+  // Verifica os campos obrigatórios.
+  if (
+    !oferta.sentido ||
+    !oferta.regiao ||
+    !oferta.pontoEncontro ||
+    !oferta.dias ||
+    !oferta.horarios ||
+    !oferta.combustivel
+  ) {
+    throw new Error('Preencha todos os campos da oferta.');
   }
 
-  const novaOferta = {
-    ...oferta,
-    id: Date.now(),
-    vagas: Number(oferta.vagas),
-    status: oferta.status || 'Ativa'
-  };
+  // Verifica se a quantidade de vagas é válida.
+  const quantidadeVagas = Number(oferta.vagas);
 
+  if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
+    throw new Error('A quantidade de vagas deve ser maior que zero.');
+  }
+
+  const maiorId = dados.ofertas.reduce((maior, ofertaAtual) => {
+  return Math.max(maior, Number(ofertaAtual.id) || 0);
+}, 0);
+
+const novaOferta = {
+  ...oferta,
+  id: maiorId + 1,
+  vagas: Number(oferta.vagas),
+  status: 'Ativa'
+};
+
+  // Adiciona a oferta à lista.
   dados.ofertas.push(novaOferta);
 
+  // Salva os dados no localStorage.
   salvar();
 
   return novaOferta;
@@ -275,7 +360,9 @@ function adicionarSolicitacao(solicitacao) {
 
   const novaSolicitacao = {
     ...solicitacao,
-    id: Date.now(),
+    id: dados.ofertas.length
+      ? Math.max(...dados.ofertas.map(oferta => Number(oferta.id))) + 1
+      : 1,
     status: 'Pendente'
   };
 
