@@ -175,7 +175,7 @@
 .carona__trajeto::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 1px;
   top: 7px;
   bottom: 7px;
   width: 2px;
@@ -383,7 +383,7 @@
   }
   /* Painel mobile: a classe .aberto pode ser aplicada pelo JavaScript posteriormente. */
   .filtros {
-    display: none;
+    display: block;
     position: fixed;
     z-index: 201;
     left: 0;
@@ -396,9 +396,20 @@
     border-radius: 28px 28px 0 0;
     padding: 24px 26px 32px;
     box-shadow: 0 -100vh 0 100vh rgba(0, 0, 0, 0.86);
+    transform: translateY(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 300ms ease,
+      visibility 0s linear 300ms;
   }
   .filtros.aberto {
-    display: block;
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform 300ms ease,
+      visibility 0s linear 0s;
   }
   .filtros__puxador {
     display: block;

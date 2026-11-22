@@ -28,20 +28,26 @@ const painelFiltrosMobile = document.getElementById('painel-filtros');
 const botaoAbrirFiltros = document.getElementById('abrir-filtros');
 const botaoFecharFiltros = document.getElementById('fechar-filtros');
 
+botaoAbrirFiltros.addEventListener('click', () => {
+  painelFiltrosMobile.classList.add('aberto');
+});
+
+botaoFecharFiltros.addEventListener('click', () => {
+  painelFiltrosMobile.classList.remove('aberto');
+});
+
 botaoLimparFiltros.addEventListener('click', () => {
-    limparFiltros();
-    console.log("listando todas");
-    
+     painelFiltrosMobile.classList.remove('aberto');
+    limparFiltros();   
 });
 
 botaoLimparFiltrosVazio.addEventListener('click', () => {
     limparFiltros();
-    console.log("listando todas");
-    
 });
 
-formFiltros.addEventListener('submit', (evento) => {
-  evento.preventDefault();
+formFiltros.addEventListener('submit', (e) => {
+  e.preventDefault();
+   painelFiltrosMobile.classList.remove('aberto');
   listarResultadosFiltrados();
 });
 
