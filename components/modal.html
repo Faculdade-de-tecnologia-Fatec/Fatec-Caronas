@@ -1,0 +1,16 @@
+<template id="modal-template">
+  <div class="modal" role="presentation">
+    <section class="modal_caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo-dinamico">
+      <div class="modal_topo">
+        <h2 class="modal_titulo" id="modal-titulo-dinamico"></h2>
+        <button class="modal_fechar" type="button" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="modal_texto"></p>
+      <p class="modal_resumo" hidden></p>
+      <div class="modal_acoes">
+        <button class="modal_botao modal_botao--confirmar" type="button"></button>
+        <button class="modal_botao modal_botao--voltar" type="button"></button>
+      </div>
+    </section>
+  </div>
+</template>

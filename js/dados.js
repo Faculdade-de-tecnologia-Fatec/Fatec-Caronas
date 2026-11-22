@@ -46,7 +46,7 @@ function criarDadosIniciais() {
       {
         id: 1,
         raMotorista: '2026001',
-        sentido: 'Atibaia → Fatec',
+        sentido: 'Atibaia → Fatec - Atibaia',
         regiao: 'Centro',
         pontoEncontro: 'Praça da Matriz',
         dias: 'Segunda a sexta',
@@ -58,7 +58,7 @@ function criarDadosIniciais() {
       {
         id: 2,
         raMotorista: '2026002',
-        sentido: 'Bragança Paulista → Fatec',
+        sentido: 'Bragança Paulista → Fatec - Atibaia',
         regiao: 'Centro',
         pontoEncontro: 'Terminal Rodoviário',
         dias: 'Segunda, quarta e sexta',
@@ -70,9 +70,9 @@ function criarDadosIniciais() {
       {
         id: 3,
         raMotorista: '2026004',
-        sentido: 'Piracaia → Atibaia',
+        sentido: 'Piracaia → Fatec - Atibaia',
         regiao: 'Jardim Europa',
-        pontoEncontro: 'Entrada do bairro',
+        pontoEncontro: 'Praça Da Matriz',
         dias: 'Terça e quinta',
         horarios: '17:45',
         vagas: 3,
