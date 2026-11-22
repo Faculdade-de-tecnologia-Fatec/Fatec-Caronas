@@ -1,0 +1,302 @@
+const params = new URLSearchParams(window.location.search);
+const sentido = params.get('sentido');
+const regiao = params.get('regiao');
+const dia = params.get('dia');
+const horario = params.get('horario');
+const vagas = params.get('vagas');
+
+// Filtros
+const formFiltros = document.getElementById('form-filtros');
+const sentidoSelecionado = document.querySelector('input[name="sentido"]:checked');
+const regiaoSelecionada = document.getElementById('filtro-regiao');
+const diaSelecionado = document.getElementById('filtro-dia');
+const horarioSelecionado = document.getElementById('filtro-horario');
+const vagasSelecionadas = document.getElementById('filtro-vagas');
+
+// Resultados
+const listaResultados = document.getElementById('lista-resultados');
+const quantidadeResultados = document.getElementById('quantidade-resultados');
+const estadoSemResultados = document.getElementById('resultados-vazios');
+
+// Botões
+const botaoAplicarFiltros = document.getElementById('aplicar-filtros');
+const botaoLimparFiltros = document.getElementById('limpar-filtros');
+const botaoLimparFiltrosVazio = document.getElementById('limpar-filtros-vazio');
+
+// Filtros mobile
+const painelFiltrosMobile = document.getElementById('painel-filtros');
+const botaoAbrirFiltros = document.getElementById('abrir-filtros');
+const botaoFecharFiltros = document.getElementById('fechar-filtros');
+
+botaoLimparFiltros.addEventListener('click', () => {
+    limparFiltros();
+    console.log("listando todas");
+    
+});
+
+botaoLimparFiltrosVazio.addEventListener('click', () => {
+    limparFiltros();
+    console.log("listando todas");
+    
+});
+
+formFiltros.addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  listarResultadosFiltrados();
+});
+
+function carregarRegioes() {
+  const regioes = [...new Set(dados.ofertas.map(oferta => oferta.regiao))];
+  regiaoSelecionada.innerHTML = '<option value="">Todas as regiões</option>';
+
+  regioes.forEach(regiao => {
+    const option = document.createElement('option');
+    option.value = regiao;
+    option.textContent = regiao;
+    regiaoSelecionada.appendChild(option);
+  });
+}
+
+carregarRegioes();
+
+function iniciarPesquisa() {
+  const params = new URLSearchParams(window.location.search);
+
+  const sentidoURL = params.get('sentido');
+
+  if (sentidoURL) {
+    const radio = document.querySelector(
+      `input[name="sentido"][value="${sentidoURL}"]`
+    );
+
+    if (radio) radio.checked = true;
+  }
+
+  regiaoSelecionada.value = params.get('regiao') || '';
+  diaSelecionado.value = params.get('dia') || '';
+  horarioSelecionado.value = params.get('horario') || '';
+  vagasSelecionadas.value = params.get('vagas') || '';
+
+  listarResultadosFiltrados();
+}
+
+iniciarPesquisa();
+
+function carregarPesquisa() {
+    const resultados = filtrarOfertas(sentido, regiao, dia, horario, vagas) || [];
+    
+    if (resultados.length === 0) {
+        estadoSemResultados.hidden = false;
+        listaResultados.hidden = true;
+        quantidadeResultados.textContent = 'Nenhuma carona encontrada';
+        return;
+    }
+
+    quantidadeResultados.textContent = `${resultados.length} ${resultados.length === 1 ? 'carona encontrada' : 'caronas encontradas'}`;
+
+    resultados.forEach(oferta => {
+        const motorista = buscarAluno(oferta.raMotorista);
+        listaResultados.appendChild(criarCardOferta(oferta, motorista));
+    })
+}
+
+function criarCardOferta(oferta, motorista) {
+    const [origem, destino] = oferta.sentido.split('→').map(local => local.trim().toLowerCase())
+    const article = document.createElement('article');
+    article.className = 'cartao carona';
+    article.dataset.id = oferta.id;
+
+    article.innerHTML = `
+        <div class="carona__cabecalho">
+            <span class="chip">${obterSentido(oferta)}</span>
+            <strong>${oferta.horarios}</strong>
+        </div>
+        <div class="carona__trajeto">
+            <div class="carona__ponto"><strong>${String(origem).charAt(0).toUpperCase() + String(origem).slice(1)}</strong></div>
+            <div class="carona__ponto">${String(destino).charAt(0).toUpperCase() + String(destino).slice(1)}</div>
+        </div>
+        <p class="carona__informacoes">
+            <span aria-hidden="true">▦</span> ${oferta.dias} · ${calcularVagasLivres(oferta.id)} vagas restantes
+        </p>
+        <div class="carona__rodape">
+            <div class="carona__motorista">
+                <span class="carona__avatar">${String(motorista.nome).substring(0, 2).toUpperCase()}</span>
+                <div>
+                    <strong>${motorista.nome}</strong>
+                    <p>${String(motorista.curso).replace(/[^A-ZÀ-ÖØ-Þ]/g, '')} · ${motorista.semestre}</p>
+                </div>
+            </div>
+            <a class="botao botao--secundario carona__detalhes" href="detalhe.html?id=${oferta.id}">Ver carona</a>
+        </div>
+    `;
+
+    return article;
+}
+
+function obterSentido(oferta) {
+  const [origem, destino] = oferta.sentido.split('→').map(local => local.trim().toLowerCase());
+
+  if (destino === 'fatec') return '↗ Ida';
+  if (origem === 'fatec') return '↙ Volta';
+
+  return null;
+}
+
+function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
+  const aluno = obterAlunoAtual();
+  
+  return dados.ofertas.filter(oferta => {
+    const sentidoOferta = obterSentido(oferta)?.includes('Ida')
+      ? 'Ida'
+      : obterSentido(oferta)?.includes('Volta')
+        ? 'Volta'
+        : '';
+
+    const sentidoMatch = !sentido || sentidoOferta === sentido;
+    const regiaoMatch = !regiao || oferta.regiao === regiao;
+
+    const diaMatch = verificarDia(oferta.dias, dia);
+
+    const horarioMatch = !horario ||
+      Math.abs(
+        horarioParaMinutos(oferta.horarios) - horarioParaMinutos(horario)
+      ) <= 60;
+
+    const vagasLivres = calcularVagasLivres(oferta.id);
+    const vagasMatch = vagasLivres > 0 &&
+      (!vagas || vagasLivres >= Number(vagas));
+
+    const ofertaAtiva = oferta.status === 'Ativa';
+
+    const naoEOfertaPropria =
+      !aluno || String(oferta.raMotorista) !== String(aluno.ra);
+
+    return sentidoMatch && regiaoMatch && diaMatch &&
+      horarioMatch && vagasMatch && ofertaAtiva && naoEOfertaPropria;
+  }).sort((a, b) => {
+    if (!horario) return 0;
+
+    const horarioBusca = horarioParaMinutos(horario);
+
+    const diferencaA = Math.abs(
+      horarioParaMinutos(a.horarios) - horarioBusca
+    );
+
+    const diferencaB = Math.abs(
+      horarioParaMinutos(b.horarios) - horarioBusca
+    );
+
+    return diferencaA - diferencaB;
+  });
+}
+
+// Filtra ofertas por RA do motorista
+function filtrarOfertasPorMotorista(raMotorista) {
+  return dados.ofertas.filter(
+    (oferta) => String(oferta.raMotorista) === String(raMotorista),
+  );
+}
+
+function obterFiltrosAtivos() {
+  return {
+    sentido: document.querySelector('input[name="sentido"]:checked')?.value || '',
+    regiao: regiaoSelecionada.value,
+    dia: diaSelecionado.value,
+    horario: horarioSelecionado.value,
+    vagas: vagasSelecionadas.value
+  };
+}
+
+function limparFiltros() {
+  formFiltros.reset();
+
+  document.querySelectorAll('input[name="sentido"]').forEach(radio => {
+    radio.checked = false;
+  });
+
+  regiaoSelecionada.value = '';
+  diaSelecionado.value = '';
+  horarioSelecionado.value = '';
+  vagasSelecionadas.value = '';
+
+  listarResultadosFiltrados();
+}
+
+// Renderiza apenas as ofertas que atendem a todos os filtros
+function listarResultadosFiltrados() {
+  const filtros = obterFiltrosAtivos();
+  const resultados = filtrarOfertas(
+    filtros.sentido,
+    filtros.regiao,
+    filtros.dia,
+    filtros.horario,
+    filtros.vagas,
+  );
+  
+  atualizarResumoBusca(filtros);
+
+  listaResultados.innerHTML = '';
+
+  if (resultados.length === 0) {
+    estadoSemResultados.hidden = false;
+    listaResultados.hidden = true;
+    quantidadeResultados.textContent = 'Nenhuma carona encontrada';
+    return;
+  }
+
+  estadoSemResultados.hidden = true;
+  listaResultados.hidden = false;
+  quantidadeResultados.textContent = `${resultados.length} ${resultados.length === 1 ? 'carona encontrada' : 'caronas encontradas'}`;
+
+  resultados.forEach((oferta) => {
+    const motorista = buscarAluno(oferta.raMotorista);
+    listaResultados.appendChild(criarCardOferta(oferta, motorista));
+  });
+}
+
+function atualizarResumoBusca(filtros) {
+  const resumoRota = document.getElementById('resumo-rota');
+  const resumoDetalhes = document.getElementById('resumo-busca-detalhes');
+
+  if (!resumoRota || !resumoDetalhes) return;
+
+  const sentido = filtros.sentido || 'Ida';
+  const regiao = filtros.regiao;
+
+  resumoRota.textContent = sentido === 'Volta'
+    ? `FATEC → ${regiao || 'Todas as regiões'}`
+    : `${regiao || 'Todas as regiões'} → FATEC`;
+
+  const detalhes = [];
+  detalhes.push(filtros.dia || 'Todos os dias');
+  if (filtros.horario) detalhes.push(filtros.horario);
+  detalhes.push(sentido);
+
+  resumoDetalhes.textContent = detalhes.join(' · ');
+}
+
+function horarioParaMinutos(horario) {
+  const [horas, minutos] = horario.split(':').map(Number);
+
+  return horas * 60 + minutos;
+}
+
+function verificarDia(diasOferta, diaPesquisado) {
+  if (!diaPesquisado) return true;
+
+  const normalizar = texto => texto.trim().toLowerCase();
+
+  const dias = normalizar(diasOferta);
+  const pesquisa = normalizar(diaPesquisado);
+
+  if (dias === 'segunda a sexta') {
+    return ['segunda', 'terça', 'quarta', 'quinta', 'sexta']
+      .includes(pesquisa);
+  }
+
+  if (dias === 'todos os dias') {
+    return true;
+  }
+
+  return dias.split(',').map(normalizar).includes(pesquisa);
+}

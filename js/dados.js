@@ -71,7 +71,7 @@ function criarDadosIniciais() {
       {
         id: 3,
         raMotorista: '2026004',
-        sentido: 'Piracaia → Atibaia',
+        sentido: 'Fatec → Piracaia',
         regiao: 'Jardim Europa',
         pontoEncontro: 'Entrada do bairro',
         dias: 'Terça e quinta',
@@ -206,22 +206,6 @@ function buscarOferta(id) {
   );
 }
 
-//Filtra ofertas por sentido e região
-function filtrarOfertas(sentido, regiao) {
-  return dados.ofertas.filter((oferta) => {
-    const sentidoMatch = sentido ? oferta.sentido === sentido : true;
-    const regiaoMatch = regiao ? oferta.regiao === regiao : true;
-    return sentidoMatch && regiaoMatch;
-  });
-}
-
-// Filtra ofertas por RA do motorista
-function filtrarOfertasPorMotorista(raMotorista) {
-  return dados.ofertas.filter(
-    (oferta) => String(oferta.raMotorista) === String(raMotorista),
-  );
-}
-
 // Adiciona uma oferta
 function adicionarOferta(oferta) {
   // RN11: somente aluno cadastrado pode publicar
@@ -274,13 +258,35 @@ function editarOferta(id, ofertaAtualizada) {
   const oferta = buscarOferta(id);
 
   if (!oferta) {
-    throw new Error("Oferta não encontrada.");
+    throw new Error('Oferta não encontrada.');
   }
 
-  // Atualiza os campos da oferta
-  Object.assign(oferta, ofertaAtualizada);
+  if (temAceita(oferta)) {
+    throw new Error('Não é possível editar uma oferta com solicitações aceitas.');
+  }
+
+  if (!ofertaAtualizada.sentido || !ofertaAtualizada.regiao || !ofertaAtualizada.vagas) {
+    throw new Error('Preencha os dados obrigatórios da oferta.');
+  }
+
+  Object.assign(oferta, {
+    ...ofertaAtualizada,
+    id: oferta.id,
+    raMotorista: oferta.raMotorista,
+    vagas: Number(ofertaAtualizada.vagas)
+  });
 
   salvar();
+
+  return oferta;
+}
+
+function temAceita(oferta) {
+  return dados.solicitacoes.some(
+    solicitacao =>
+      String(solicitacao.idOferta) === String(oferta.id) &&
+      solicitacao.status === 'Aceita'
+  );
 }
 
 // ==============================
