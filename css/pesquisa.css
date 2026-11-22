@@ -205,6 +205,9 @@
   margin-top: 20px;
   padding-bottom: 19px;
   border-bottom: 1px solid var(--cor-borda);
+  display: flex; 
+  align-items: center; 
+  gap: 6px;
 }
 .carona__informacoes span {
   margin-right: 6px;

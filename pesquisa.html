@@ -152,7 +152,7 @@
             <button class="botao botao--bloco filtros__aplicar" type="submit" id="aplicar-filtros">
               Aplicar filtros
             </button>
-            <button class="filtros__limpar" type="reset" id="limpar-filtros">
+            <button class="filtros__limpar" type="button" id="limpar-filtros">
               Limpar filtros
             </button>
           </form>
@@ -160,7 +160,7 @@
 
         <section class="resultados" aria-label="Caronas encontradas">
           <div class="resultados__cabecalho">
-            <strong id="quantidade-resultados">3 caronas encontradas</strong
+            <strong id="quantidade-resultados"></strong
             ><span>Mais próximas do horário</span
             ><button
               class="botao botao--secundario resultados__abrir-filtros"
@@ -173,7 +173,21 @@
           <div id="lista-resultados">
           </div>
           <div class="cartao resultados-vazios" id="resultados-vazios" hidden>
-            <div class="resultados-vazios__icone" aria-hidden="true">⌕</div>
+            <div class="resultados-vazios__icone" aria-hidden="true">
+              <svg
+                class="resumo-busca__icone"
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10.5" cy="10.5" r="7.5" />
+                <path d="m16 16 5 5" />
+              </svg>
+            </div>
             <h2>Nenhuma carona por aqui</h2>
             <p>
               Tente outra região ou ajuste o dia e o horário para encontrar uma

@@ -122,7 +122,11 @@ function criarCardOferta(oferta, motorista) {
             <div class="carona__ponto">${String(destino).charAt(0).toUpperCase() + String(destino).slice(1)}</div>
         </div>
         <p class="carona__informacoes">
-            <span aria-hidden="true">▦</span> ${oferta.dias} · ${calcularVagasLivres(oferta.id)} vagas restantes
+            <span aria-hidden="true" style="display: inline-flex; align-items: center;">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.33333 1.33301V3.99989M10.6667 1.33301V3.99989M2 6.66677H14M5.33333 9.33365H5.34M8 9.33365H8.00667M10.6667 9.33365H10.6733M5.33333 12.0005H5.34M8 12.0005H8.00667M10.6667 12.0005H10.6733M3.33333 2.66645H12.6667C13.403 2.66645 14 3.26345 14 3.99989V13.334C14 14.0704 13.403 14.6674 12.6667 14.6674H3.33333C2.59695 14.6674 2 14.0704 2 13.334V3.99989C2 3.26345 2.59695 2.66645 3.33333 2.66645Z" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span> ${oferta.dias} · ${calcularVagasLivres(oferta.id)} vagas restantes
         </p>
         <div class="carona__rodape">
             <div class="carona__motorista">
@@ -223,7 +227,7 @@ function limparFiltros() {
   regiaoSelecionada.value = '';
   diaSelecionado.value = '';
   horarioSelecionado.value = '';
-  vagasSelecionadas.value = '';
+  vagasSelecionadas.value = '1';
 
   listarResultadosFiltrados();
 }
