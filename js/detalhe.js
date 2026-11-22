@@ -31,6 +31,7 @@ const tituloVagas = document.getElementById('titulo-vagas');
 const descricaoVagas = document.getElementById('descricao-vagas');
 const tipoSolicitacao = document.getElementById('tipo-solicitacao');
 const tipoSelecionado = document.querySelector('input[name="tipo"]:checked');
+const statusSolicitacao = document.getElementById('status-solicitacao');
 
 // Botões
 const botaoSolicitarVaga = document.getElementById('solicitar-vaga');
@@ -40,6 +41,16 @@ const botaoBuscarOutraCarona = document.getElementById('buscar-outra-carona');
 // Avisos
 const avisoLotada = document.getElementById('aviso-lotada');
 const avisoCancelada = document.getElementById('aviso-cancelada');
+
+botaoSolicitarVaga.addEventListener('click', () => {
+  try {
+    criarSolicitacao();
+    carregarDetalhesOferta();
+  } catch (error) {
+    statusSolicitacao.hidden = false;
+    statusSolicitacao.textContent = `Erro: ${error.message}`;
+  }
+});
 
 function carregarDetalhesOferta() {
   const oferta = buscarOferta(idOferta);
@@ -88,7 +99,18 @@ function carregarDetalhesOferta() {
     motoristaNome.closest('.detalhe-motorista').hidden = true;
   }
 
+  const alunoAtual = obterAlunoAtual();
+  const solicitacaoExistente = alunoAtual
+    ? listarSolicitacoes().find(solicitacao =>
+        String(solicitacao.idOferta) === String(oferta.id) &&
+        String(solicitacao.raPassageiro) === String(alunoAtual.ra) &&
+        ['Pendente', 'Aceita'].includes(solicitacao.status)
+      )
+    : null;
+
   const solicitacaoIndisponivel = !ofertaAtiva || semVagas;
+  const solicitacaoBloqueada = !alunoAtual || solicitacaoExistente || solicitacaoIndisponivel;
+
   if (solicitacaoIndisponivel) {
     tituloVagas.textContent = ofertaCancelada
       ? 'Oferta cancelada'
@@ -96,25 +118,67 @@ function carregarDetalhesOferta() {
         ? 'Todas as vagas foram preenchidas'
         : 'Oferta indisponível';
     descricaoVagas.textContent = 'Não é possível solicitar vagas nesta oferta.';
+  } else if (!alunoAtual) {
+    tituloVagas.textContent = 'Aluno não selecionado';
+    descricaoVagas.textContent = 'Selecione um aluno na sua conta antes de solicitar esta vaga.';
+  } else if (solicitacaoExistente) {
+    tituloVagas.textContent = 'Solicitação já enviada';
+    descricaoVagas.textContent = 'Você já possui uma solicitação ativa para esta carona.';
   } else {
     const vagasOcupadas = Number(oferta.vagas) - vagasDisponiveis;
     tituloVagas.textContent = `${vagasDisponiveis} ${vagasDisponiveis === 1 ? 'vaga restante' : 'vagas restantes'}`;
     descricaoVagas.textContent = `${vagasOcupadas} ${vagasOcupadas === 1 ? 'vaga ocupada' : 'vagas ocupadas'} de ${oferta.vagas}.`;
   }
 
+  tipoSolicitacao.hidden = solicitacaoBloqueada;
+  statusSolicitacao.hidden = !solicitacaoExistente;
+
+  if (solicitacaoExistente) {
+    statusSolicitacao.textContent = `Solicitação ${solicitacaoExistente.status.toLowerCase()} · Tipo ${solicitacaoExistente.tipo}.`;
+  }
+
   avisoCancelada.hidden = !ofertaCancelada;
   avisoLotada.hidden = !ofertaAtiva || !semVagas;
-  botaoSolicitarVaga.hidden = solicitacaoIndisponivel;
-  botaoIndisponivel.hidden = !solicitacaoIndisponivel;
-  botaoIndisponivel.textContent = ofertaCancelada
-    ? 'Oferta cancelada'
-    : semVagas
-      ? 'Sem vagas'
-      : 'Oferta indisponível';
+  botaoSolicitarVaga.hidden = solicitacaoBloqueada;
+  botaoIndisponivel.hidden = !solicitacaoBloqueada;
+
+  if (!alunoAtual) {
+    botaoIndisponivel.textContent = 'Aluno não selecionado';
+  } else if (solicitacaoExistente) {
+    botaoIndisponivel.textContent = 'Solicitação já enviada';
+  } else if (ofertaCancelada) {
+    botaoIndisponivel.textContent = 'Oferta cancelada';
+  } else if (semVagas) {
+    botaoIndisponivel.textContent = 'Sem vagas';
+  } else {
+    botaoIndisponivel.textContent = 'Oferta indisponível';
+  }
+
   botaoBuscarOutraCarona.hidden = !solicitacaoIndisponivel;
 }
 
 carregarDetalhesOferta();
+
+function criarSolicitacao() {
+  const tipoSelecionado = document.querySelector('input[name="tipo"]:checked');
+  const alunoAtual = obterAlunoAtual();
+
+  if (!alunoAtual) {
+    throw new Error('Selecione um aluno antes de solicitar uma vaga.');
+  }
+
+  if (!tipoSelecionado) {
+    throw new Error('Selecione o tipo de solicitação.');
+  }
+
+  const solicitacao = {
+    raPassageiro: alunoAtual.ra,
+    idOferta: Number(idOferta),
+    tipo: tipoSelecionado.value,
+  };
+
+  adicionarSolicitacao(solicitacao);
+}
 
 function obterSentido(oferta) {
   const [origem, destino] = oferta.sentido.split('→').map(local => local.trim().toLowerCase());

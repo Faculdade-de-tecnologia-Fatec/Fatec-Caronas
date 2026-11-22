@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pesquisa.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/detalhe.css">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </a>
 
       <nav class="cabecalho__nav">
-        <a href="index.html" class="nav__link" data-tela="inicio">Início</a>
+        <a href="../index.html" class="nav__link" data-tela="inicio">Início</a>
         <a href="ofertas.html" class="nav__link" data-tela="ofertas">Minhas ofertas</a>
         <a href="solicitacoes.html" class="nav__link" data-tela="solicitacoes">Minhas solicitações</a>
         <a href="alunos.html" class="nav__link" data-tela="alunos">Alunos</a>
@@ -42,174 +42,93 @@
     </div>
   </header>
 
-    <main id="app" class="pagina-pesquisa">
-      <nav class="migalhas" aria-label="Caminho da página">
-        <a href="index.html">← &nbsp;Início</a> / Resultados
-      </nav>
-      <div class="pagina-titulo">
-        <h1>Resultados</h1>
-        <p>Encontre quem vai pelo mesmo caminho que você.</p>
-      </div>
+  <main id="app" class="pagina-detalhe">
+    <nav class="migalhas" aria-label="Caminho da página"><a href="../index.html">← &nbsp;Início</a> / Detalhe da carona</nav>
+    <div class="pagina-titulo"><h1>Detalhe da carona</h1><p>Confira os detalhes antes de solicitar sua vaga.</p></div>
 
-      <section class="resumo-busca" aria-label="Busca atual">
-        <svg
-          class="resumo-busca__icone"
-          width="23"
-          height="23"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <circle cx="10.5" cy="10.5" r="7.5" />
-          <path d="m16 16 5 5" />
-        </svg>
-        <div class="resumo-busca__texto">
-          <strong id="resumo-rota"></strong>
-          <p id="resumo-busca-detalhes"></p>
+    <div class="detalhe-layout">
+      <div class="detalhe-conteudo">
+        <div class="aviso aviso--lotada" id="aviso-lotada" hidden><strong>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_134_949)">
+              <path d="M10 6.66642V10M10 13.3336H10.0083M18.334 10C18.334 14.6028 14.6028 18.334 10 18.334C5.39727 18.334 1.66602 14.6028 1.66602 10C1.66602 5.39727 5.39727 1.66602 10 1.66602C14.6028 1.66602 18.334 5.39727 18.334 10Z" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_134_949">
+            <rect width="20" height="20" fill="white"/>
+            </clipPath>
+            </defs>
+          </svg>
+          Todas as vagas foram preenchidas</strong><p>Procure outra carona para o mesmo dia e região.</p>
         </div>
-        <a
-          class="botao botao--secundario resumo-busca__alterar"
-          href="index.html"
-          >Alterar busca</a
-        >
-      </section>
-
-      <div class="resultados-layout">
-        <aside
-          class="cartao filtros"
-          id="painel-filtros"
-          aria-labelledby="titulo-filtros"
-        >
-          <div class="filtros__puxador" aria-hidden="true"></div>
-          <div class="filtros__cabecalho">
-            <h2 id="titulo-filtros">
-              <span class="filtros__titulo-desktop">Refine sua busca</span
-              ><span class="filtros__titulo-mobile">Filtros</span>
-            </h2>
-            <button
-              class="filtros__fechar"
-              type="button"
-              id="fechar-filtros"
-              aria-label="Fechar filtros"
-            >
-              ×
-            </button>
+        <div class="aviso aviso--cancelada" id="aviso-cancelada" hidden><strong>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_134_949)">
+              <path d="M10 6.66642V10M10 13.3336H10.0083M18.334 10C18.334 14.6028 14.6028 18.334 10 18.334C5.39727 18.334 1.66602 14.6028 1.66602 10C1.66602 5.39727 5.39727 1.66602 10 1.66602C14.6028 1.66602 18.334 5.39727 18.334 10Z" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_134_949">
+            <rect width="20" height="20" fill="white"/>
+            </clipPath>
+            </defs>
+          </svg>
+          Esta carona foi cancelada</strong><p>A saída não acontecerá. Nenhuma vaga pode ser solicitada nesta oferta.</p>
+        </div>
+        <section class="cartao detalhe-trajeto" aria-label="Informações da carona">
+          <div class="detalhe-trajeto__cabecalho"><span class="chip" id="detalhe-sentido"></span><span id="detalhe-data"></span></div>
+          <h2 class="detalhe-trajeto__horario" id="detalhe-horario"></h2>
+          <div class="linha-trajeto">
+            <div class="linha-trajeto__ponto"><span class="linha-trajeto__marcador" aria-hidden="true"></span><div><strong id="detalhe-origem"></strong><p id="detalhe-origem-descricao"></p></div></div>
+            <div class="linha-trajeto__ponto"><span class="linha-trajeto__marcador linha-trajeto__marcador--final" aria-hidden="true"></span><div><strong id="detalhe-destino"></strong><p id="detalhe-destino-descricao"></p></div></div>
           </div>
-          <form id="form-filtros">
-            <fieldset class="sentido-opcoes">
-              <legend class="sr-only">Sentido</legend>
-              <label
-                ><input type="radio" name="sentido" value="Ida" checked /><span
-                  >Ida para a FATEC</span
-                ></label
-              ><label
-                ><input type="radio" name="sentido" value="Volta" /><span
-                  >Volta da FATEC</span
-                ></label
-              >
-            </fieldset>
-            <div class="campo">
-              <label class="campo__label" for="filtro-regiao">Região</label
-              ><select class="campo__input" id="filtro-regiao" name="regiao">
-              </select>
-            </div>
-            <div class="campo">
-              <label class="campo__label" for="filtro-dia">Dia da semana</label
-              ><select class="campo__input" id="filtro-dia" name="dia">
-                <option value="">Todos os dias</option>
-                <option value="Segunda" selected>Segunda-feira</option>
-                <option value="Terça">Terça-feira</option>
-                <option value="Quarta">Quarta-feira</option>
-                <option value="Quinta">Quinta-feira</option>
-                <option value="Sexta">Sexta-feira</option>
-                <option value="Sábado">Sábado</option>
-                <option value="Domingo">Domingo</option>
-              </select>
-            </div>
-            <div class="campo">
-              <label class="campo__label" for="filtro-horario"
-                >Horário de saída</label
-              ><input
-                class="campo__input"
-                type="time"
-                id="filtro-horario"
-                name="horario"
-                value="18:30"
-              />
-            </div>
-            <div class="campo">
-              <label class="campo__label" for="filtro-vagas"
-                >Vagas disponíveis</label
-              ><select class="campo__input" id="filtro-vagas" name="vagas">
-                <option value="1" selected>1 ou mais</option>
-                <option value="2">2 ou mais</option>
-                <option value="3">3 ou mais</option>
-                <option value="4">4 ou mais</option>
-              </select>
-            </div>
-            <button class="botao botao--bloco filtros__aplicar" type="submit" id="aplicar-filtros">
-              Aplicar filtros
-            </button>
-            <button class="filtros__limpar" type="button" id="limpar-filtros">
-              Limpar filtros
-            </button>
-          </form>
-        </aside>
-
-        <section class="resultados" aria-label="Caronas encontradas">
-          <div class="resultados__cabecalho">
-            <strong id="quantidade-resultados"></strong
-            ><span>Mais próximas do horário</span
-            ><button
-              class="botao botao--secundario resultados__abrir-filtros"
-              type="button"
-              id="abrir-filtros"
-            >
-              Filtros
-            </button>
-          </div>
-          <div id="lista-resultados">
-          </div>
-          <div class="cartao resultados-vazios" id="resultados-vazios" hidden>
-            <div class="resultados-vazios__icone" aria-hidden="true">
-              <svg
-                class="resumo-busca__icone"
-                width="23"
-                height="23"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <circle cx="10.5" cy="10.5" r="7.5" />
-                <path d="m16 16 5 5" />
+          <div class="detalhe-trajeto__informacoes">
+            <div class="detalhe-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.9994 9.99976C19.9994 14.9932 14.4609 20.1937 12.6011 21.7999C12.4279 21.9302 12.217 22.0006 12.0002 22.0006C11.7834 22.0006 11.5725 21.9302 11.3992 21.7999C9.53942 20.1937 4.00098 14.9932 4.00098 9.99976C4.00098 7.87784 4.84375 5.84282 6.34389 4.34239C7.84403 2.84196 9.87866 1.99902 12.0002 1.99902C14.1217 1.99902 16.1563 2.84196 17.6565 4.34239C19.1566 5.84282 19.9994 7.87784 19.9994 9.99976ZM14.9999 9.99976C14.9999 11.6568 13.6569 13 12.0002 13C10.3435 13 9.00048 11.6568 9.00048 9.99976C9.00048 8.34276 10.3435 6.99949 12.0002 6.99949C13.6569 6.99949 14.9999 8.34276 14.9999 9.99976Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
               </svg>
-            </div>
-            <h2>Nenhuma carona por aqui</h2>
-            <p>
-              Tente outra região ou ajuste o dia e o horário para encontrar uma
-              carona.
-            </p>
-            <button
-              class="botao botao--secundario"
-              type="button"
-              id="limpar-filtros-vazio"
-            >
-              Limpar filtros
-            </button>
+
+              <div><strong id="detalhe-ponto-encontro"></strong><p>Próximo ao ponto de ônibus. Combine o local exato após o aceite.</p></div></div>
+            <div class="detalhe-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 1.99902V5.99934M16 1.99902V5.99934M3 9.99966H21M8 14H8.01M12 14H12.01M16 14H16.01M8 18.0003H8.01M12 18.0003H12.01M16 18.0003H16.01M5 3.99918H19C20.1046 3.99918 21 4.89469 21 5.99934V20.0005C21 21.1051 20.1046 22.0006 19 22.0006H5C3.89543 22.0006 3 21.1051 3 20.0005V5.99934C3 4.89469 3.89543 3.99918 5 3.99918Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
+              </svg>
+              <div><strong id="detalhe-dias"></strong><p id="detalhe-previsao"></p></div></div>
           </div>
         </section>
+
+        <section class="cartao detalhe-motorista" aria-labelledby="titulo-motorista">
+          <h2 id="titulo-motorista">Quem vai dirigir</h2>
+          <div class="detalhe-motorista__perfil"><span class="detalhe-motorista__avatar" id="motorista-avatar"></span><div style="min-width: 0"><strong id="motorista-nome"></strong><p id="motorista-curso"></p></div></div>
+        </section>
       </div>
-    </main>
-    <footer class="rodape">
+
+      <aside class="cartao detalhe-reserva" id="painel-solicitacao" aria-label="Solicitar uma vaga">
+        <h2 id="titulo-vagas"></h2>
+        <p class="detalhe-reserva__descricao" id="descricao-vagas"></p>
+        <p class="detalhe-reserva__status" id="status-solicitacao" role="status" hidden></p>
+        <fieldset class="tipo-solicitacao" id="tipo-solicitacao"><legend class="sr-only">Tipo de solicitação</legend><label><input type="radio" name="tipo" value="Avulsa" checked><span>↗ &nbsp;Avulsa</span></label><label><input type="radio" name="tipo" value="Fixa"><span>↙ &nbsp;Fixa</span></label></fieldset>
+        <button class="botao botao--bloco detalhe-reserva__solicitar" type="button" id="solicitar-vaga">Solicitar vaga</button>
+        <button class="botao botao--bloco detalhe-reserva__indisponivel" type="button" id="botao-indisponivel" disabled hidden>Sem vagas</button>
+        <a class="botao botao--secundario botao--bloco detalhe-reserva__outra" href="pesquisa.html" id="buscar-outra-carona" hidden>Buscar outra carona</a>
+        <div class="detalhe-reserva__seguranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Encontre-se em um local público. Não compartilhe seu endereço residencial.</p></div>
+      </aside>
+    </div>
+    <section id="oferta-nao-encontrada" class="cartao estado-vazio" hidden>
+      <h2>Carona não encontrada</h2>
+      <p>
+        Esta carona pode ter sido removida ou o link pode estar incorreto.
+      </p>
+      <a href="pesquisa.html" class="botao">
+        Buscar outras caronas
+      </a>
+    </section>
+  </main>
+  <footer class="rodape">
       <span>© 2026 FATEC Caronas</span
       ><span>Sua região basta. Seu endereço fica com você.</span>
     </footer>
     <nav class="nav-mobile">
-    <a href="index.html" class="nav-mobile__link" data-tela="inicio">
+    <a href="../index.html" class="nav-mobile__link" data-tela="inicio">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
         <path d="M13.75 19.2493V11.9159C13.75 11.6728 13.6534 11.4397 13.4815 11.2678C13.3096 11.0959 13.0764 10.9993 12.8333 10.9993H9.16667C8.92355 10.9993 8.69039 11.0959 8.51849 11.2678C8.34658 11.4397 8.25 11.6728 8.25 11.9159V19.2493M2.75 9.16638C2.74994 8.8997 2.80806 8.63621 2.92031 8.39429C3.03255 8.15238 3.19623 7.93786 3.39992 7.76572L9.81658 2.26572C10.1475 1.98605 10.5667 1.83261 11 1.83261C11.4333 1.83261 11.8525 1.98605 12.1834 2.26572L18.6001 7.76572C18.8038 7.93786 18.9674 8.15238 19.0797 8.39429C19.1919 8.63621 19.2501 8.8997 19.25 9.16638V17.4164C19.25 17.9026 19.0568 18.3689 18.713 18.7127C18.3692 19.0566 17.9029 19.2497 17.4167 19.2497H4.58333C4.0971 19.2497 3.63079 19.0566 3.28697 18.7127C2.94315 18.3689 2.75 17.9026 2.75 17.4164V9.16638Z"/>
       </svg>
@@ -235,6 +154,6 @@
     </a>
   </nav>
   </body>
-  <script src="js/dados.js"></script>
-  <script src="js/pesquisa.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/detalhe.js"></script>
 </html>

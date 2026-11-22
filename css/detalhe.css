@@ -135,6 +135,7 @@
 }
 .detalhe-motorista__avatar {
   display: flex;
+  flex: 0 0 auto;
   justify-content: center;
   align-items: center;
   width: 44px;
@@ -170,9 +171,21 @@
 }
 .detalhe-reserva__descricao {
   margin-top: 20px;
+  margin-bottom: 20px;
   color: var(--cor-texto-secundario);
   font-size: 13px;
   line-height: 1.6;
+}
+.detalhe-reserva__status {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--cor-fundo);
+  color: var(--cor-primaria);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 12px;
 }
 .tipo-solicitacao {
   display: flex;
