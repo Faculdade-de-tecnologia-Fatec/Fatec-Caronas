@@ -57,6 +57,8 @@
 }
 .filtros {
   padding: 22px;
+  position: sticky;
+  top: 100px;
 }
 .filtros__cabecalho h2 {
   font-size: 20px;

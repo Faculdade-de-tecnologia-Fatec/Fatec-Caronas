@@ -7,7 +7,6 @@ const vagas = params.get('vagas');
 
 // Filtros
 const formFiltros = document.getElementById('form-filtros');
-const sentidoSelecionado = document.querySelector('input[name="sentido"]:checked');
 const regiaoSelecionada = document.getElementById('filtro-regiao');
 const diaSelecionado = document.getElementById('filtro-dia');
 const horarioSelecionado = document.getElementById('filtro-horario');
@@ -19,7 +18,6 @@ const quantidadeResultados = document.getElementById('quantidade-resultados');
 const estadoSemResultados = document.getElementById('resultados-vazios');
 
 // Botões
-const botaoAplicarFiltros = document.getElementById('aplicar-filtros');
 const botaoLimparFiltros = document.getElementById('limpar-filtros');
 const botaoLimparFiltrosVazio = document.getElementById('limpar-filtros-vazio');
 
