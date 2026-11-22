@@ -19,17 +19,14 @@ const detalhePrevisao = document.getElementById('detalhe-previsao');
 const ofertaNaoEncontrada = document.getElementById('oferta-nao-encontrada');
 
 // RF13: Informações do motorista responsável pela oferta.
-const tituloMotorista = document.getElementById('titulo-motorista');
 const motoristaAvatar = document.getElementById('motorista-avatar');
 const motoristaNome = document.getElementById('motorista-nome');
 const motoristaCurso = document.getElementById('motorista-curso');
 
 // RF14: Elementos para solicitar uma vaga na carona.
-const painelSolicitacao = document.getElementById('painel-solicitacao');
 const tituloVagas = document.getElementById('titulo-vagas');
 const descricaoVagas = document.getElementById('descricao-vagas');
 const tipoSolicitacao = document.getElementById('tipo-solicitacao');
-const tipoSelecionado = document.querySelector('input[name="tipo"]:checked');
 const statusSolicitacao = document.getElementById('status-solicitacao');
 
 // Botões de solicitação e navegação.
@@ -84,11 +81,13 @@ function carregarDetalhesOferta() {
   detalheData.textContent = oferta.status;
   detalheHorario.textContent = oferta.horarios;
   detalheOrigem.textContent = origem;
-  detalheOrigemDescricao.textContent = `Região ${oferta.regiao}`;
+  detalheOrigemDescricao.textContent = origem.toLowerCase().includes('fatec')
+    ? 'Campus da Fatec'
+    : `Região ${oferta.regiao}`;
   detalheDestino.textContent = destino;
-  detalheDestinoDescricao.textContent = destino.toLowerCase() === 'fatec'
+  detalheDestinoDescricao.textContent = destino.toLowerCase().includes('fatec')
     ? 'Entrada principal do campus'
-    : 'Destino da carona';
+    : `Destino da carona · região ${oferta.regiao}`;
   detalhePontoEncontro.textContent = `${oferta.pontoEncontro} · região ${oferta.regiao}`;
   detalheDias.textContent = oferta.dias;
   detalhePrevisao.textContent = oferta.combustivel
@@ -230,6 +229,7 @@ function criarSolicitacao() {
   }
 
   const solicitacao = {
+    data: new Date().toLocaleDateString('en-CA'),
     raPassageiro: alunoAtual.ra,
     idOferta: Number(idOferta),
     tipo: tipoSelecionado.value
@@ -245,8 +245,8 @@ function obterSentido(oferta) {
     .split('→')
     .map(local => local.trim().toLowerCase());
 
-  if (destino === 'fatec') return '↗ Ida';
-  if (origem === 'fatec') return '↙ Volta';
+  if (destino?.includes('fatec')) return '↗ Ida';
+  if (origem?.includes('fatec')) return '↙ Volta';
 
   return null;
 }

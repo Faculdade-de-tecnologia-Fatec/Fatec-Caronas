@@ -26,6 +26,7 @@ const botaoLimparFiltrosVazio = document.getElementById('limpar-filtros-vazio');
 const painelFiltrosMobile = document.getElementById('painel-filtros');
 const botaoAbrirFiltros = document.getElementById('abrir-filtros');
 const botaoFecharFiltros = document.getElementById('fechar-filtros');
+const puxadorFiltros = document.getElementById('puxador-filtros');
 
 // RF12: Abre o painel de filtros no mobile.
 botaoAbrirFiltros.addEventListener('click', () => {
@@ -33,9 +34,12 @@ botaoAbrirFiltros.addEventListener('click', () => {
 });
 
 // Fecha o painel de filtros no mobile.
-botaoFecharFiltros.addEventListener('click', () => {
-  painelFiltrosMobile.classList.remove('aberto');
-});
+botaoFecharFiltros.addEventListener('click', fecharFiltrosMobile);
+
+function fecharFiltrosMobile() {
+  painelFiltrosMobile.classList.remove('aberto', 'arrastando');
+  painelFiltrosMobile.style.transform = '';
+}
 
 // RF12: Remove os filtros e atualiza os resultados.
 botaoLimparFiltros.addEventListener('click', () => {
@@ -86,7 +90,7 @@ function iniciarPesquisa() {
   regiaoSelecionada.value = params.get('regiao') || '';
   diaSelecionado.value = params.get('dia') || '';
   horarioSelecionado.value = params.get('horario') || '';
-  vagasSelecionadas.value = params.get('vagas') || '';
+  vagasSelecionadas.value = params.get('vagas') || '1';
 
   listarResultadosFiltrados();
 }
@@ -150,8 +154,8 @@ function obterSentido(oferta) {
     .split('→')
     .map(local => local.trim().toLowerCase());
 
-  if (destino === 'fatec') return '↗ Ida';
-  if (origem === 'fatec') return '↙ Volta';
+  if (destino?.includes('fatec')) return '↗ Ida';
+  if (origem?.includes('fatec')) return '↙ Volta';
 
   return null;
 }
@@ -319,18 +323,75 @@ function verificarDia(diasOferta, diaPesquisado) {
   if (!diaPesquisado) return true;
 
   const normalizar = texto => texto.trim().toLowerCase();
-
   const dias = normalizar(diasOferta);
   const pesquisa = normalizar(diaPesquisado);
 
   if (dias === 'segunda a sexta') {
-    return ['segunda', 'terça', 'quarta', 'quinta', 'sexta']
-      .includes(pesquisa);
+    return ['segunda', 'terça', 'quarta', 'quinta', 'sexta'].includes(pesquisa);
   }
 
   if (dias === 'todos os dias') {
     return true;
   }
 
-  return dias.split(',').map(normalizar).includes(pesquisa);
+  const diasSeparados = dias
+    .split(/[,;]|\s+e\s+/)
+    .map(normalizar)
+    .filter(Boolean);
+
+  return diasSeparados.includes(pesquisa);
 }
+
+let inicioArrasto = null;
+let arrastoAtual = 0;
+let arrastoFoiMovimento = false;
+
+puxadorFiltros?.addEventListener('click', () => {
+  if (arrastoFoiMovimento) {
+    arrastoFoiMovimento = false;
+    return;
+  }
+  fecharFiltrosMobile();
+});
+
+puxadorFiltros?.addEventListener('pointerdown', (evento) => {
+  if (!window.matchMedia('(max-width: 768px)').matches ||
+      !painelFiltrosMobile.classList.contains('aberto')) return;
+
+  inicioArrasto = evento.clientY;
+  arrastoAtual = 0;
+  arrastoFoiMovimento = false;
+  painelFiltrosMobile.classList.add('arrastando');
+  puxadorFiltros.setPointerCapture(evento.pointerId);
+});
+
+puxadorFiltros?.addEventListener('pointermove', (evento) => {
+  if (inicioArrasto === null) return;
+
+  arrastoAtual = Math.max(0, evento.clientY - inicioArrasto);
+  if (arrastoAtual > 5) arrastoFoiMovimento = true;
+  painelFiltrosMobile.style.transform = `translateY(${arrastoAtual}px)`;
+});
+
+puxadorFiltros?.addEventListener('pointerup', () => {
+  if (inicioArrasto === null) return;
+
+  const deveFechar = arrastoAtual >= 80 ||
+    arrastoAtual >= painelFiltrosMobile.offsetHeight * 0.18;
+
+  inicioArrasto = null;
+  painelFiltrosMobile.classList.remove('arrastando');
+  painelFiltrosMobile.style.transform = '';
+
+  if (deveFechar) {
+    fecharFiltrosMobile();
+  }
+});
+
+puxadorFiltros?.addEventListener('pointercancel', () => {
+  inicioArrasto = null;
+  arrastoAtual = 0;
+  arrastoFoiMovimento = false;
+  painelFiltrosMobile.classList.remove('arrastando');
+  painelFiltrosMobile.style.transform = '';
+});
