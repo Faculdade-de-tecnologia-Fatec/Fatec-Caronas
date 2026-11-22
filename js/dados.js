@@ -2,7 +2,6 @@
 const CHAVE_DADOS = 'fatec_caronas_dados';
 const CHAVE_ALUNO_ATUAL = 'fatec_caronas_aluno_atual';
 
-// Estrutura inicial com dados de exemplo
 function criarDadosIniciais() {
   return {
     alunos: [
@@ -11,35 +10,35 @@ function criarDadosIniciais() {
         nome: 'Ana Silva',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '1º semestre',
-        contato: 'ana@email.com'
+        contato: 'ana.silva@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026002',
         nome: 'Carlos Souza',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '2º semestre',
-        contato: '11999990001'
+        contato: 'carlos.souza@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026003',
         nome: 'Mariana Oliveira',
         curso: 'Gestão Empresarial',
         semestre: '3º semestre',
-        contato: 'mariana@email.com'
+        contato: 'mariana.oliveira@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026004',
         nome: 'Pedro Santos',
         curso: 'Desenvolvimento de Software Multiplataforma',
         semestre: '4º semestre',
-        contato: '11999990002'
+        contato: 'pedro.santos@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026005',
         nome: 'Juliana Costa',
         curso: 'Gestão Empresarial',
         semestre: '2º semestre',
-        contato: 'juliana@email.com'
+        contato: 'juliana.costa@alunos.cps.sp.gv.br'
       }
     ],
 
@@ -47,7 +46,7 @@ function criarDadosIniciais() {
       {
         id: 1,
         raMotorista: '2026001',
-        sentido: 'Atibaia → Fatec',
+        sentido: 'Atibaia → Fatec - Atibaia',
         regiao: 'Centro',
         pontoEncontro: 'Praça da Matriz',
         dias: 'Segunda a sexta',
@@ -59,7 +58,7 @@ function criarDadosIniciais() {
       {
         id: 2,
         raMotorista: '2026002',
-        sentido: 'Bragança Paulista → Fatec',
+        sentido: 'Bragança Paulista → Fatec - Atibaia',
         regiao: 'Centro',
         pontoEncontro: 'Terminal Rodoviário',
         dias: 'Segunda, quarta e sexta',
@@ -71,9 +70,9 @@ function criarDadosIniciais() {
       {
         id: 3,
         raMotorista: '2026004',
-        sentido: 'Fatec → Piracaia',
+        sentido: 'Piracaia → Fatec - Atibaia',
         regiao: 'Jardim Europa',
-        pontoEncontro: 'Entrada do bairro',
+        pontoEncontro: 'Praça Da Matriz',
         dias: 'Terça e quinta',
         horarios: '17:45',
         vagas: 3,
@@ -120,7 +119,6 @@ function criarDadosIniciais() {
 }
 
 let dados = null;
-// Carrega os dados do localStorage
 function carregar() {
   const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
 
@@ -140,7 +138,6 @@ function carregar() {
   return dadosIniciais;
 }
 
-// Salva os dados no localStorage
 function salvar() {
   localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
 }
@@ -149,39 +146,93 @@ function salvar() {
 // Inicializa os dados do sistema
 dados = carregar();
 
-// ==============================
-// ALUNOS
-// ==============================
-
-// Lista todos os alunos
 function listarAlunos() {
   return dados.alunos;
 }
 
-// Busca um aluno pelo RA
 function buscarAluno(ra) {
-  return dados.alunos.find(aluno => aluno.ra === String(ra));
+  return dados.alunos.find(
+    aluno => aluno.ra === String(ra)
+  );
 }
 
-// Adiciona um aluno
-function adicionarAluno(aluno) {
-  if (!aluno.ra || !aluno.nome) {
-    throw new Error('RA e nome são obrigatórios.');
-  }
+function validarAluno(dadosAluno, raOriginal = null) {
+  const erros = {};
 
-  if (buscarAluno(aluno.ra)) {
-    throw new Error('Já existe um aluno cadastrado com esse RA.');
-  }
+  const campos = ['nome', 'ra', 'curso', 'semestre', 'contato'];
 
-  dados.alunos.push({
-    ...aluno,
-    ra: String(aluno.ra)
+  campos.forEach(campo => {
+    if (!String(dadosAluno[campo] ?? '').trim()) {
+      erros[campo] = 'Este campo é obrigatório.';
+    }
   });
 
-  salvar();
+  const ra = String(dadosAluno.ra ?? '').trim();
+
+  const raDuplicado = dados.alunos.some(aluno =>
+    aluno.ra === ra && aluno.ra !== String(raOriginal)
+  );
+
+  if (ra && raDuplicado) {
+    erros.ra = 'Já existe um aluno cadastrado com esse RA.';
+  }
+
+  return erros;
 }
 
-// Remove um aluno pelo RA
+function adicionarAluno(aluno) {
+  const erros = validarAluno(aluno);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para cadastro.');
+  }
+
+  const novoAluno = {
+    nome: aluno.nome.trim(),
+    ra: String(aluno.ra).trim(),
+    curso: aluno.curso.trim(),
+    semestre: aluno.semestre.trim(),
+    contato: aluno.contato.trim()
+  };
+
+  dados.alunos.push(novoAluno);
+  salvar();
+
+  return novoAluno;
+}
+
+function editarAluno(raOriginal, novosDados) {
+  const aluno = buscarAluno(raOriginal);
+
+  if (!aluno) {
+    throw new Error('Aluno não encontrado.');
+  }
+
+  const erros = validarAluno(novosDados, raOriginal);
+
+  if (Object.keys(erros).length > 0) {
+    throw new Error('Dados inválidos para edição.');
+  }
+
+  const raAntigo = aluno.ra;
+
+  aluno.nome = novosDados.nome.trim();
+  aluno.ra = String(novosDados.ra).trim();
+  aluno.curso = novosDados.curso.trim();
+  aluno.semestre = novosDados.semestre.trim();
+  aluno.contato = novosDados.contato.trim();
+
+  if (
+    localStorage.getItem(CHAVE_ALUNO_ATUAL) === raAntigo
+  ) {
+    localStorage.setItem(CHAVE_ALUNO_ATUAL, aluno.ra);
+  }
+
+  salvar();
+
+  return aluno;
+}
+
 function removerAluno(ra) {
   dados.alunos = dados.alunos.filter(
     aluno => aluno.ra !== String(ra)
@@ -206,26 +257,111 @@ function buscarOferta(id) {
   );
 }
 
+// Valida os dados da oferta
+function validarOferta(dadosOferta) {
+  const erros = [];
+
+  if (!dadosOferta.sentido) {
+    erros.push({
+      campo: 'sentido',
+      mensagem: 'Selecione o sentido da carona.'
+    });
+  }
+
+  if (!dadosOferta.regiao) {
+    erros.push({
+      campo: 'regiao',
+      mensagem: 'Selecione uma região.'
+    });
+  }
+
+  if (!dadosOferta.pontoEncontro ||
+      !dadosOferta.pontoEncontro.trim()) {
+    erros.push({
+      campo: 'pontoEncontro',
+      mensagem: 'Informe o ponto aproximado de encontro.'
+    });
+  }
+
+  if (!dadosOferta.dias ||
+      (Array.isArray(dadosOferta.dias) &&
+       dadosOferta.dias.length === 0)) {
+    erros.push({
+      campo: 'dias',
+      mensagem: 'Selecione pelo menos um dia da semana.'
+    });
+  }
+
+  if (!dadosOferta.horarios) {
+    erros.push({
+      campo: 'horarios',
+      mensagem: 'Selecione um horário.'
+    });
+  }
+
+  if (
+    dadosOferta.vagas === '' ||
+    dadosOferta.vagas === null ||
+    dadosOferta.vagas === undefined ||
+    Number(dadosOferta.vagas) <= 0
+  ) {
+    erros.push({
+      campo: 'vagas',
+      mensagem: 'A quantidade de vagas deve ser maior que zero.'
+    });
+  }
+
+  if (!dadosOferta.combustivel) {
+    erros.push({
+      campo: 'combustivel',
+      mensagem: 'Selecione uma opção de combustível.'
+    });
+  }
+
+  return erros;
+}
+
 // Adiciona uma oferta
 function adicionarOferta(oferta) {
-  // RN11: somente aluno cadastrado pode publicar
+  // RN11: somente aluno cadastrado pode publicar.
   if (!buscarAluno(oferta.raMotorista)) {
     throw new Error('Somente alunos cadastrados podem publicar ofertas.');
   }
 
-  if (!oferta.sentido || !oferta.regiao || !oferta.vagas) {
-    throw new Error('Preencha os dados obrigatórios da oferta.');
+  // Verifica os campos obrigatórios.
+  if (
+    !oferta.sentido ||
+    !oferta.regiao ||
+    !oferta.pontoEncontro ||
+    !oferta.dias ||
+    !oferta.horarios ||
+    !oferta.combustivel
+  ) {
+    throw new Error('Preencha todos os campos da oferta.');
   }
 
-  const novaOferta = {
-    ...oferta,
-    id: Date.now(),
-    vagas: Number(oferta.vagas),
-    status: oferta.status || 'Ativa'
-  };
+  // Verifica se a quantidade de vagas é válida.
+  const quantidadeVagas = Number(oferta.vagas);
 
+  if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
+    throw new Error('A quantidade de vagas deve ser maior que zero.');
+  }
+
+  const maiorId = dados.ofertas.reduce((maior, ofertaAtual) => {
+  return Math.max(maior, Number(ofertaAtual.id) || 0);
+}, 0);
+
+const novaOferta = {
+  ...oferta,
+  id: maiorId + 1,
+  vagas: Number(oferta.vagas),
+  status: 'Ativa'
+};
+
+  // Adiciona a oferta à lista.
   dados.ofertas.push(novaOferta);
 
+  // Salva os dados no localStorage.
   salvar();
 
   return novaOferta;
@@ -324,7 +460,9 @@ function adicionarSolicitacao(solicitacao) {
 
   const novaSolicitacao = {
     ...solicitacao,
-    id: Date.now(),
+    id: dados.solicitacoes.length
+      ? Math.max(...dados.solicitacoes.map(solicitacao => Number(solicitacao.id))) + 1
+      : 1,
     status: 'Pendente'
   };
 

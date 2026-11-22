@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de alunos | FATEC Caronas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
+    <link rel="stylesheet" href="../css/alunos.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main id="app">
+      <section class="alunos" id="app-alunos">
+        <div class="alunos_topo">
+          <div>
+            <h1 class="alunos_titulo">Lista de alunos</h1>
+            <p class="alunos_subtitulo">Perfis acadêmicos que fazem parte da nossa comunidade.</p>
+          </div>
+          <a href="../pages/cadastro-aluno.html" class="alunos_botao">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8 3V13M3 8H13"/>
+            </svg>
+            Cadastrar aluno
+          </a>
+        </div>
+
+        <form class="busca" id="form-busca">
+          <label class="busca_rotulo" for="campo-busca">Buscar aluno por nome ou RA</label>
+          <div class="busca_linha">
+            <input class="busca_campo" type="search" id="campo-busca" placeholder="Nome ou RA acadêmico" autocomplete="off">
+            <button class="alunos_botao" type="submit">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="7" cy="7" r="4.5"/>
+                <path d="M10.5 10.5L13.5 13.5"/>
+              </svg>
+              Buscar aluno
+            </button>
+          </div>
+        </form>
+
+        <h2 class="alunos_total" id="total-alunos"></h2>
+
+        <section class="tabela">
+          <div class="tabela_cabecalho">
+            <span>Aluno</span>
+            <span>RA acadêmico</span>
+            <span>Curso / semestre</span>
+            <span>Contato</span>
+            <span>Ações</span>
+          </div>
+          <div id="lista-alunos"></div>
+          <div class="tabela_rodape">
+            <span id="info-exibicao"></span>
+            <div class="paginacao">
+              <button class="paginacao_botao" type="button" id="pagina-anterior" aria-label="Página anterior">&lsaquo;</button>
+              <span id="info-pagina"></span>
+              <button class="paginacao_botao" type="button" id="pagina-seguinte" aria-label="Próxima página">&rsaquo;</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/dados.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/modal.js"></script>
+    <script src="../js/alunos.js"></script>
+  </body>
+</html>
