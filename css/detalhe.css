@@ -168,6 +168,8 @@
 }
 .detalhe-reserva {
   padding: 24px;
+  position: sticky;
+  top: 100px;
 }
 .detalhe-reserva__descricao {
   margin-top: 20px;
