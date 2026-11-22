@@ -1,0 +1,371 @@
+.pagina-detalhe {
+  max-width: 1200px !important;
+}
+.migalhas {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+  margin: 8px 0 16px;
+}
+.migalhas a {
+  color: var(--cor-texto-secundario);
+}
+.pagina-titulo {
+  margin-bottom: 30px;
+}
+.pagina-titulo h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+.pagina-titulo p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--cor-texto-secundario);
+}
+.detalhe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(270px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.detalhe-conteudo {
+  min-width: 0;
+}
+.detalhe-trajeto,
+.detalhe-motorista {
+  padding: 24px;
+}
+.detalhe-trajeto__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+.detalhe-trajeto__horario {
+  font-size: 34px;
+  margin: 24px 0 22px;
+  letter-spacing: -0.8px;
+}
+.linha-trajeto {
+  position: relative;
+  margin-left: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.linha-trajeto::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 32px;
+  left: 5px;
+  width: 2px;
+  background: var(--cor-primaria);
+}
+.linha-trajeto__ponto {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  position: relative;
+}
+.linha-trajeto__marcador {
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  border: 2px solid var(--cor-primaria);
+  background: #fff;
+  border-radius: 50%;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.linha-trajeto__marcador--final {
+  background: var(--cor-primaria);
+}
+.linha-trajeto__ponto strong,
+.detalhe-info strong {
+  font-size: 15px;
+}
+.linha-trajeto__ponto p,
+.detalhe-info p {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+.detalhe-trajeto__informacoes {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cor-borda);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.detalhe-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.detalhe-info svg {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  fill: none;
+  stroke: var(--cor-primaria);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.detalhe-motorista {
+  margin-top: 24px;
+}
+.detalhe-motorista h2,
+.detalhe-reserva h2 {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+.detalhe-motorista__perfil {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 22px 0;
+}
+.detalhe-motorista__avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+  font-weight: 700;
+  font-size: 15px;
+}
+.detalhe-motorista__perfil strong {
+  font-size: 15px;
+}
+.detalhe-motorista__perfil p {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  margin-top: 4px;
+}
+.detalhe-motorista blockquote {
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 18px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.6;
+  font-size: 15px;
+}
+.detalhe-motorista__nota {
+  margin-top: 18px;
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+}
+.detalhe-reserva {
+  padding: 24px;
+}
+.detalhe-reserva__descricao {
+  margin-top: 20px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.tipo-solicitacao {
+  display: flex;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-fundo);
+  margin: 20px 0;
+}
+.tipo-solicitacao label {
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+}
+.tipo-solicitacao input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.tipo-solicitacao span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  font-size: 14px;
+  border-radius: 999px;
+  color: var(--cor-texto-secundario);
+}
+.tipo-solicitacao input:checked + span {
+  background: #fff;
+  color: var(--cor-primaria);
+  font-weight: 600;
+}
+.tipo-solicitacao input:focus-visible + span {
+  outline: 2px solid var(--cor-primaria);
+}
+.detalhe-reserva__solicitar,
+.detalhe-reserva__indisponivel,
+.detalhe-reserva__outra {
+  border-radius: 999px;
+}
+.detalhe-reserva__indisponivel {
+  background: var(--cor-neutro);
+  color: var(--cor-texto-secundario);
+  border-color: var(--cor-neutro);
+  cursor: not-allowed;
+}
+.detalhe-reserva__outra {
+  margin-top: 14px;
+}
+.detalhe-reserva__seguranca {
+  border-top: 1px solid var(--cor-borda);
+  margin-top: 20px;
+  padding-top: 20px;
+  display: flex;
+  gap: 10px;
+  color: var(--cor-texto-secundario);
+}
+.detalhe-reserva__seguranca svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.detalhe-reserva__seguranca p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.estado-vazio {
+  max-width: 760px;
+  margin: 80px auto;
+  padding: 56px 40px;
+  text-align: center;
+}
+.estado-vazio__icone {
+  font-size: 48px;
+  color: var(--cor-primaria, #b91c1c);
+  margin-bottom: 16px;
+}
+.estado-vazio h2 {
+  margin-bottom: 12px;
+}
+.estado-vazio p {
+  margin-bottom: 24px;
+  color: #6b7280;
+}
+.estado-vazio[hidden] {
+  display: none;
+}
+.aviso {
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.aviso strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aviso strong svg {
+  flex: 0 0 20px;
+}
+.aviso p {
+  margin: 6px 0 0 25px;
+  font-size: 12px;
+}
+.aviso--lotada {
+  color: var(--cor-texto-secundario);
+}
+.aviso--cancelada {
+  color: var(--cor-primaria);
+  background: var(--cor-primaria-clara);
+}
+.rodape {
+  background: #fff;
+  border-top: 1px solid var(--cor-borda);
+  padding: 22px max(5%, calc((100% - 1200px) / 2));
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 768px) {
+  .pagina-detalhe {
+    padding-top: 26px !important;
+  }
+  .migalhas {
+    margin: 0 0 16px;
+    font-size: 13px;
+  }
+  .pagina-titulo {
+    margin-bottom: 26px;
+  }
+  .pagina-titulo h1 {
+    font-size: 26px;
+  }
+  .pagina-titulo p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .detalhe-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .detalhe-conteudo,
+  .detalhe-reserva {
+    width: 100%;
+  }
+  .detalhe-trajeto,
+  .detalhe-motorista,
+  .detalhe-reserva {
+    padding: 24px;
+  }
+  .detalhe-trajeto__cabecalho {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .detalhe-trajeto__horario {
+    margin: 26px 0;
+    font-size: 34px;
+  }
+  .linha-trajeto {
+    gap: 30px;
+  }
+  .detalhe-trajeto__informacoes {
+    gap: 24px;
+  }
+  .detalhe-motorista {
+    margin-top: 24px;
+  }
+  .rodape {
+    display: none;
+  }
+}
