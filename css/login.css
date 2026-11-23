@@ -156,12 +156,22 @@ form .campo{
         padding: 10px;
         border-radius: var(--raio);
         border: 1px solid var(--cor-borda);
+        transition: border-color var(--transicao), box-shadow var(--transicao);
     }
     .error-message{
         font-size: var(--texto-legenda);
         color: var(--cor-primaria);
         margin-top: 5px;
     }
+}
+form .campo input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px var(--cor-foco);
+}
+form .campo input.erro {
+    border-color: var(--cor-primaria);
+    background-color: var(--cor-primaria-clara);
 }
 button[type="submit"]{
     width: 100%;
@@ -323,13 +333,6 @@ button[type="submit"]{
         min-height: 48px;
         padding: 12px 14px;
         font-size: var(--texto-corpo);
-        transition: border-color var(--transicao), box-shadow var(--transicao);
-    }
-
-    form .campo input:focus {
-        outline: none;
-        border-color: var(--cor-primaria);
-        box-shadow: 0 0 0 3px var(--cor-foco);
     }
 
     form .campo .error-message:empty {

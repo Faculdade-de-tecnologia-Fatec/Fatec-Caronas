@@ -29,7 +29,9 @@ function obterPaginaAtual() {
     'alunos.html': 'alunos',
     'cadastro-aluno.html': 'alunos',
     'conta.html': 'conta',
-    'resultados.html': 'inicio'
+    'resultados.html': 'inicio',
+    'pesquisa.html': 'inicio',
+    'detalhe.html': 'inicio'
   };
 
   return paginas[arquivo];
