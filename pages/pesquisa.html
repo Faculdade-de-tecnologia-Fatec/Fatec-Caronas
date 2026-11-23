@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pesquisa.css">
+</head>
+<body>
+  <div id="header"></div>
+
+    <main id="app" class="pagina-pesquisa">
+      <nav class="migalhas" aria-label="Caminho da página">
+        <a href="../../index.html">← &nbsp;Início</a> / Resultados
+      </nav>
+      <div class="pagina-titulo">
+        <h1>Resultados</h1>
+        <p>Encontre quem vai pelo mesmo caminho que você.</p>
+      </div>
+
+      <section class="resumo-busca" aria-label="Busca atual">
+        <svg
+          class="resumo-busca__icone"
+          width="23"
+          height="23"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 5 5" />
+        </svg>
+        <div class="resumo-busca__texto">
+          <strong id="resumo-rota"></strong>
+          <p id="resumo-busca-detalhes"></p>
+        </div>
+        <a
+          class="botao botao--secundario resumo-busca__alterar"
+          href="../../index.html"
+          >Alterar busca</a
+        >
+      </section>
+
+      <div class="resultados-layout">
+        <aside
+          class="cartao filtros"
+          id="painel-filtros"
+          aria-labelledby="titulo-filtros"
+        >
+          <button
+            class="filtros__puxador"
+            id="puxador-filtros"
+            type="button"
+            aria-label="Fechar filtros"
+          ></button>
+          <div class="filtros__cabecalho">
+            <h2 id="titulo-filtros">
+              <span class="filtros__titulo-desktop">Refine sua busca</span
+              ><span class="filtros__titulo-mobile">Filtros</span>
+            </h2>
+            <button
+              class="filtros__fechar"
+              type="button"
+              id="fechar-filtros"
+              aria-label="Fechar filtros"
+              hidden
+            >
+              ×
+            </button>
+          </div>
+          <form id="form-filtros">
+            <fieldset class="sentido-opcoes">
+              <legend class="sr-only">Sentido</legend>
+              <label
+                ><input type="radio" name="sentido" value="Ida" checked /><span
+                  >Ida para a FATEC</span
+                ></label
+              ><label
+                ><input type="radio" name="sentido" value="Volta" /><span
+                  >Volta da FATEC</span
+                ></label
+              >
+            </fieldset>
+            <div class="campo">
+              <label class="campo__label" for="filtro-regiao">Região</label
+              ><select class="campo__input" id="filtro-regiao" name="regiao">
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="filtro-dia">Dia da semana</label
+              ><select class="campo__input" id="filtro-dia" name="dia">
+                <option value="">Todos os dias</option>
+                <option value="segunda" selected>Segunda-feira</option>
+                <option value="terça">Terça-feira</option>
+                <option value="quarta">Quarta-feira</option>
+                <option value="quinta">Quinta-feira</option>
+                <option value="sexta">Sexta-feira</option>
+                <option value="sábado">Sábado</option>
+                <option value="domingo">Domingo</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="filtro-horario"
+                >Horário de saída</label
+              ><input
+                class="campo__input"
+                type="time"
+                id="filtro-horario"
+                name="horario"
+                value="18:30"
+              />
+            </div>
+            <div class="campo">
+              <label class="campo__label" for="filtro-vagas"
+                >Vagas disponíveis</label
+              ><select class="campo__input" id="filtro-vagas" name="vagas">
+                <option value="1" selected>1 ou mais</option>
+                <option value="2">2 ou mais</option>
+                <option value="3">3 ou mais</option>
+                <option value="4">4 ou mais</option>
+              </select>
+            </div>
+            <button class="botao botao--bloco filtros__aplicar" type="submit" id="aplicar-filtros">
+              Aplicar filtros
+            </button>
+            <button class="filtros__limpar" type="button" id="limpar-filtros">
+              Limpar filtros
+            </button>
+          </form>
+        </aside>
+
+        <section class="resultados" aria-label="Caronas encontradas">
+          <div class="resultados__cabecalho">
+            <strong id="quantidade-resultados"></strong
+            ><span>Mais próximas do horário</span
+            ><button
+              class="botao botao--secundario resultados__abrir-filtros"
+              type="button"
+              id="abrir-filtros"
+            >
+              Filtros
+            </button>
+          </div>
+          <div id="lista-resultados">
+          </div>
+          <div class="cartao resultados-vazios" id="resultados-vazios" hidden>
+            <div class="resultados-vazios__icone" aria-hidden="true">
+              <svg
+                class="resumo-busca__icone"
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="10.5" cy="10.5" r="7.5" />
+                <path d="m16 16 5 5" />
+              </svg>
+            </div>
+            <h2>Nenhuma carona por aqui</h2>
+            <p>
+              Tente outra região ou ajuste o dia e o horário para encontrar uma
+              carona.
+            </p>
+            <button
+              class="botao botao--secundario"
+              type="button"
+              id="limpar-filtros-vazio"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/components.js" defer></script>
+    <script src="../js/dados.js"></script>
+    <script src="../js/pesquisa.js"></script>
+  </body>
+</html>

@@ -376,6 +376,55 @@ function removerOferta(id) {
   salvar();
 }
 
+// Cancela uma oferta pelo ID
+function cancelarOferta(id) {
+  const oferta = buscarOferta(id);
+
+  if (!oferta) {
+    throw new Error("Oferta não encontrada.");
+  }
+
+  oferta.status = "Cancelada";
+
+  salvar();
+}
+
+// Atualiza uma oferta pelo ID
+function editarOferta(id, ofertaAtualizada) {
+  const oferta = buscarOferta(id);
+
+  if (!oferta) {
+    throw new Error('Oferta não encontrada.');
+  }
+
+  if (temAceita(oferta)) {
+    throw new Error('Não é possível editar uma oferta com solicitações aceitas.');
+  }
+
+  if (!ofertaAtualizada.sentido || !ofertaAtualizada.regiao || !ofertaAtualizada.vagas) {
+    throw new Error('Preencha os dados obrigatórios da oferta.');
+  }
+
+  Object.assign(oferta, {
+    ...ofertaAtualizada,
+    id: oferta.id,
+    raMotorista: oferta.raMotorista,
+    vagas: Number(ofertaAtualizada.vagas)
+  });
+
+  salvar();
+
+  return oferta;
+}
+
+function temAceita(oferta) {
+  return dados.solicitacoes.some(
+    solicitacao =>
+      String(solicitacao.idOferta) === String(oferta.id) &&
+      solicitacao.status === 'Aceita'
+  );
+}
+
 // ==============================
 // SOLICITAÇÕES
 // ==============================
