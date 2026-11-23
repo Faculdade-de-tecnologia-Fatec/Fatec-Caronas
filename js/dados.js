@@ -142,8 +142,6 @@ function salvar() {
   localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
 }
 
-
-// Inicializa os dados do sistema
 dados = carregar();
 
 function listarAlunos() {
@@ -241,23 +239,16 @@ function removerAluno(ra) {
   salvar();
 }
 
-// ==============================
-// OFERTAS
-// ==============================
-
-// Lista todas as ofertas
 function listarOfertas() {
   return dados.ofertas;
 }
 
-// Busca uma oferta pelo ID
 function buscarOferta(id) {
   return dados.ofertas.find(
     oferta => String(oferta.id) === String(id)
   );
 }
 
-// Valida os dados da oferta
 function validarOferta(dadosOferta) {
   const erros = [];
 
@@ -320,15 +311,11 @@ function validarOferta(dadosOferta) {
 
   return erros;
 }
-
-// Adiciona uma oferta
 function adicionarOferta(oferta) {
-  // RN11: somente aluno cadastrado pode publicar.
   if (!buscarAluno(oferta.raMotorista)) {
     throw new Error('Somente alunos cadastrados podem publicar ofertas.');
   }
 
-  // Verifica os campos obrigatórios.
   if (
     !oferta.sentido ||
     !oferta.regiao ||
@@ -339,8 +326,6 @@ function adicionarOferta(oferta) {
   ) {
     throw new Error('Preencha todos os campos da oferta.');
   }
-
-  // Verifica se a quantidade de vagas é válida.
   const quantidadeVagas = Number(oferta.vagas);
 
   if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
@@ -358,16 +343,13 @@ const novaOferta = {
   status: 'Ativa'
 };
 
-  // Adiciona a oferta à lista.
   dados.ofertas.push(novaOferta);
 
-  // Salva os dados no localStorage.
   salvar();
 
   return novaOferta;
 }
 
-// Remove uma oferta pelo ID
 function removerOferta(id) {
   dados.ofertas = dados.ofertas.filter(
     oferta => String(oferta.id) !== String(id)
@@ -376,7 +358,6 @@ function removerOferta(id) {
   salvar();
 }
 
-// Cancela uma oferta pelo ID
 function cancelarOferta(id) {
   const oferta = buscarOferta(id);
 
@@ -388,8 +369,6 @@ function cancelarOferta(id) {
 
   salvar();
 }
-
-// Atualiza uma oferta pelo ID
 function editarOferta(id, ofertaAtualizada) {
   const oferta = buscarOferta(id);
 
@@ -425,25 +404,17 @@ function temAceita(oferta) {
   );
 }
 
-// ==============================
-// SOLICITAÇÕES
-// ==============================
-
-// Lista todas as solicitações
 function listarSolicitacoes() {
   return dados.solicitacoes;
 }
 
-// Busca uma solicitação pelo ID
 function buscarSolicitacao(id) {
   return dados.solicitacoes.find(
     solicitacao => String(solicitacao.id) === String(id)
   );
 }
 
-// Adiciona uma solicitação
 function adicionarSolicitacao(solicitacao) {
-  // RN11: somente aluno cadastrado pode solicitar
   if (!buscarAluno(solicitacao.raPassageiro)) {
     throw new Error('Somente alunos cadastrados podem solicitar caronas.');
   }
@@ -473,7 +444,6 @@ function adicionarSolicitacao(solicitacao) {
   return novaSolicitacao;
 }
 
-// Remove uma solicitação pelo ID
 function removerSolicitacao(id) {
   dados.solicitacoes = dados.solicitacoes.filter(
     solicitacao => String(solicitacao.id) !== String(id)
@@ -482,7 +452,6 @@ function removerSolicitacao(id) {
   salvar();
 }
 
-// Atualiza o status de uma solicitação
 function atualizarStatusSolicitacao(id, novoStatus) {
   const solicitacao = buscarSolicitacao(id);
 
@@ -514,11 +483,6 @@ function atualizarStatusSolicitacao(id, novoStatus) {
   salvar();
 }
 
-// ==============================
-// REGRAS DE NEGÓCIO
-// ==============================
-
-// RN14: calcula vagas descontando solicitações aceitas
 function calcularVagasLivres(idOferta) {
   const oferta = buscarOferta(idOferta);
 
@@ -535,11 +499,6 @@ function calcularVagasLivres(idOferta) {
   return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
 }
 
-// ==============================
-// ALUNO EM USO
-// ==============================
-
-// Seleciona o aluno que está utilizando o sistema
 function selecionarAlunoAtual(ra) {
   if (!buscarAluno(ra)) {
     throw new Error('Aluno não encontrado.');
@@ -548,7 +507,6 @@ function selecionarAlunoAtual(ra) {
   localStorage.setItem(CHAVE_ALUNO_ATUAL, String(ra));
 }
 
-// Recupera o aluno atualmente selecionado
 function obterAlunoAtual() {
   const ra = localStorage.getItem(CHAVE_ALUNO_ATUAL);
 

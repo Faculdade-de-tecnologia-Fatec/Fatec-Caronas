@@ -427,7 +427,6 @@
   .rodape {
     display: none;
   }
-  /* Painel mobile: a classe .aberto pode ser aplicada pelo JavaScript posteriormente. */
   .filtros {
     display: block;
     position: fixed;

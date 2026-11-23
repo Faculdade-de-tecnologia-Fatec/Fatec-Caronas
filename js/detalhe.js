@@ -1,10 +1,8 @@
 const params = new URLSearchParams(window.location.search);
 const idOferta = params.get('id');
 
-// Elementos da página
 const tituloPagina = document.querySelector('.pagina-titulo');
 
-// RF13: Elementos responsáveis por apresentar os dados da carona.
 const conteudoDetalhes = document.querySelector('.detalhe-layout');
 const detalheSentido = document.getElementById('detalhe-sentido');
 const detalheData = document.getElementById('detalhe-data');
@@ -18,27 +16,22 @@ const detalheDias = document.getElementById('detalhe-dias');
 const detalhePrevisao = document.getElementById('detalhe-previsao');
 const ofertaNaoEncontrada = document.getElementById('oferta-nao-encontrada');
 
-// RF13: Informações do motorista responsável pela oferta.
 const motoristaAvatar = document.getElementById('motorista-avatar');
 const motoristaNome = document.getElementById('motorista-nome');
 const motoristaCurso = document.getElementById('motorista-curso');
 
-// RF14: Elementos para solicitar uma vaga na carona.
 const tituloVagas = document.getElementById('titulo-vagas');
 const descricaoVagas = document.getElementById('descricao-vagas');
 const tipoSolicitacao = document.getElementById('tipo-solicitacao');
 const statusSolicitacao = document.getElementById('status-solicitacao');
 
-// Botões de solicitação e navegação.
 const botaoSolicitarVaga = document.getElementById('solicitar-vaga');
 const botaoIndisponivel = document.getElementById('botao-indisponivel');
 const botaoBuscarOutraCarona = document.getElementById('buscar-outra-carona');
 
-// RN08 e RN09: Avisos de indisponibilidade da oferta.
 const avisoLotada = document.getElementById('aviso-lotada');
 const avisoCancelada = document.getElementById('aviso-cancelada');
 
-// RF14: Processa a solicitação e atualiza os detalhes da oferta.
 botaoSolicitarVaga.addEventListener('click', () => {
   try {
     criarSolicitacao();
@@ -49,12 +42,9 @@ botaoSolicitarVaga.addEventListener('click', () => {
   }
 });
 
-// RF13: Carrega os detalhes da oferta selecionada.
-// RN06, RN07, RN08 e RN09: Controla a disponibilidade da solicitação.
 function carregarDetalhesOferta() {
   const oferta = buscarOferta(idOferta);
 
-  // Exibe um estado vazio caso a oferta não exista.
   if (!oferta) {
     conteudoDetalhes.hidden = true;
     ofertaNaoEncontrada.hidden = false;
@@ -65,18 +55,15 @@ function carregarDetalhesOferta() {
   conteudoDetalhes.hidden = false;
   ofertaNaoEncontrada.hidden = true;
 
-  // RF13: Recupera o trajeto, o motorista e as vagas disponíveis.
   const [origem, destino] = oferta.sentido.split('→').map(local => local.trim());
   const motorista = buscarAluno(oferta.raMotorista);
 
-  // RN14: O cálculo das vagas disponiveis.
   const vagasDisponiveis = calcularVagasLivres(oferta.id);
 
   const ofertaCancelada = oferta.status === 'Cancelada';
   const ofertaAtiva = oferta.status === 'Ativa';
   const semVagas = vagasDisponiveis === 0;
 
-  // RF13: Preenche as informações da carona.
   detalheSentido.textContent = obterSentido(oferta) || oferta.sentido;
   detalheData.textContent = oferta.status;
   detalheHorario.textContent = oferta.horarios;
@@ -94,7 +81,6 @@ function carregarDetalhesOferta() {
     ? `Combustível · ${oferta.combustivel}`
     : '';
 
-  // RF13: Apresenta as informações do motorista.
   if (motorista) {
     motoristaAvatar.textContent = motorista.nome
       .split(/\s+/)
@@ -107,12 +93,10 @@ function carregarDetalhesOferta() {
     motoristaNome.closest('.detalhe-motorista').hidden = true;
   }
 
-  // RN07: Identifica se o aluno é o motorista da própria oferta.
   const alunoAtual = obterAlunoAtual();
   const ofertaPropria = alunoAtual &&
     String(alunoAtual.ra) === String(oferta.raMotorista);
 
-  // RN06: Verifica solicitações pendentes ou aceitas para a mesma oferta.
   const solicitacaoExistente = alunoAtual
     ? listarSolicitacoes().find(solicitacao =>
         String(solicitacao.idOferta) === String(oferta.id) &&
@@ -121,15 +105,12 @@ function carregarDetalhesOferta() {
       )
     : null;
 
-  // RN08 e RN09: Impede solicitações em ofertas sem vagas ou inativas.
   const solicitacaoIndisponivel = !ofertaAtiva || semVagas;
 
-  // RN06 e RN07: Bloqueia solicitações duplicadas e do próprio motorista.
   const solicitacaoBloqueada =
     !alunoAtual || ofertaPropria ||
     solicitacaoExistente || solicitacaoIndisponivel;
 
-  // RF14: Apresenta o motivo pelo qual a solicitação está indisponível.
   if (solicitacaoIndisponivel) {
     tituloVagas.textContent = ofertaCancelada
       ? 'Oferta cancelada'
@@ -150,7 +131,6 @@ function carregarDetalhesOferta() {
     descricaoVagas.textContent =
       'Você já possui uma solicitação ativa para esta carona.';
   } else {
-    // RN14: Mostra a quantidade de vagas ocupadas e disponíveis.
     const vagasOcupadas = Number(oferta.vagas) - vagasDisponiveis;
     tituloVagas.textContent =
       `${vagasDisponiveis} ${vagasDisponiveis === 1 ? 'vaga restante' : 'vagas restantes'}`;
@@ -158,7 +138,6 @@ function carregarDetalhesOferta() {
       `${vagasOcupadas} ${vagasOcupadas === 1 ? 'vaga ocupada' : 'vagas ocupadas'} de ${oferta.vagas}.`;
   }
 
-  // RF14: Exibe os controles de solicitação somente quando permitido.
   tipoSolicitacao.hidden = solicitacaoBloqueada;
   statusSolicitacao.hidden = !solicitacaoExistente;
 
@@ -167,7 +146,6 @@ function carregarDetalhesOferta() {
       `Solicitação ${solicitacaoExistente.status.toLowerCase()} · Tipo ${solicitacaoExistente.tipo}.`;
   }
 
-  // RN08 e RN09: Atualiza os avisos e botões conforme o status da oferta.
   avisoCancelada.hidden = !ofertaCancelada;
   avisoLotada.hidden = !ofertaAtiva || !semVagas;
   botaoSolicitarVaga.hidden = solicitacaoBloqueada;
@@ -190,29 +168,24 @@ function carregarDetalhesOferta() {
 
 carregarDetalhesOferta();
 
-// RF14: Cria uma solicitação para a oferta selecionada.
 function criarSolicitacao() {
   const oferta = buscarOferta(idOferta);
   const alunoAtual = obterAlunoAtual();
   const tipoSelecionado =
     document.querySelector('input[name="tipo"]:checked');
 
-  // RN09: Impede solicitações em ofertas canceladas ou inativas.
   if (!oferta || oferta.status !== 'Ativa') {
     throw new Error('Esta oferta não está disponível.');
   }
 
-  // RN11: Exige a identificação de um aluno.
   if (!alunoAtual) {
     throw new Error('Selecione um aluno antes de solicitar uma vaga.');
   }
 
-  // RN07: O motorista não pode solicitar uma vaga na própria oferta.
   if (String(alunoAtual.ra) === String(oferta.raMotorista)) {
     throw new Error('Você não pode solicitar sua própria carona.');
   }
 
-  // RN06: Impede outra solicitação pendente ou aceita na mesma oferta.
   const solicitacaoExistente = listarSolicitacoes().some(solicitacao =>
     String(solicitacao.idOferta) === String(oferta.id) &&
     String(solicitacao.raPassageiro) === String(alunoAtual.ra) &&
@@ -223,7 +196,6 @@ function criarSolicitacao() {
     throw new Error('Você já possui uma solicitação ativa para esta carona.');
   }
 
-  // RF14: Exige a seleção do tipo de solicitação.
   if (!tipoSelecionado) {
     throw new Error('Selecione o tipo de solicitação.');
   }
@@ -235,11 +207,9 @@ function criarSolicitacao() {
     tipo: tipoSelecionado.value
   };
 
-  // A persistência e as validações compartilhadas pertencem a dados.js.
   adicionarSolicitacao(solicitacao);
 }
 
-// RF13: Identifica ida ou volta a partir da origem e do destino.
 function obterSentido(oferta) {
   const [origem, destino] = oferta.sentido
     .split('→')

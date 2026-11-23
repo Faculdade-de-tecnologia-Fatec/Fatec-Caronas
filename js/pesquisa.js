@@ -1,4 +1,3 @@
-// RF11: Recupera os filtros enviados pela página inicial.
 const params = new URLSearchParams(window.location.search);
 const sentido = params.get('sentido');
 const regiao = params.get('regiao');
@@ -6,34 +5,28 @@ const dia = params.get('dia');
 const horario = params.get('horario');
 const vagas = params.get('vagas');
 
-// RF11 e RF12: Elementos utilizados para filtrar as ofertas.
 const formFiltros = document.getElementById('form-filtros');
 const regiaoSelecionada = document.getElementById('filtro-regiao');
 const diaSelecionado = document.getElementById('filtro-dia');
 const horarioSelecionado = document.getElementById('filtro-horario');
 const vagasSelecionadas = document.getElementById('filtro-vagas');
 
-// Elementos responsáveis pela exibição dos resultados.
 const listaResultados = document.getElementById('lista-resultados');
 const quantidadeResultados = document.getElementById('quantidade-resultados');
 const estadoSemResultados = document.getElementById('resultados-vazios');
 
-// Botões para remover os filtros aplicados.
 const botaoLimparFiltros = document.getElementById('limpar-filtros');
 const botaoLimparFiltrosVazio = document.getElementById('limpar-filtros-vazio');
 
-// Elementos do painel de filtros na versão mobile.
 const painelFiltrosMobile = document.getElementById('painel-filtros');
 const botaoAbrirFiltros = document.getElementById('abrir-filtros');
 const botaoFecharFiltros = document.getElementById('fechar-filtros');
 const puxadorFiltros = document.getElementById('puxador-filtros');
 
-// RF12: Abre o painel de filtros no mobile.
 botaoAbrirFiltros.addEventListener('click', () => {
   painelFiltrosMobile.classList.add('aberto');
 });
 
-// Fecha o painel de filtros no mobile.
 botaoFecharFiltros.addEventListener('click', fecharFiltrosMobile);
 
 function fecharFiltrosMobile() {
@@ -41,7 +34,6 @@ function fecharFiltrosMobile() {
   painelFiltrosMobile.style.transform = '';
 }
 
-// RF12: Remove os filtros e atualiza os resultados.
 botaoLimparFiltros.addEventListener('click', () => {
   painelFiltrosMobile.classList.remove('aberto');
   limparFiltros();
@@ -51,14 +43,12 @@ botaoLimparFiltrosVazio.addEventListener('click', () => {
   limparFiltros();
 });
 
-// RF11 e RF12: Aplica os filtros somente ao enviar o formulário.
 formFiltros.addEventListener('submit', (e) => {
   e.preventDefault();
   painelFiltrosMobile.classList.remove('aberto');
   listarResultadosFiltrados();
 });
 
-// RF12: Carrega as regiões disponíveis a partir das ofertas cadastradas.
 function carregarRegioes() {
   const regioes = [...new Set(dados.ofertas.map(oferta => oferta.regiao))];
   regiaoSelecionada.innerHTML = '<option value="">Todas as regiões</option>';
@@ -73,7 +63,6 @@ function carregarRegioes() {
 
 carregarRegioes();
 
-// RF11: Inicializa a pesquisa com os filtros recebidos pela URL.
 function iniciarPesquisa() {
   const params = new URLSearchParams(window.location.search);
 
@@ -97,7 +86,6 @@ function iniciarPesquisa() {
 
 iniciarPesquisa();
 
-// RF11 e RF13: Cria um cartão com as informações resumidas da oferta.
 function criarCardOferta(oferta, motorista) {
   const [origem, destino] = oferta.sentido
     .split('→')
@@ -148,7 +136,6 @@ function criarCardOferta(oferta, motorista) {
   return article;
 }
 
-// RF11: Identifica o sentido da oferta com base no trajeto.
 function obterSentido(oferta) {
   const [origem, destino] = oferta.sentido
     .split('→')
@@ -160,11 +147,6 @@ function obterSentido(oferta) {
   return null;
 }
 
-// RF11 e RF12: Filtra as ofertas pelos critérios selecionados.
-// RN04: Considera sentido, região, dia, horário e vagas disponíveis.
-// RN07: Exclui ofertas do próprio aluno.
-// RN09: Exclui ofertas canceladas.
-// RN14: Utiliza o cálculo de vagas fornecido por dados.js.
 function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
   const aluno = obterAlunoAtual();
 
@@ -178,31 +160,25 @@ function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
     const sentidoMatch = !sentido || sentidoOferta === sentido;
     const regiaoMatch = !regiao || oferta.regiao === regiao;
 
-    // RF11: Verifica se a oferta atende ao dia pesquisado.
     const diaMatch = verificarDia(oferta.dias, dia);
 
-    // RF12: Limita os resultados a duas horas antes ou depois.
     const horarioMatch = !horario ||
       Math.abs(
         horarioParaMinutos(oferta.horarios) - horarioParaMinutos(horario)
       ) <= 120;
 
-    // RN04 e RN14: Exige vagas disponíveis e respeita a quantidade solicitada.
     const vagasLivres = calcularVagasLivres(oferta.id);
     const vagasMatch = vagasLivres > 0 &&
       (!vagas || vagasLivres >= Number(vagas));
 
-    // RN09: Apenas ofertas ativas podem aparecer na pesquisa.
     const ofertaAtiva = oferta.status === 'Ativa';
 
-    // RN07: Impede que o aluno encontre suas próprias ofertas na pesquisa.
     const naoEOfertaPropria =
       !aluno || String(oferta.raMotorista) !== String(aluno.ra);
 
     return sentidoMatch && regiaoMatch && diaMatch &&
       horarioMatch && vagasMatch && ofertaAtiva && naoEOfertaPropria;
   }).sort((a, b) => {
-    // RF12: Ordena os resultados pelo horário mais próximo do pesquisado.
     if (!horario) return 0;
 
     const horarioBusca = horarioParaMinutos(horario);
@@ -219,14 +195,12 @@ function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
   });
 }
 
-// Função auxiliar para consultar ofertas de um motorista específico.
 function filtrarOfertasPorMotorista(raMotorista) {
   return dados.ofertas.filter(
     oferta => String(oferta.raMotorista) === String(raMotorista)
   );
 }
 
-// RF12: Recupera somente os filtros selecionados no formulário.
 function obterFiltrosAtivos() {
   return {
     sentido: document.querySelector('input[name="sentido"]:checked')?.value || '',
@@ -237,7 +211,6 @@ function obterFiltrosAtivos() {
   };
 }
 
-// RF12: Remove os filtros selecionados e atualiza a pesquisa.
 function limparFiltros() {
   formFiltros.reset();
 
@@ -253,7 +226,6 @@ function limparFiltros() {
   listarResultadosFiltrados();
 }
 
-// RF11 e RF12: Renderiza as ofertas que atendem aos filtros ativos.
 function listarResultadosFiltrados() {
   const filtros = obterFiltrosAtivos();
 
@@ -267,7 +239,6 @@ function listarResultadosFiltrados() {
 
   atualizarResumoBusca(filtros);
 
-  // Limpa os cartões anteriores para evitar resultados duplicados.
   listaResultados.innerHTML = '';
 
   if (resultados.length === 0) {
@@ -289,7 +260,6 @@ function listarResultadosFiltrados() {
   });
 }
 
-// RF11: Atualiza o resumo visual dos critérios utilizados na pesquisa.
 function atualizarResumoBusca(filtros) {
   const resumoRota = document.getElementById('resumo-rota');
   const resumoDetalhes = document.getElementById('resumo-busca-detalhes');
@@ -312,13 +282,11 @@ function atualizarResumoBusca(filtros) {
   resumoDetalhes.textContent = detalhes.join(' · ');
 }
 
-// RF12: Converte horários para minutos, permitindo comparar proximidade.
 function horarioParaMinutos(horario) {
   const [horas, minutos] = horario.split(':').map(Number);
   return horas * 60 + minutos;
 }
 
-// RF11 e RF12: Verifica se o dia pesquisado está entre os dias da oferta.
 function verificarDia(diasOferta, diaPesquisado) {
   if (!diaPesquisado) return true;
 
