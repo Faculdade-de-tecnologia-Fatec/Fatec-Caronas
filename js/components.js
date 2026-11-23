@@ -1,7 +1,7 @@
 const componentsBaseUrl = new URL('../components/', document.currentScript.src);
 const navMobileHTML = `
   <nav class="nav-mobile">
-    <a href="../index.html" class="nav-mobile_link" data-pagina="inicio">
+    <a href="../pages/index.html" class="nav-mobile_link" data-pagina="inicio">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13.75 19.25v-7.33a.92.92 0 0 0-.92-.92H9.17a.92.92 0 0 0-.92.92v7.33M2.75 9.17a3.67 3.67 0 0 1 1.2-2.7l5.87-5.03a1.83 1.83 0 0 1 2.36 0l5.87 5.03a3.67 3.67 0 0 1 1.2 2.7v8.25a1.83 1.83 0 0 1-1.83 1.83H4.58a1.83 1.83 0 0 1-1.83-1.83V9.17Z"/></svg>
       <span>Início</span>
     </a>
