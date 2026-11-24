@@ -1,0 +1,26 @@
+/* Estilos exclusivos da edição; o formulário reutiliza publicar-oferta.css. */
+.editar-oferta .editar-grupo { border: 0; padding: 0; min-width: 0; margin: 0; }
+.editar-oferta .editar-grupo legend { margin-bottom: 8px; }
+.editar-oferta .editar-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.editar-oferta .opcao-sentido { position: relative; }
+.editar-oferta .opcao-sentido input { position: absolute; opacity: 0; }
+.editar-oferta .opcao-sentido:has(input:focus-visible) { outline: 2px solid var(--cor-primaria); outline-offset: 2px; }
+.editar-oferta .opcao-sentido:has(input:disabled) { cursor: not-allowed; opacity: .65; }
+.editar-oferta .campo_input:disabled { background: #f4f4f5; color: var(--cor-texto-secundario); cursor: not-allowed; }
+.editar-oferta .editar-ajuda { color: var(--cor-texto-secundario); font-size: 13px; line-height: 1.5; }
+.editar-oferta .mensagem-erro:empty { display: none; }
+.editar-oferta .editar-dias { border: 1px solid var(--cor-borda); border-radius: 12px; padding: 12px; gap: 12px; }
+.editar-oferta .editar-dias input { accent-color: var(--cor-primaria); }
+.editar-oferta .editar-aviso { padding: 14px; border-radius: 12px; background: #fff4df; color: #79510a; font-size: 13px; margin-bottom: 20px; }
+.editar-oferta [hidden] { display: none !important; }
+.editar-oferta .editar-rota { position: relative; }
+.editar-oferta .editar-rota::before { content: ''; position: absolute; top: 10px; bottom: 32px; left: 5px; width: 2px; background: var(--cor-primaria); }
+.editar-oferta .resumo-circulo { position: relative; box-sizing: border-box; background: #fff; }
+.editar-oferta .resumo-circulo--final { background: var(--cor-primaria); }
+@media (max-width: 600px) {
+  .editar-oferta .publicar-card, .editar-oferta .resumo-carona { padding: 16px; }
+  .editar-oferta .sentido-opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editar-oferta .opcao-sentido { font-size: 12px; text-align: center; }
+  .editar-oferta .publicar-acoes { grid-template-columns: auto minmax(0, 1fr); }
+  .editar-oferta .publicar-acoes .botao { padding: 0 12px; }
+}
