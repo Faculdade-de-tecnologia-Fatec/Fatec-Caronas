@@ -59,18 +59,22 @@
                 <p>Informe seu RA para acessar as caronas.</p>
             </article>
             
-            <form action="/login" method="POST">
+            <form id="formulario-login" novalidate>
                 <div class="campo">
                     <label for="ra">RA</label>
-                    <input type="text" id="ra" name="ra" placeholder="ACAD-2026" required>
+                    <input type="text" id="ra" name="ra" placeholder="2026001" autocomplete="off" required>
                     <span class="error-message" id="error-message"></span>
                 </div>
+                <button type="submit">Entrar</button>
             </form>
-             <button type="submit">Entrar</button>
-             <p class="cadastro-link">Ainda não tem cadastro? <a href="#">Cadastre-se</a></p>
+             <p class="cadastro-link">Ainda não tem cadastro? <a href="pages/criar-conta.html">Cadastre-se</a></p>
         </div>
       </section>
     </main>
+    <script src="js/dados.js"></script>
+    <script src="js/servicos/sessao.js"></script>
+    <script src="js/servicos/curso.js"></script>
+    <script src="js/servicos/aluno.js"></script>
     <script src="js/login.js"></script>
   </body>
 </html>

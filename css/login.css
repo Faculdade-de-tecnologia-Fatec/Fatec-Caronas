@@ -143,6 +143,11 @@ main {
         color: var(--cor-texto-secundario);
     }
 }
+.login-card form{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 form .campo{
     display: grid;
     gap: 5px;
