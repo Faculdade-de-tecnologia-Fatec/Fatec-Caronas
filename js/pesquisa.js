@@ -96,19 +96,19 @@ function criarCardOferta(oferta, motorista) {
   article.dataset.id = oferta.id;
 
   article.innerHTML = `
-    <div class="carona__cabecalho">
+    <div class="carona_cabecalho">
       <span class="chip">${obterSentido(oferta)}</span>
       <strong>${oferta.horarios}</strong>
     </div>
-    <div class="carona__trajeto">
-      <div class="carona__ponto">
+    <div class="carona_trajeto">
+      <div class="carona_ponto">
         <strong>${String(origem).charAt(0).toUpperCase() + String(origem).slice(1)}</strong>
       </div>
-      <div class="carona__ponto">
+      <div class="carona_ponto">
         ${String(destino).charAt(0).toUpperCase() + String(destino).slice(1)}
       </div>
     </div>
-    <p class="carona__informacoes">
+    <p class="carona_informacoes">
       <span aria-hidden="true" style="display: inline-flex; align-items: center;">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5.33333 1.33301V3.99989M10.6667 1.33301V3.99989M2 6.66677H14M5.33333 9.33365H5.34M8 9.33365H8.00667M10.6667 9.33365H10.6733M5.33333 12.0005H5.34M8 12.0005H8.00667M10.6667 12.0005H10.6733M3.33333 2.66645H12.6667C13.403 2.66645 14 3.26345 14 3.99989V13.334C14 14.0704 13.403 14.6674 12.6667 14.6674H3.33333C2.59695 14.6674 2 14.0704 2 13.334V3.99989C2 3.26345 2.59695 2.66645 3.33333 2.66645Z" stroke="#6B6B6B" stroke-width="1.8" stroke-linecap="round"/>
@@ -116,9 +116,9 @@ function criarCardOferta(oferta, motorista) {
       </span>
       ${oferta.dias} · ${calcularVagasLivres(oferta.id)} vagas restantes
     </p>
-    <div class="carona__rodape">
-      <div class="carona__motorista">
-        <span class="carona__avatar">
+    <div class="carona_rodape">
+      <div class="carona_motorista">
+        <span class="carona_avatar">
           ${String(motorista.nome).substring(0, 2).toUpperCase()}
         </span>
         <div>
@@ -126,7 +126,7 @@ function criarCardOferta(oferta, motorista) {
           <p>${String(motorista.curso).replace(/[^A-ZÀ-ÖØ-Þ]/g, '')} · ${motorista.semestre}</p>
         </div>
       </div>
-      <a class="botao botao--secundario carona__detalhes"
+      <a class="botao botao--secundario carona_detalhes"
          href="detalhe.html?id=${oferta.id}">
         Ver carona
       </a>
