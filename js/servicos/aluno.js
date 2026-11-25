@@ -81,10 +81,28 @@ function editarAluno(raOriginal, novosDados) {
   return aluno;
 }
 
+function alunoTemVinculoAtivo(ra) {
+  const temOfertaAtiva = dados.ofertas.some(oferta =>
+    oferta.raMotorista === String(ra) && oferta.status === 'Ativa'
+  );
+
+  const temSolicitacaoAtiva = dados.solicitacoes.some(solicitacao =>
+    solicitacao.raPassageiro === String(ra) && ['Pendente', 'Aceita'].includes(solicitacao.status)
+  );
+
+  return temOfertaAtiva || temSolicitacaoAtiva;
+}
+
 function removerAluno(ra) {
+  if (alunoTemVinculoAtivo(ra)) {
+    throw new Error('Este aluno possui uma carona ativa ou uma solicitação pendente ou aceita.');
+  }
+
   dados.alunos = dados.alunos.filter(
     aluno => aluno.ra !== String(ra)
   );
+
+  encerrarSessaoDoAluno(ra);
 
   salvar();
 }

@@ -73,6 +73,14 @@ function inicializarAlunos() {
   async function solicitarExclusao(ra) {
     const aluno = buscarAluno(ra);
     if (!aluno) return;
+    if (alunoTemVinculoAtivo(ra)) {
+      await mostrarModal({
+        titulo: 'Não é possível excluir',
+        mensagem: 'Este aluno possui uma carona ativa ou uma solicitação pendente ou aceita.',
+        confirmarTexto: 'Entendi', mostrarCancelar: false
+      });
+      return;
+    }
     const confirmar = await mostrarModal({
       titulo: 'Excluir este aluno?',
       mensagem: 'O perfil será removido da lista de alunos. Esta ação não pode ser desfeita.',
@@ -81,19 +89,13 @@ function inicializarAlunos() {
     });
     if (!confirmar) return;
 
-    const dados = JSON.parse(localStorage.getItem(CHAVE_DADOS));
-    const solicitacaoVinculada = dados.solicitacoes.find(solicitacao => solicitacao.raPassageiro === ra);
-    const ofertaVinculada = dados.ofertas.find(oferta => oferta.raMotorista === ra);
-    if (ofertaVinculada || (solicitacaoVinculada && ['Pendente', 'Aceita'].includes(solicitacaoVinculada.status))) {
-      await mostrarModal({
-        titulo: 'Não é possível excluir',
-        mensagem: 'Este aluno possui uma carona ou solicitação ativa vinculada.',
-        confirmarTexto: 'Entendi', mostrarCancelar: false
-      });
+    removerAluno(ra);
+
+    if (!obterAlunoAtual()) {
+      window.location.replace('../index.html');
       return;
     }
-    localStorage.removeItem(CHAVE_ALUNO_ATUAL);
-    removerAluno(ra);
+
     mostrarAlunos();
   }
 
