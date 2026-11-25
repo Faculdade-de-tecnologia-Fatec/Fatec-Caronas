@@ -18,8 +18,18 @@ function obterAlunoAtual() {
   return buscarAluno(ra) || null;
 }
 
+function sairDoSistema() {
+  localStorage.removeItem(CHAVE_ALUNO_ATUAL);
+}
+
 function atualizarRaDaSessao(raAntigo, raNovo) {
   if (localStorage.getItem(CHAVE_ALUNO_ATUAL) === String(raAntigo)) {
     localStorage.setItem(CHAVE_ALUNO_ATUAL, String(raNovo));
+  }
+}
+
+function encerrarSessaoDoAluno(ra) {
+  if (localStorage.getItem(CHAVE_ALUNO_ATUAL) === String(ra)) {
+    sairDoSistema();
   }
 }
