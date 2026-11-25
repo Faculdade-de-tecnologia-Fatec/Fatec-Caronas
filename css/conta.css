@@ -1,0 +1,9 @@
+.conta_sair {
+  margin-top: var(--espacamento-l);
+}
+
+@media (max-width: 768px) {
+  .conta_sair {
+    width: 100%;
+  }
+}

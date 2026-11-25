@@ -15,7 +15,7 @@
 
     <main id="app" class="pagina-pesquisa">
       <nav class="migalhas" aria-label="Caminho da página">
-        <a href="../../index.html">← &nbsp;Início</a> / Resultados
+        <a href="index.html">← &nbsp;Início</a> / Resultados
       </nav>
       <div class="pagina-titulo">
         <h1>Resultados</h1>
@@ -24,7 +24,7 @@
 
       <section class="resumo-busca" aria-label="Busca atual">
         <svg
-          class="resumo-busca__icone"
+          class="resumo-busca_icone"
           width="23"
           height="23"
           viewBox="0 0 24 24"
@@ -36,13 +36,13 @@
           <circle cx="10.5" cy="10.5" r="7.5" />
           <path d="m16 16 5 5" />
         </svg>
-        <div class="resumo-busca__texto">
+        <div class="resumo-busca_texto">
           <strong id="resumo-rota"></strong>
           <p id="resumo-busca-detalhes"></p>
         </div>
         <a
-          class="botao botao--secundario resumo-busca__alterar"
-          href="../../index.html"
+          class="botao botao--secundario resumo-busca_alterar"
+          href="index.html"
           >Alterar busca</a
         >
       </section>
@@ -54,18 +54,18 @@
           aria-labelledby="titulo-filtros"
         >
           <button
-            class="filtros__puxador"
+            class="filtros_puxador"
             id="puxador-filtros"
             type="button"
             aria-label="Fechar filtros"
           ></button>
-          <div class="filtros__cabecalho">
+          <div class="filtros_cabecalho">
             <h2 id="titulo-filtros">
-              <span class="filtros__titulo-desktop">Refine sua busca</span
-              ><span class="filtros__titulo-mobile">Filtros</span>
+              <span class="filtros_titulo-desktop">Refine sua busca</span
+              ><span class="filtros_titulo-mobile">Filtros</span>
             </h2>
             <button
-              class="filtros__fechar"
+              class="filtros_fechar"
               type="button"
               id="fechar-filtros"
               aria-label="Fechar filtros"
@@ -88,13 +88,13 @@
               >
             </fieldset>
             <div class="campo">
-              <label class="campo__label" for="filtro-regiao">Região</label
-              ><select class="campo__input" id="filtro-regiao" name="regiao">
+              <label class="campo_label" for="filtro-regiao">Região</label
+              ><select class="campo_input" id="filtro-regiao" name="regiao">
               </select>
             </div>
             <div class="campo">
-              <label class="campo__label" for="filtro-dia">Dia da semana</label
-              ><select class="campo__input" id="filtro-dia" name="dia">
+              <label class="campo_label" for="filtro-dia">Dia da semana</label
+              ><select class="campo_input" id="filtro-dia" name="dia">
                 <option value="">Todos os dias</option>
                 <option value="segunda" selected>Segunda-feira</option>
                 <option value="terça">Terça-feira</option>
@@ -106,10 +106,10 @@
               </select>
             </div>
             <div class="campo">
-              <label class="campo__label" for="filtro-horario"
+              <label class="campo_label" for="filtro-horario"
                 >Horário de saída</label
               ><input
-                class="campo__input"
+                class="campo_input"
                 type="time"
                 id="filtro-horario"
                 name="horario"
@@ -117,30 +117,30 @@
               />
             </div>
             <div class="campo">
-              <label class="campo__label" for="filtro-vagas"
+              <label class="campo_label" for="filtro-vagas"
                 >Vagas disponíveis</label
-              ><select class="campo__input" id="filtro-vagas" name="vagas">
+              ><select class="campo_input" id="filtro-vagas" name="vagas">
                 <option value="1" selected>1 ou mais</option>
                 <option value="2">2 ou mais</option>
                 <option value="3">3 ou mais</option>
                 <option value="4">4 ou mais</option>
               </select>
             </div>
-            <button class="botao botao--bloco filtros__aplicar" type="submit" id="aplicar-filtros">
+            <button class="botao botao--bloco filtros_aplicar" type="submit" id="aplicar-filtros">
               Aplicar filtros
             </button>
-            <button class="filtros__limpar" type="button" id="limpar-filtros">
+            <button class="filtros_limpar" type="button" id="limpar-filtros">
               Limpar filtros
             </button>
           </form>
         </aside>
 
         <section class="resultados" aria-label="Caronas encontradas">
-          <div class="resultados__cabecalho">
+          <div class="resultados_cabecalho">
             <strong id="quantidade-resultados"></strong
             ><span>Mais próximas do horário</span
             ><button
-              class="botao botao--secundario resultados__abrir-filtros"
+              class="botao botao--secundario resultados_abrir-filtros"
               type="button"
               id="abrir-filtros"
             >
@@ -150,9 +150,9 @@
           <div id="lista-resultados">
           </div>
           <div class="cartao resultados-vazios" id="resultados-vazios" hidden>
-            <div class="resultados-vazios__icone" aria-hidden="true">
+            <div class="resultados-vazios_icone" aria-hidden="true">
               <svg
-                class="resumo-busca__icone"
+                class="resumo-busca_icone"
                 width="23"
                 height="23"
                 viewBox="0 0 24 24"
@@ -184,8 +184,14 @@
     <div id="footer"></div>
     <div id="nav-mobile"></div>
 
-    <script src="../js/components.js" defer></script>
     <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
     <script src="../js/pesquisa.js"></script>
   </body>
 </html>

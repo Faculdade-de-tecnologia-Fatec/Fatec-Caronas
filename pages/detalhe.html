@@ -14,7 +14,7 @@
   <div id="header"></div>
 
   <main id="app" class="pagina-detalhe">
-    <nav class="migalhas" aria-label="Caminho da página"><a href="../index.html">← &nbsp;Início</a> / Detalhe da carona</nav>
+    <nav class="migalhas" aria-label="Caminho da página"><a href="index.html">← &nbsp;Início</a> / Detalhe da carona</nav>
     <div class="pagina-titulo"><h1>Detalhe da carona</h1><p>Confira os detalhes antes de solicitar sua vaga.</p></div>
 
     <div class="detalhe-layout">
@@ -46,13 +46,13 @@
           Esta carona foi cancelada</strong><p>A saída não acontecerá. Nenhuma vaga pode ser solicitada nesta oferta.</p>
         </div>
         <section class="cartao detalhe-trajeto" aria-label="Informações da carona">
-          <div class="detalhe-trajeto__cabecalho"><span class="chip" id="detalhe-sentido"></span><span id="detalhe-data"></span></div>
-          <h2 class="detalhe-trajeto__horario" id="detalhe-horario"></h2>
+          <div class="detalhe-trajeto_cabecalho"><span class="chip" id="detalhe-sentido"></span><span id="detalhe-data"></span></div>
+          <h2 class="detalhe-trajeto_horario" id="detalhe-horario"></h2>
           <div class="linha-trajeto">
-            <div class="linha-trajeto__ponto"><span class="linha-trajeto__marcador" aria-hidden="true"></span><div><strong id="detalhe-origem"></strong><p id="detalhe-origem-descricao"></p></div></div>
-            <div class="linha-trajeto__ponto"><span class="linha-trajeto__marcador linha-trajeto__marcador--final" aria-hidden="true"></span><div><strong id="detalhe-destino"></strong><p id="detalhe-destino-descricao"></p></div></div>
+            <div class="linha-trajeto_ponto"><span class="linha-trajeto_marcador" aria-hidden="true"></span><div><strong id="detalhe-origem"></strong><p id="detalhe-origem-descricao"></p></div></div>
+            <div class="linha-trajeto_ponto"><span class="linha-trajeto_marcador linha-trajeto_marcador--final" aria-hidden="true"></span><div><strong id="detalhe-destino"></strong><p id="detalhe-destino-descricao"></p></div></div>
           </div>
-          <div class="detalhe-trajeto__informacoes">
+          <div class="detalhe-trajeto_informacoes">
             <div class="detalhe-info">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M19.9994 9.99976C19.9994 14.9932 14.4609 20.1937 12.6011 21.7999C12.4279 21.9302 12.217 22.0006 12.0002 22.0006C11.7834 22.0006 11.5725 21.9302 11.3992 21.7999C9.53942 20.1937 4.00098 14.9932 4.00098 9.99976C4.00098 7.87784 4.84375 5.84282 6.34389 4.34239C7.84403 2.84196 9.87866 1.99902 12.0002 1.99902C14.1217 1.99902 16.1563 2.84196 17.6565 4.34239C19.1566 5.84282 19.9994 7.87784 19.9994 9.99976ZM14.9999 9.99976C14.9999 11.6568 13.6569 13 12.0002 13C10.3435 13 9.00048 11.6568 9.00048 9.99976C9.00048 8.34276 10.3435 6.99949 12.0002 6.99949C13.6569 6.99949 14.9999 8.34276 14.9999 9.99976Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
@@ -69,19 +69,19 @@
 
         <section class="cartao detalhe-motorista" aria-labelledby="titulo-motorista">
           <h2 id="titulo-motorista">Quem vai dirigir</h2>
-          <div class="detalhe-motorista__perfil"><span class="detalhe-motorista__avatar" id="motorista-avatar"></span><div style="min-width: 0"><strong id="motorista-nome"></strong><p id="motorista-curso"></p></div></div>
+          <div class="detalhe-motorista_perfil"><span class="detalhe-motorista_avatar" id="motorista-avatar"></span><div style="min-width: 0"><strong id="motorista-nome"></strong><p id="motorista-curso"></p></div></div>
         </section>
       </div>
 
       <aside class="cartao detalhe-reserva" id="painel-solicitacao" aria-label="Solicitar uma vaga">
         <h2 id="titulo-vagas"></h2>
-        <p class="detalhe-reserva__descricao" id="descricao-vagas"></p>
-        <p class="detalhe-reserva__status" id="status-solicitacao" role="status" hidden></p>
+        <p class="detalhe-reserva_descricao" id="descricao-vagas"></p>
+        <p class="detalhe-reserva_status" id="status-solicitacao" role="status" hidden></p>
         <fieldset class="tipo-solicitacao" id="tipo-solicitacao"><legend class="sr-only">Tipo de solicitação</legend><label><input type="radio" name="tipo" value="Avulsa" checked><span>↗ &nbsp;Avulsa</span></label><label><input type="radio" name="tipo" value="Fixa"><span>↙ &nbsp;Fixa</span></label></fieldset>
-        <button class="botao botao--bloco detalhe-reserva__solicitar" type="button" id="solicitar-vaga">Solicitar vaga</button>
-        <button class="botao botao--bloco detalhe-reserva__indisponivel" type="button" id="botao-indisponivel" disabled hidden>Sem vagas</button>
-        <a class="botao botao--secundario botao--bloco detalhe-reserva__outra" href="pesquisa.html" id="buscar-outra-carona" hidden>Buscar outra carona</a>
-        <div class="detalhe-reserva__seguranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Encontre-se em um local público. Não compartilhe seu endereço residencial.</p></div>
+        <button class="botao botao--bloco detalhe-reserva_solicitar" type="button" id="solicitar-vaga">Solicitar vaga</button>
+        <button class="botao botao--bloco detalhe-reserva_indisponivel" type="button" id="botao-indisponivel" disabled hidden>Sem vagas</button>
+        <a class="botao botao--secundario botao--bloco detalhe-reserva_outra" href="pesquisa.html" id="buscar-outra-carona" hidden>Buscar outra carona</a>
+        <div class="detalhe-reserva_seguranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Encontre-se em um local público. Não compartilhe seu endereço residencial.</p></div>
       </aside>
     </div>
     <section id="oferta-nao-encontrada" class="cartao estado-vazio" hidden>
@@ -97,8 +97,14 @@
     <div id="footer"></div>
     <div id="nav-mobile"></div>
 
-    <script src="../js/components.js" defer></script>
     <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
     <script src="../js/detalhe.js"></script>
   </body>
 </html>

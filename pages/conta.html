@@ -11,26 +11,34 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/conta.css" />
   </head>
   <body>
     <div id="header"></div>
 
     <main id="app">
-      <a href="../index.html" class="pagina_trilha">
+      <a href="index.html" class="pagina_trilha">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
         Início / Minha conta
       </a>
       <section class="cartao">
         <h1>Minha conta</h1>
         <div id="dados-conta"></div>
+        <button type="button" class="botao botao--secundario conta_sair" id="botao-sair">Sair</button>
       </section>
     </main>
 
     <div id="footer"></div>
     <div id="nav-mobile"></div>
 
-    <script src="../js/components.js"></script>
     <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
     <script src="../js/utils/index.js"></script>
     <script src="../js/conta.js"></script>
   </body>

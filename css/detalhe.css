@@ -36,14 +36,14 @@
 .detalhe-motorista {
   padding: 24px;
 }
-.detalhe-trajeto__cabecalho {
+.detalhe-trajeto_cabecalho {
   display: flex;
   align-items: center;
   gap: 14px;
   color: var(--cor-texto-secundario);
   font-size: 13px;
 }
-.detalhe-trajeto__horario {
+.detalhe-trajeto_horario {
   font-size: 34px;
   margin: 24px 0 22px;
   letter-spacing: -0.8px;
@@ -64,13 +64,13 @@
   width: 2px;
   background: var(--cor-primaria);
 }
-.linha-trajeto__ponto {
+.linha-trajeto_ponto {
   display: flex;
   align-items: flex-start;
   gap: 18px;
   position: relative;
 }
-.linha-trajeto__marcador {
+.linha-trajeto_marcador {
   box-sizing: border-box;
   width: 12px;
   height: 12px;
@@ -82,21 +82,21 @@
   position: relative;
   z-index: 1;
 }
-.linha-trajeto__marcador--final {
+.linha-trajeto_marcador--final {
   background: var(--cor-primaria);
 }
-.linha-trajeto__ponto strong,
+.linha-trajeto_ponto strong,
 .detalhe-info strong {
   font-size: 15px;
 }
-.linha-trajeto__ponto p,
+.linha-trajeto_ponto p,
 .detalhe-info p {
   color: var(--cor-texto-secundario);
   font-size: 13px;
   line-height: 1.5;
   margin-top: 5px;
 }
-.detalhe-trajeto__informacoes {
+.detalhe-trajeto_informacoes {
   margin-top: 28px;
   padding-top: 22px;
   border-top: 1px solid var(--cor-borda);
@@ -127,13 +127,13 @@
   font-size: 19px;
   letter-spacing: -0.3px;
 }
-.detalhe-motorista__perfil {
+.detalhe-motorista_perfil {
   display: flex;
   gap: 12px;
   align-items: center;
   margin: 22px 0;
 }
-.detalhe-motorista__avatar {
+.detalhe-motorista_avatar {
   display: flex;
   flex: 0 0 auto;
   justify-content: center;
@@ -146,10 +146,10 @@
   font-weight: 700;
   font-size: 15px;
 }
-.detalhe-motorista__perfil strong {
+.detalhe-motorista_perfil strong {
   font-size: 15px;
 }
-.detalhe-motorista__perfil p {
+.detalhe-motorista_perfil p {
   color: var(--cor-texto-secundario);
   font-size: 13px;
   margin-top: 4px;
@@ -161,7 +161,7 @@
   line-height: 1.6;
   font-size: 15px;
 }
-.detalhe-motorista__nota {
+.detalhe-motorista_nota {
   margin-top: 18px;
   color: var(--cor-texto-secundario);
   font-size: 12px;
@@ -171,14 +171,14 @@
   position: sticky;
   top: 100px;
 }
-.detalhe-reserva__descricao {
+.detalhe-reserva_descricao {
   margin-top: 20px;
   margin-bottom: 20px;
   color: var(--cor-texto-secundario);
   font-size: 13px;
   line-height: 1.6;
 }
-.detalhe-reserva__status {
+.detalhe-reserva_status {
   margin-top: 16px;
   margin-bottom: 16px;
   border-radius: 8px;
@@ -225,21 +225,21 @@
 .tipo-solicitacao input:focus-visible + span {
   outline: 2px solid var(--cor-primaria);
 }
-.detalhe-reserva__solicitar,
-.detalhe-reserva__indisponivel,
-.detalhe-reserva__outra {
+.detalhe-reserva_solicitar,
+.detalhe-reserva_indisponivel,
+.detalhe-reserva_outra {
   border-radius: 999px;
 }
-.detalhe-reserva__indisponivel {
+.detalhe-reserva_indisponivel {
   background: var(--cor-neutro);
   color: var(--cor-texto-secundario);
   border-color: var(--cor-neutro);
   cursor: not-allowed;
 }
-.detalhe-reserva__outra {
+.detalhe-reserva_outra {
   margin-top: 14px;
 }
-.detalhe-reserva__seguranca {
+.detalhe-reserva_seguranca {
   border-top: 1px solid var(--cor-borda);
   margin-top: 20px;
   padding-top: 20px;
@@ -247,7 +247,7 @@
   gap: 10px;
   color: var(--cor-texto-secundario);
 }
-.detalhe-reserva__seguranca svg {
+.detalhe-reserva_seguranca svg {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
@@ -257,7 +257,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.detalhe-reserva__seguranca p {
+.detalhe-reserva_seguranca p {
   font-size: 12px;
   line-height: 1.55;
 }
@@ -267,7 +267,7 @@
   padding: 56px 40px;
   text-align: center;
 }
-.estado-vazio__icone {
+.estado-vazio_icone {
   font-size: 48px;
   color: var(--cor-primaria, #b91c1c);
   margin-bottom: 16px;
@@ -363,18 +363,18 @@
   .detalhe-reserva {
     padding: 24px;
   }
-  .detalhe-trajeto__cabecalho {
+  .detalhe-trajeto_cabecalho {
     gap: 14px;
     flex-wrap: wrap;
   }
-  .detalhe-trajeto__horario {
+  .detalhe-trajeto_horario {
     margin: 26px 0;
     font-size: 34px;
   }
   .linha-trajeto {
     gap: 30px;
   }
-  .detalhe-trajeto__informacoes {
+  .detalhe-trajeto_informacoes {
     gap: 24px;
   }
   .detalhe-motorista {

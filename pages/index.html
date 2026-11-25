@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Início | FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/index.css" />
+</head>
+<body>
+  <div id="header"></div>
+  <main id="app" class="home">
+    <section class="home-hero" aria-labelledby="home-titulo">
+      <p class="home-hero_selo">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg>
+        De aluno para aluno. No mesmo caminho.
+      </p>
+      <h1 id="home-titulo">Chegue à FATEC dividindo a carona</h1>
+      <p class="home-hero_descricao">Encontre companhia para ir à aula e voltar para casa. Combine o caminho, compartilhe a rotina.</p>
+
+      <form id="form-busca-home" class="home-busca" action="pesquisa.html" method="get">
+        <fieldset class="home-sentido">
+          <legend class="home-sr-only">Sentido da carona</legend>
+          <label class="home-sentido_opcao"><input type="radio" name="sentido" value="Ida" checked /><span>↗&nbsp;<span class="home-sentido_texto-desktop">Ida para a FATEC</span><span class="home-sentido_texto-mobile">Ida para a FATEC</span></span></label>
+          <label class="home-sentido_opcao"><input type="radio" name="sentido" value="Volta" /><span>↙&nbsp;Volta da FATEC</span></label>
+        </fieldset>
+        <div class="home-busca_campos">
+          <label class="home-campo"><span>Sua região</span><select id="home-regiao" name="regiao"><option value="">Todas as regiões</option></select></label>
+          <label class="home-campo"><span>Dia</span><select id="home-dia" name="dia"><option value="">Qualquer dia</option><option value="segunda">Segunda-feira</option><option value="terça">Terça-feira</option><option value="quarta">Quarta-feira</option><option value="quinta">Quinta-feira</option><option value="sexta">Sexta-feira</option><option value="sábado">Sábado</option><option value="domingo">Domingo</option></select></label>
+          <label class="home-campo"><span>Horário</span><input id="home-horario" name="horario" type="time" value="18:30" /></label>
+          <button class="botao home-busca_botao" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg><span class="home-busca_botao-desktop">Buscar</span><span class="home-busca_botao-mobile">Buscar carona</span></button>
+        </div>
+      </form>
+      <p class="home-hero_aviso"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 2 8 4v6c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>Só a região e um ponto de encontro. Nunca seu endereço completo.</p>
+    </section>
+
+    <section class="home-passos" aria-labelledby="home-passos-titulo">
+      <h2 id="home-passos-titulo">Como funciona · 3 passos</h2>
+      <div class="home-passos_grade">
+        <article class="cartao home-passo">
+          <svg class="resumo-busca_icone" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.5" />
+            <path d="m16 16 5 5" />
+          </svg>
+          <h3>Encontre sua carona</h3><p>Busque pela região, dia e horário da sua aula.</p></article>
+        <article class="cartao home-passo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2.99104 16.3418C3.13809 16.7127 3.17083 17.1191 3.08504 17.5088L2.01996 20.7991C1.98564 20.9659 1.99452 21.1388 2.04574 21.3013C2.09696 21.4637 2.18884 21.6104 2.31265 21.7274C2.43646 21.8444 2.58811 21.9279 2.75322 21.9698C2.91832 22.0118 3.09141 22.0109 3.25606 21.9672L6.66933 20.9691C7.03707 20.8962 7.41791 20.928 7.76841 21.0611C9.90397 22.0584 12.3231 22.2694 14.5991 21.6569C16.8751 21.0443 18.8616 19.6476 20.2081 17.7132C21.5546 15.7788 22.1747 13.431 21.9588 11.0839C21.743 8.7369 20.7051 6.54151 19.0284 4.88512C17.3516 3.22873 15.1437 2.21777 12.7942 2.03062C10.4447 1.84346 8.10457 2.49213 6.18673 3.86219C4.26889 5.23225 2.89656 7.23564 2.31188 9.5189C1.72719 11.8022 1.96773 14.2186 2.99104 16.3418Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
+        </svg>
+        <h3>Solicite uma vaga</h3><p>Confira o trajeto e aguarde o aceite do motorista.</p></article>
+        <article class="cartao home-passo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 7.99955L19 9.99955M19 9.99955L17.5 6.29955C17.3585 5.92089 17.1057 5.59398 16.7747 5.36191C16.4437 5.12983 16.0502 5.0035 15.646 4.99955H8.4C7.9925 4.99019 7.59188 5.10556 7.25177 5.33022C6.91166 5.55487 6.64832 5.87808 6.497 6.25655L5 9.99955M19 9.99955H5M19 9.99955C20.1046 9.99955 21 10.8954 21 12V16C21 17.1046 20.1046 18 19 18M5 9.99955L3 7.99955M5 9.99955C3.89543 9.99955 3 10.8954 3 12V16C3 17.1046 3.89543 18 5 18M19 18H5M19 18V20M5 18V20M7 14H7.01M17 14H17.01" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
+          </svg>
+          <h3>Combinem o encontro</h3><p>Com a vaga aceita, encontrem-se em um local público.</p></article>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <div id="nav-mobile"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/servicos/sessao.js"></script>
+  <script src="../js/servicos/curso.js"></script>
+  <script src="../js/servicos/aluno.js"></script>
+  <script src="../js/servicos/oferta.js"></script>
+  <script src="../js/servicos/solicitacao.js"></script>
+  <script src="../js/servicos/protecao.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/index.js"></script>
+</body>
+</html>

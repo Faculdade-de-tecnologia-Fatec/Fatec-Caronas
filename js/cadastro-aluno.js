@@ -27,10 +27,10 @@ function inicializarCadastroAluno() {
 
     form.elements.namedItem('nome').value = aluno.nome || '';
     form.elements.namedItem('ra').value = aluno.ra || '';
-    form.elements.namedItem('curso').value = aluno.curso || '';
-    form.elements.namedItem('semestre').value = aluno.semestre || '';
     form.elements.namedItem('contato').value = aluno.contato || '';
   }
+
+  prepararCamposCurso(form, aluno ? aluno.idCurso : '', aluno ? aluno.semestre : '');
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -38,7 +38,7 @@ function inicializarCadastroAluno() {
     const dadosFormulario = {
       nome: form.elements.namedItem('nome').value.trim(),
       ra: form.elements.namedItem('ra').value.trim(),
-      curso: form.elements.namedItem('curso').value.trim(),
+      idCurso: form.elements.namedItem('curso').value,
       semestre: form.elements.namedItem('semestre').value.trim(),
       contato: form.elements.namedItem('contato').value.trim()
     };
