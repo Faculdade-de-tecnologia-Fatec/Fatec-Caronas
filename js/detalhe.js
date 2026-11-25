@@ -88,7 +88,7 @@ function carregarDetalhesOferta() {
       .map(nome => nome.charAt(0).toUpperCase())
       .join('');
     motoristaNome.textContent = motorista.nome;
-    motoristaCurso.textContent = `${motorista.curso} · ${motorista.semestre}`;
+    motoristaCurso.textContent = `${nomeCursoDoAluno(motorista)} · ${motorista.semestre}`;
   } else {
     motoristaNome.closest('.detalhe-motorista').hidden = true;
   }

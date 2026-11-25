@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crie seu cadastro | FATEC Caronas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
+    <link rel="stylesheet" href="../css/cadastro-aluno.css" />
+    <link rel="stylesheet" href="../css/criar-conta.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="cabecalho_conteudo">
+        <a href="../index.html" class="cabecalho_marca">
+          <span class="cabecalho_logo">
+            <svg width="23" height="23" viewBox="0 0 23 23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M20.125 7.6664L18.2083 9.58307M18.2083 9.58307L16.7708 6.03723C16.6353 5.67435 16.3929 5.36106 16.0757 5.13866C15.7586 4.91625 15.3814 4.79518 14.9941 4.7914H8.05C7.65948 4.78243 7.27555 4.89299 6.94961 5.10829C6.62368 5.32358 6.3713 5.63332 6.22629 5.99602L4.79167 9.58307M18.2083 9.58307H4.79167M18.2083 9.58307C19.2669 9.58307 20.125 10.4416 20.125 11.5002V15.3335C20.125 16.392 19.2669 17.2502 18.2083 17.2502M4.79167 9.58307L2.875 7.6664M4.79167 9.58307C3.73312 9.58307 2.875 10.4416 2.875 11.5002V15.3335C2.875 16.392 3.73312 17.2502 4.79167 17.2502M18.2083 17.2502H4.79167M18.2083 17.2502V19.1668M4.79167 17.2502V19.1668M6.70833 13.4168H6.71792M16.2917 13.4168H16.3012"/>
+            </svg>
+          </span>
+          <span class="cabecalho_nome">FATEC Caronas</span>
+        </a>
+
+        <p class="criar-conta_entrar">
+          <span class="criar-conta_pergunta">Já tem cadastro?</span>
+          <a href="../index.html">Entrar</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="app">
+      <a href="../index.html" class="pagina_trilha">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        Voltar para Entrar
+      </a>
+
+      <section class="cartao formulario">
+        <header class="formulario_cabecalho">
+          <h1>Crie seu cadastro</h1>
+          <p>Preencha seus dados para começar a usar as caronas.</p>
+        </header>
+
+        <form id="formulario-aluno" novalidate>
+          <div class="formulario_campos">
+            <div class="formulario_campo formulario_campo--completo">
+              <label class="formulario_label" for="nome">Nome completo</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite seu nome completo"
+                autocomplete="name"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-nome"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="ra">Registro Acadêmico (RA)</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="ra"
+                name="ra"
+                placeholder="Digite seu RA"
+                autocomplete="off"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-ra"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="curso">Curso</label>
+              <select class="formulario_input formulario_select" id="curso" name="curso" required>
+                <option value="">Selecione o curso</option>
+              </select>
+              <small class="formulario_mensagem" id="erro-curso"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="semestre">Semestre</label>
+              <select class="formulario_input formulario_select" id="semestre" name="semestre" required disabled>
+                <option value="">Escolha o curso primeiro</option>
+              </select>
+              <small class="formulario_mensagem" id="erro-semestre"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="contato">Contato</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="contato"
+                name="contato"
+                placeholder="Telefone ou WhatsApp"
+                autocomplete="tel"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-contato"></small>
+            </div>
+          </div>
+
+          <div class="formulario_aviso">
+            Todos os campos são obrigatórios. Seu contato só aparece para quem tiver a carona confirmada.
+          </div>
+
+          <div class="formulario_acoes">
+            <a href="../index.html" class="formulario_botao formulario_botao--secundario">
+              Voltar
+            </a>
+
+            <button
+              type="submit"
+              class="formulario_botao formulario_botao--primario"
+              id="botao-criar-conta"
+            >
+              Cadastrar e entrar
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/modal.js"></script>
+    <script src="../js/criar-conta.js"></script>
+  </body>
+</html>

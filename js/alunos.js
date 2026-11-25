@@ -38,7 +38,7 @@ function inicializarAlunos() {
           <div><p class="aluno_nome">${escaparHTML(aluno.nome)}</p><p class="aluno_detalhe">Perfil acadêmico</p></div>
         </div>
         <span class="tabela_celula" data-rotulo="RA acadêmico">${escaparHTML(aluno.ra)}</span>
-        <span class="tabela_celula" data-rotulo="Curso">${escaparHTML(aluno.curso)} · ${escaparHTML(aluno.semestre)}</span>
+        <span class="tabela_celula" data-rotulo="Curso">${escaparHTML(nomeCursoDoAluno(aluno))} · ${escaparHTML(aluno.semestre)}</span>
         <span class="tabela_celula tabela_celula--contato">${escaparHTML(aluno.contato)}</span>
         <div class="tabela_acoes">
           <a class="acao" href="cadastro-aluno.html?ra=${encodeURIComponent(aluno.ra)}">
@@ -73,27 +73,29 @@ function inicializarAlunos() {
   async function solicitarExclusao(ra) {
     const aluno = buscarAluno(ra);
     if (!aluno) return;
-    const confirmar = await mostrarModal({
-      titulo: 'Excluir este aluno?',
-      mensagem: 'O perfil será removido da lista de alunos. Esta ação não pode ser desfeita.',
-      resumo: `${aluno.nome} · ${aluno.curso} · ${aluno.semestre} · ${aluno.ra}`,
-      confirmarTexto: 'Sim, excluir aluno', cancelarTexto: 'Voltar', tipo: 'perigo'
-    });
-    if (!confirmar) return;
-
-    const dados = JSON.parse(localStorage.getItem(CHAVE_DADOS));
-    const solicitacaoVinculada = dados.solicitacoes.find(solicitacao => solicitacao.raPassageiro === ra);
-    const ofertaVinculada = dados.ofertas.find(oferta => oferta.raMotorista === ra);
-    if (ofertaVinculada || (solicitacaoVinculada && ['Pendente', 'Aceita'].includes(solicitacaoVinculada.status))) {
+    if (alunoTemVinculoAtivo(ra)) {
       await mostrarModal({
         titulo: 'Não é possível excluir',
-        mensagem: 'Este aluno possui uma carona ou solicitação ativa vinculada.',
+        mensagem: 'Este aluno possui uma carona ativa ou uma solicitação pendente ou aceita.',
         confirmarTexto: 'Entendi', mostrarCancelar: false
       });
       return;
     }
-    localStorage.removeItem(CHAVE_ALUNO_ATUAL);
+    const confirmar = await mostrarModal({
+      titulo: 'Excluir este aluno?',
+      mensagem: 'O perfil será removido da lista de alunos. Esta ação não pode ser desfeita.',
+      resumo: `${aluno.nome} · ${nomeCursoDoAluno(aluno)} · ${aluno.semestre} · ${aluno.ra}`,
+      confirmarTexto: 'Sim, excluir aluno', cancelarTexto: 'Voltar', tipo: 'perigo'
+    });
+    if (!confirmar) return;
+
     removerAluno(ra);
+
+    if (!obterAlunoAtual()) {
+      window.location.replace('../index.html');
+      return;
+    }
+
     mostrarAlunos();
   }
 
