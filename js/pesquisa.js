@@ -123,7 +123,7 @@ function criarCardOferta(oferta, motorista) {
         </span>
         <div>
           <strong>${motorista.nome}</strong>
-          <p>${String(motorista.curso).replace(/[^A-ZÀ-ÖØ-Þ]/g, '')} · ${motorista.semestre}</p>
+          <p>${nomeCursoDoAluno(motorista).replace(/[^A-ZÀ-ÖØ-Þ]/g, '')} · ${motorista.semestre}</p>
         </div>
       </div>
       <a class="botao botao--secundario carona_detalhes"

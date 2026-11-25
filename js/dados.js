@@ -2,39 +2,47 @@ const CHAVE_DADOS = 'fatec_caronas_dados';
 
 function criarDadosIniciais() {
   return {
+    cursos: [
+      {
+        id: 1,
+        nome: 'Desenvolvimento de Software Multiplataforma',
+        semestres: 6
+      }
+    ],
+
     alunos: [
       {
         ra: '2026001',
         nome: 'Ana Silva',
-        curso: 'Desenvolvimento de Software Multiplataforma',
+        idCurso: 1,
         semestre: '1º semestre',
         contato: 'ana.silva@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026002',
         nome: 'Carlos Souza',
-        curso: 'Desenvolvimento de Software Multiplataforma',
+        idCurso: 1,
         semestre: '2º semestre',
         contato: 'carlos.souza@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026003',
         nome: 'Mariana Oliveira',
-        curso: 'Gestão Empresarial',
+        idCurso: 1,
         semestre: '3º semestre',
         contato: 'mariana.oliveira@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026004',
         nome: 'Pedro Santos',
-        curso: 'Desenvolvimento de Software Multiplataforma',
+        idCurso: 1,
         semestre: '4º semestre',
         contato: 'pedro.santos@alunos.cps.sp.gv.br'
       },
       {
         ra: '2026005',
         nome: 'Juliana Costa',
-        curso: 'Gestão Empresarial',
+        idCurso: 1,
         semestre: '2º semestre',
         contato: 'juliana.costa@alunos.cps.sp.gv.br'
       }
@@ -117,12 +125,45 @@ function criarDadosIniciais() {
 }
 
 let dados = null;
+
+function atualizarDadosAntigos(dadosLidos) {
+  let mudou = false;
+
+  if (!Array.isArray(dadosLidos.cursos)) {
+    dadosLidos.cursos = criarDadosIniciais().cursos;
+    mudou = true;
+  }
+
+  const cursoUnico = dadosLidos.cursos.length === 1 ? dadosLidos.cursos[0] : null;
+
+  (dadosLidos.alunos || []).forEach(aluno => {
+    if (aluno.idCurso !== undefined) {
+      return;
+    }
+
+    const curso = dadosLidos.cursos.find(item => item.nome === aluno.curso) || cursoUnico;
+
+    aluno.idCurso = curso ? curso.id : null;
+    delete aluno.curso;
+    mudou = true;
+  });
+
+  return mudou;
+}
+
 function carregar() {
   const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
 
   if (dadosSalvos) {
     try {
-      return JSON.parse(dadosSalvos);
+      const dadosLidos = JSON.parse(dadosSalvos);
+
+      if (atualizarDadosAntigos(dadosLidos)) {
+        dados = dadosLidos;
+        salvar();
+      }
+
+      return dadosLidos;
     } catch (erro) {
       console.error('Erro ao ler os dados salvos:', erro);
     }

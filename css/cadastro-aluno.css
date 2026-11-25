@@ -70,6 +70,24 @@
   box-shadow: 0 0 0 3px rgba(31, 31, 31, 0.12);
 }
 
+.formulario_select {
+  appearance: none;
+  padding-right: 44px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--cor-texto-secundario) 50%),
+    linear-gradient(135deg, var(--cor-texto-secundario) 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-size: 5px 5px, 5px 5px;
+  background-position: calc(100% - 23px) 50%, calc(100% - 18px) 50%;
+  cursor: pointer;
+}
+
+.formulario_select:disabled {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+}
+
 .formulario_input--erro {
   border-color: var(--cor-primaria);
 }

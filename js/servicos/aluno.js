@@ -11,13 +11,24 @@ function buscarAluno(ra) {
 function validarAluno(dadosAluno, raOriginal = null) {
   const erros = {};
 
-  const campos = ['nome', 'ra', 'curso', 'semestre', 'contato'];
+  const campos = ['nome', 'ra', 'semestre', 'contato'];
 
   campos.forEach(campo => {
     if (!String(dadosAluno[campo] ?? '').trim()) {
       erros[campo] = 'Este campo é obrigatório.';
     }
   });
+
+  const idCurso = String(dadosAluno.idCurso ?? '').trim();
+  const semestre = String(dadosAluno.semestre ?? '').trim();
+
+  if (!idCurso) {
+    erros.curso = 'Este campo é obrigatório.';
+  } else if (!buscarCurso(idCurso)) {
+    erros.curso = 'Escolha um curso da lista.';
+  } else if (semestre && !listarSemestres(idCurso).includes(semestre)) {
+    erros.semestre = 'Escolha um semestre da lista.';
+  }
 
   const ra = String(dadosAluno.ra ?? '').trim();
 
@@ -42,7 +53,7 @@ function adicionarAluno(aluno) {
   const novoAluno = {
     nome: aluno.nome.trim(),
     ra: String(aluno.ra).trim(),
-    curso: aluno.curso.trim(),
+    idCurso: Number(aluno.idCurso),
     semestre: aluno.semestre.trim(),
     contato: aluno.contato.trim()
   };
@@ -70,7 +81,7 @@ function editarAluno(raOriginal, novosDados) {
 
   aluno.nome = novosDados.nome.trim();
   aluno.ra = String(novosDados.ra).trim();
-  aluno.curso = novosDados.curso.trim();
+  aluno.idCurso = Number(novosDados.idCurso);
   aluno.semestre = novosDados.semestre.trim();
   aluno.contato = novosDados.contato.trim();
 
