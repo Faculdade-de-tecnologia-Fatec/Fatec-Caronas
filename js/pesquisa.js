@@ -50,7 +50,7 @@ formFiltros.addEventListener('submit', (e) => {
 });
 
 function carregarRegioes() {
-  const regioes = [...new Set(dados.ofertas.map(oferta => oferta.regiao))];
+  const regioes = [...new Set(listarOfertas().map(oferta => oferta.regiao))];
   regiaoSelecionada.innerHTML = '<option value="">Todas as regiões</option>';
 
   regioes.forEach(regiao => {
@@ -150,7 +150,7 @@ function obterSentido(oferta) {
 function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
   const aluno = obterAlunoAtual();
 
-  return dados.ofertas.filter(oferta => {
+  return listarOfertas().filter(oferta => {
     const sentidoOferta = obterSentido(oferta)?.includes('Ida')
       ? 'Ida'
       : obterSentido(oferta)?.includes('Volta')
@@ -196,7 +196,7 @@ function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
 }
 
 function filtrarOfertasPorMotorista(raMotorista) {
-  return dados.ofertas.filter(
+  return listarOfertas().filter(
     oferta => String(oferta.raMotorista) === String(raMotorista)
   );
 }
