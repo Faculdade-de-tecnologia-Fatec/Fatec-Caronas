@@ -45,6 +45,23 @@ function ativarNavegacao() {
   });
 }
 
+function mostrarAlunoNoCabecalho() {
+  const aluno = obterAlunoAtual();
+  const nome = document.querySelector('.cabecalho_conta-nome');
+  const conta = document.querySelector('.cabecalho_conta');
+
+  if (!aluno || !nome || !conta) {
+    return;
+  }
+
+  const partes = aluno.nome.trim().split(/\s+/);
+  const nomeCurto = partes.length > 1 ? `${partes[0]} ${partes[partes.length - 1]}` : partes[0];
+
+  nome.textContent = nomeCurto;
+  conta.title = aluno.nome;
+  conta.setAttribute('aria-label', `Minha conta: ${aluno.nome}`);
+}
+
 async function loadComponents() {
     const opcoesDeFetch = { cache: 'no-store' };
     const header = await fetch(new URL('header.html', componentsBaseUrl), opcoesDeFetch);
@@ -56,6 +73,7 @@ async function loadComponents() {
     document.querySelector('#header').innerHTML = headerHTML;
     document.querySelector('#footer').innerHTML = footerHTML;
     document.querySelector('#nav-mobile').innerHTML = navMobileHTML;
+    mostrarAlunoNoCabecalho();
     ativarNavegacao();
 }
 
