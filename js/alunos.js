@@ -38,7 +38,7 @@ function inicializarAlunos() {
           <div><p class="aluno_nome">${escaparHTML(aluno.nome)}</p><p class="aluno_detalhe">Perfil acadêmico</p></div>
         </div>
         <span class="tabela_celula" data-rotulo="RA acadêmico">${escaparHTML(aluno.ra)}</span>
-        <span class="tabela_celula" data-rotulo="Curso">${escaparHTML(aluno.curso)} · ${escaparHTML(aluno.semestre)}</span>
+        <span class="tabela_celula" data-rotulo="Curso">${escaparHTML(nomeCursoDoAluno(aluno))} · ${escaparHTML(aluno.semestre)}</span>
         <span class="tabela_celula tabela_celula--contato">${escaparHTML(aluno.contato)}</span>
         <div class="tabela_acoes">
           <a class="acao" href="cadastro-aluno.html?ra=${encodeURIComponent(aluno.ra)}">
@@ -84,7 +84,7 @@ function inicializarAlunos() {
     const confirmar = await mostrarModal({
       titulo: 'Excluir este aluno?',
       mensagem: 'O perfil será removido da lista de alunos. Esta ação não pode ser desfeita.',
-      resumo: `${aluno.nome} · ${aluno.curso} · ${aluno.semestre} · ${aluno.ra}`,
+      resumo: `${aluno.nome} · ${nomeCursoDoAluno(aluno)} · ${aluno.semestre} · ${aluno.ra}`,
       confirmarTexto: 'Sim, excluir aluno', cancelarTexto: 'Voltar', tipo: 'perigo'
     });
     if (!confirmar) return;

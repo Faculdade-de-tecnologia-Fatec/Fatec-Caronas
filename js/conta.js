@@ -11,7 +11,7 @@ function inicializarConta() {
     ? `
         <h2>${escaparHTML(aluno.nome)}</h2>
         <p><strong>RA:</strong> ${escaparHTML(aluno.ra)}</p>
-        <p><strong>Curso:</strong> ${escaparHTML(aluno.curso)}</p>
+        <p><strong>Curso:</strong> ${escaparHTML(nomeCursoDoAluno(aluno))}</p>
         <p><strong>Semestre:</strong> ${escaparHTML(aluno.semestre)}</p>
         <p><strong>Contato:</strong> ${escaparHTML(aluno.contato)}</p>
       `

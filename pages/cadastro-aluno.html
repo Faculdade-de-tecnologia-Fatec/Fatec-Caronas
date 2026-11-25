@@ -67,27 +67,17 @@
 
             <div class="formulario_campo">
               <label class="formulario_label" for="curso">Curso</label>
-              <input
-                class="formulario_input"
-                type="text"
-                id="curso"
-                name="curso"
-                placeholder="Digite seu curso"
-                required
-              >
+              <select class="formulario_input formulario_select" id="curso" name="curso" required>
+                <option value="">Selecione o curso</option>
+              </select>
               <small class="formulario_mensagem" id="erro-curso"></small>
             </div>
 
             <div class="formulario_campo">
               <label class="formulario_label" for="semestre">Semestre</label>
-              <input
-                class="formulario_input"
-                type="text"
-                id="semestre"
-                name="semestre"
-                placeholder="Ex.: 1º semestre"
-                required
-              >
+              <select class="formulario_input formulario_select" id="semestre" name="semestre" required disabled>
+                <option value="">Escolha o curso primeiro</option>
+              </select>
               <small class="formulario_mensagem" id="erro-semestre"></small>
             </div>
 
@@ -135,6 +125,7 @@
 
     <script src="../js/dados.js"></script>
     <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
     <script src="../js/servicos/aluno.js"></script>
     <script src="../js/servicos/oferta.js"></script>
     <script src="../js/servicos/solicitacao.js"></script>
