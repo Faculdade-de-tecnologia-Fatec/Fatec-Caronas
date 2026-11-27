@@ -1,0 +1,26 @@
+.criar-conta_entrar {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-s);
+  font-size: var(--texto-legenda);
+  color: var(--cor-texto-secundario);
+}
+
+.criar-conta_entrar a {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .criar-conta_pergunta {
+    display: none;
+  }
+
+  .criar-conta_entrar a {
+    font-size: var(--texto-corpo);
+  }
+
+  #app {
+    padding-bottom: var(--espacamento-l);
+  }
+}

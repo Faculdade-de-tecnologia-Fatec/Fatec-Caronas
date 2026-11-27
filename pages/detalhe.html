@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/detalhe.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main id="app" class="pagina-detalhe">
+    <nav class="migalhas" aria-label="Caminho da página"><a href="index.html">← &nbsp;Início</a> / Detalhe da carona</nav>
+    <div class="pagina-titulo"><h1>Detalhe da carona</h1><p>Confira os detalhes antes de solicitar sua vaga.</p></div>
+
+    <div class="detalhe-layout">
+      <div class="detalhe-conteudo">
+        <div class="aviso aviso--lotada" id="aviso-lotada" hidden><strong>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_134_949)">
+              <path d="M10 6.66642V10M10 13.3336H10.0083M18.334 10C18.334 14.6028 14.6028 18.334 10 18.334C5.39727 18.334 1.66602 14.6028 1.66602 10C1.66602 5.39727 5.39727 1.66602 10 1.66602C14.6028 1.66602 18.334 5.39727 18.334 10Z" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_134_949">
+            <rect width="20" height="20" fill="white"/>
+            </clipPath>
+            </defs>
+          </svg>
+          Todas as vagas foram preenchidas</strong><p>Procure outra carona para o mesmo dia e região.</p>
+        </div>
+        <div class="aviso aviso--cancelada" id="aviso-cancelada" hidden><strong>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_134_949)">
+              <path d="M10 6.66642V10M10 13.3336H10.0083M18.334 10C18.334 14.6028 14.6028 18.334 10 18.334C5.39727 18.334 1.66602 14.6028 1.66602 10C1.66602 5.39727 5.39727 1.66602 10 1.66602C14.6028 1.66602 18.334 5.39727 18.334 10Z" stroke-width="1.8" stroke-linecap="round" stroke="currentColor"/>
+            </g>
+            <defs>
+            <clipPath id="clip0_134_949">
+            <rect width="20" height="20" fill="white"/>
+            </clipPath>
+            </defs>
+          </svg>
+          Esta carona foi cancelada</strong><p>A saída não acontecerá. Nenhuma vaga pode ser solicitada nesta oferta.</p>
+        </div>
+        <section class="cartao detalhe-trajeto" aria-label="Informações da carona">
+          <div class="detalhe-trajeto_cabecalho"><span class="chip" id="detalhe-sentido"></span><span id="detalhe-data"></span></div>
+          <h2 class="detalhe-trajeto_horario" id="detalhe-horario"></h2>
+          <div class="linha-trajeto">
+            <div class="linha-trajeto_ponto"><span class="linha-trajeto_marcador" aria-hidden="true"></span><div><strong id="detalhe-origem"></strong><p id="detalhe-origem-descricao"></p></div></div>
+            <div class="linha-trajeto_ponto"><span class="linha-trajeto_marcador linha-trajeto_marcador--final" aria-hidden="true"></span><div><strong id="detalhe-destino"></strong><p id="detalhe-destino-descricao"></p></div></div>
+          </div>
+          <div class="detalhe-trajeto_informacoes">
+            <div class="detalhe-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.9994 9.99976C19.9994 14.9932 14.4609 20.1937 12.6011 21.7999C12.4279 21.9302 12.217 22.0006 12.0002 22.0006C11.7834 22.0006 11.5725 21.9302 11.3992 21.7999C9.53942 20.1937 4.00098 14.9932 4.00098 9.99976C4.00098 7.87784 4.84375 5.84282 6.34389 4.34239C7.84403 2.84196 9.87866 1.99902 12.0002 1.99902C14.1217 1.99902 16.1563 2.84196 17.6565 4.34239C19.1566 5.84282 19.9994 7.87784 19.9994 9.99976ZM14.9999 9.99976C14.9999 11.6568 13.6569 13 12.0002 13C10.3435 13 9.00048 11.6568 9.00048 9.99976C9.00048 8.34276 10.3435 6.99949 12.0002 6.99949C13.6569 6.99949 14.9999 8.34276 14.9999 9.99976Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
+              </svg>
+
+              <div><strong id="detalhe-ponto-encontro"></strong><p>Próximo ao ponto de ônibus. Combine o local exato após o aceite.</p></div></div>
+            <div class="detalhe-info">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 1.99902V5.99934M16 1.99902V5.99934M3 9.99966H21M8 14H8.01M12 14H12.01M16 14H16.01M8 18.0003H8.01M12 18.0003H12.01M16 18.0003H16.01M5 3.99918H19C20.1046 3.99918 21 4.89469 21 5.99934V20.0005C21 21.1051 20.1046 22.0006 19 22.0006H5C3.89543 22.0006 3 21.1051 3 20.0005V5.99934C3 4.89469 3.89543 3.99918 5 3.99918Z" stroke-width="1.8" stroke-linecap="round" stroke="#B20000"/>
+              </svg>
+              <div><strong id="detalhe-dias"></strong><p id="detalhe-previsao"></p></div></div>
+          </div>
+        </section>
+
+        <section class="cartao detalhe-motorista" aria-labelledby="titulo-motorista">
+          <h2 id="titulo-motorista">Quem vai dirigir</h2>
+          <div class="detalhe-motorista_perfil"><span class="detalhe-motorista_avatar" id="motorista-avatar"></span><div style="min-width: 0"><strong id="motorista-nome"></strong><p id="motorista-curso"></p></div></div>
+        </section>
+      </div>
+
+      <aside class="cartao detalhe-reserva" id="painel-solicitacao" aria-label="Solicitar uma vaga">
+        <h2 id="titulo-vagas"></h2>
+        <p class="detalhe-reserva_descricao" id="descricao-vagas"></p>
+        <p class="detalhe-reserva_status" id="status-solicitacao" role="status" hidden></p>
+        <fieldset class="tipo-solicitacao" id="tipo-solicitacao"><legend class="sr-only">Tipo de solicitação</legend><label><input type="radio" name="tipo" value="Avulsa" checked><span>↗ &nbsp;Avulsa</span></label><label><input type="radio" name="tipo" value="Fixa"><span>↙ &nbsp;Fixa</span></label></fieldset>
+        <button class="botao botao--bloco detalhe-reserva_solicitar" type="button" id="solicitar-vaga">Solicitar vaga</button>
+        <button class="botao botao--bloco detalhe-reserva_indisponivel" type="button" id="botao-indisponivel" disabled hidden>Sem vagas</button>
+        <a class="botao botao--secundario botao--bloco detalhe-reserva_outra" href="pesquisa.html" id="buscar-outra-carona" hidden>Buscar outra carona</a>
+        <div class="detalhe-reserva_seguranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Encontre-se em um local público. Não compartilhe seu endereço residencial.</p></div>
+      </aside>
+    </div>
+    <section id="oferta-nao-encontrada" class="cartao estado-vazio" hidden>
+      <h2>Carona não encontrada</h2>
+      <p>
+        Esta carona pode ter sido removida ou o link pode estar incorreto.
+      </p>
+      <a href="pesquisa.html" class="botao">
+        Buscar outras caronas
+      </a>
+    </section>
+  </main>
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/detalhe.js"></script>
+  </body>
+</html>

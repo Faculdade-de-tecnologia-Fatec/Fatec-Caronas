@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resultados | FATEC Caronas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/resultados.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main id="app">
+      <section class="pagina-resultados">
+        <a href="index.html" class="pagina_trilha">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          Início / Resultados
+        </a>
+        <div class="cabecalho-pagina">
+          <div>
+            <h1>Resultados</h1>
+            <p>Encontre quem vai pelo mesmo caminho que você.</p>
+          </div>
+        </div>
+
+        <div class="resultados-layout">
+          <aside class="cartao filtros-card">
+            <h2>Refine sua busca</h2>
+
+            <div class="campo">
+              <label class="campo_label" for="filtro-sentido">Sentido</label>
+              <select class="campo_input" id="filtro-sentido">
+                <option value="">Todos</option>
+                <option value="ida">Ida para a FATEC</option>
+                <option value="volta">Volta da FATEC</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label class="campo_label" for="filtro-regiao">Região</label>
+              <select class="campo_input" id="filtro-regiao">
+                <option value="">Todas as regiões</option>
+                <option value="Centro">Centro</option>
+                <option value="Alvinópolis">Alvinópolis</option>
+                <option value="Jardim Imperial">Jardim Imperial</option>
+                <option value="Caetetuba">Caetetuba</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label class="campo_label" for="filtro-dia">Dia da semana</label>
+              <select class="campo_input" id="filtro-dia">
+                <option value="">Todos os dias</option>
+                <option value="Segunda">Segunda-feira</option>
+                <option value="Terça">Terça-feira</option>
+                <option value="Quarta">Quarta-feira</option>
+                <option value="Quinta">Quinta-feira</option>
+                <option value="Sexta">Sexta-feira</option>
+                <option value="Sábado">Sábado</option>
+                <option value="Domingo">Domingo</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label class="campo_label" for="filtro-horario">Horário de saída</label>
+              <input class="campo_input" type="time" id="filtro-horario">
+            </div>
+
+            <div class="campo">
+              <label class="campo_label" for="filtro-vagas">Vagas disponíveis</label>
+              <select class="campo_input" id="filtro-vagas">
+                <option value="0">Qualquer quantidade</option>
+                <option value="1">1 ou mais</option>
+                <option value="2">2 ou mais</option>
+                <option value="3">3 ou mais</option>
+              </select>
+            </div>
+
+            <button type="button" class="botao botao--bloco" id="aplicar-filtros">
+              Aplicar filtros
+            </button>
+
+            <button type="button" class="botao botao--secundario botao--bloco" id="limpar-filtros">
+              Limpar filtros
+            </button>
+          </aside>
+
+          <div class="resultados-conteudo">
+            <div class="resultados-cabecalho">
+              <h2 id="quantidade-resultados">Caronas encontradas</h2>
+            </div>
+
+            <div id="lista-resultados" class="lista"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/resultados.js"></script>
+  </body>
+</html>

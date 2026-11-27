@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastro de aluno | FATEC Caronas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
+    <link rel="stylesheet" href="../css/cadastro-aluno.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main id="app">
+      <a href="alunos.html" class="pagina_trilha">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        Alunos / Cadastro de aluno
+      </a>
+      <section class="cartao" id="aluno-nao-encontrado" hidden>
+        <h1>Aluno não encontrado</h1>
+        <p>Não foi possível localizar o aluno solicitado.</p>
+
+        <a href="alunos.html" class="botao">Voltar</a>
+      </section>
+
+      <section class="cartao formulario" id="secao-formulario-aluno">
+        <header class="formulario_cabecalho">
+          <h1 id="titulo-formulario-aluno">Cadastrar aluno</h1>
+          <p id="subtitulo-formulario-aluno">
+            Preencha os campos abaixo para cadastrar um aluno no FATEC Caronas.
+          </p>
+        </header>
+
+        <form id="formulario-aluno" novalidate>
+          <div class="formulario_campos">
+            <div class="formulario_campo formulario_campo--completo">
+              <label class="formulario_label" for="nome">Nome completo</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="nome"
+                name="nome"
+                placeholder="Digite seu nome completo"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-nome"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="ra">Registro Acadêmico (RA)</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="ra"
+                name="ra"
+                placeholder="Digite seu RA"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-ra"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="curso">Curso</label>
+              <select class="formulario_input formulario_select" id="curso" name="curso" required>
+                <option value="">Selecione o curso</option>
+              </select>
+              <small class="formulario_mensagem" id="erro-curso"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="semestre">Semestre</label>
+              <select class="formulario_input formulario_select" id="semestre" name="semestre" required disabled>
+                <option value="">Escolha o curso primeiro</option>
+              </select>
+              <small class="formulario_mensagem" id="erro-semestre"></small>
+            </div>
+
+            <div class="formulario_campo">
+              <label class="formulario_label" for="contato">Contato</label>
+              <input
+                class="formulario_input"
+                type="text"
+                id="contato"
+                name="contato"
+                placeholder="Telefone ou WhatsApp"
+                required
+              >
+              <small class="formulario_mensagem" id="erro-contato"></small>
+            </div>
+          </div>
+
+          <div class="formulario_aviso">
+            Todos os campos são obrigatórios. Confira seus dados antes de salvar.
+          </div>
+
+          <div class="formulario_acoes">
+            <a
+              href="alunos.html"
+              class="formulario_botao formulario_botao--secundario"
+              id="cancelar-aluno"
+            >
+              Cancelar
+            </a>
+
+            <button
+              type="submit"
+              class="formulario_botao formulario_botao--primario"
+              id="botao-salvar-aluno"
+            >
+              Cadastrar aluno
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/dados.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/servicos/oferta.js"></script>
+    <script src="../js/servicos/solicitacao.js"></script>
+    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/modal.js"></script>
+    <script src="../js/cadastro-aluno.js"></script>
+  </body>
+</html>
