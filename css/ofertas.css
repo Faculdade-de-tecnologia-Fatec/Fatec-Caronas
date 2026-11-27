@@ -1,0 +1,356 @@
+.minhas-ofertas .ofertas-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.minhas-ofertas h1 {
+  font-size: var(--texto-titulo-1);
+  margin-bottom: 8px;
+}
+.minhas-ofertas .ofertas-cabecalho p {
+  color: var(--cor-texto-secundario);
+}
+.minhas-ofertas .botao {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ofertas-indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.ofertas-indicadores > div,
+.ofertas-item,
+.ofertas-vazio {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+}
+.ofertas-indicadores > div {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ofertas-indicadores strong {
+  font-size: 24px;
+  color: var(--cor-primaria);
+}
+.ofertas-indicadores span,
+.ofertas-info p,
+.ofertas-aviso {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+.ofertas-lista {
+  display: grid;
+  gap: 28px;
+}
+.ofertas-item {
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+}
+.ofertas-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ofertas-ativa {
+  color: var(--cor-sucesso);
+}
+.ofertas-cancelada {
+  color: var(--cor-texto-secundario);
+}
+.ofertas-corpo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.ofertas-trajeto {
+  display: grid;
+  gap: 16px;
+  position: relative;
+  align-self: start;
+}
+.ofertas-trajeto::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: var(--cor-primaria);
+}
+.ofertas-ponto {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 600;
+  position: relative;
+}
+.ofertas-ponto::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+  background: var(--cor-cartao);
+  flex: none;
+}
+.ofertas-ponto:last-child::before {
+  background: var(--cor-primaria);
+}
+.ofertas-info {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+.ofertas-info h2 {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.ofertas-acoes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 20px;
+}
+.ofertas-cancelar {
+  background: none;
+  border: 0;
+  color: var(--cor-primaria);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 20px;
+}
+.ofertas-aviso {
+  margin-top: 24px;
+  line-height: 1.6;
+}
+.ofertas-vazio {
+  padding: 36px;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+.ofertas-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(480px, 90vw);
+  padding: 28px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+}
+.ofertas-modal::backdrop {
+  background: var(--cor-sobreposicao);
+}
+.ofertas-modal h2,
+.ofertas-modal p {
+  margin-bottom: 16px;
+}
+.ofertas-modal p {
+  line-height: 1.5;
+  color: var(--cor-texto-secundario);
+}
+.ofertas-modal .botao {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+}
+#erro-cancelamento {
+  color: var(--cor-primaria);
+}
+@media (max-width: 700px) {
+  .minhas-ofertas .ofertas-cabecalho {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+  .ofertas-indicadores {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .ofertas-indicadores > div {
+    padding: 12px 8px;
+  }
+  .ofertas-indicadores span {
+    font-size: 11px;
+  }
+  .ofertas-corpo {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ofertas-item {
+    padding: 16px;
+    gap: 18px;
+  }
+  .ofertas-lista {
+    gap: 16px;
+  }
+  .ofertas-acoes {
+    gap: 8px;
+  }
+  .ofertas-acoes .botao {
+    padding: 0 12px;
+  }
+  .ofertas-acoes .botao:first-child {
+    flex: 1 1 100%;
+  }
+  .ofertas-info h2 {
+    font-size: 17px;
+  }
+}
+/* Layout de referência: desktop e mobile do Figma. */
+#app.minhas-ofertas {
+  width: 83.3333%;
+  max-width: 1200px;
+  padding: 36px 0 28px;
+}
+.minhas-ofertas .pagina_trilha {
+  display: inline-flex;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.minhas-ofertas .ofertas-cabecalho {
+  margin-bottom: 28px;
+}
+.minhas-ofertas h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.minhas-ofertas .botao {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+.minhas-ofertas #abrir-formulario-oferta span {
+  font-size: 23px;
+  line-height: 1;
+}
+.ofertas-indicadores {
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.ofertas-indicadores > div {
+  padding: 16px;
+  gap: 8px;
+  min-height: 88px;
+}
+.ofertas-item {
+  padding: 23px;
+  gap: 20px;
+}
+.ofertas-status {
+  gap: 16px;
+}
+.ofertas-corpo {
+  gap: 24px;
+}
+.ofertas-trajeto {
+  gap: 14px;
+}
+.ofertas-ponto {
+  gap: 17px;
+  min-height: 22px;
+}
+.ofertas-ponto::before {
+  width: 10px;
+  height: 10px;
+}
+.ofertas-trajeto::before {
+  left: 4px;
+  top: 11px;
+  bottom: 11px;
+}
+.ofertas-info {
+  gap: 10px;
+}
+.ofertas-info h2 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.ofertas-acoes {
+  padding-top: 20px;
+  gap: 16px;
+}
+.ofertas-cancelar {
+  font-size: 16px;
+  min-height: 48px;
+}
+.ofertas-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 700px) {
+  #app.minhas-ofertas {
+    width: calc(100% - 40px);
+    padding: 24px 0 32px;
+  }
+  .minhas-ofertas .pagina_trilha {
+    margin-bottom: 16px;
+  }
+  .minhas-ofertas h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .minhas-ofertas .ofertas-cabecalho {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .minhas-ofertas .ofertas-cabecalho p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .ofertas-indicadores {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .ofertas-indicadores > div {
+    padding: 16px 15px;
+    min-height: 108px;
+  }
+  .ofertas-indicadores span {
+    font-size: 13px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .ofertas-item {
+    padding: 23px;
+    gap: 22px;
+  }
+  .ofertas-corpo {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .ofertas-info h2 {
+    font-size: 20px;
+  }
+  .ofertas-acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ofertas-acoes .botao:first-child {
+    grid-column: 1/-1;
+  }
+  .ofertas-acoes .botao {
+    padding: 0 10px;
+  }
+  .ofertas-cancelar {
+    padding: 0;
+  }
+}

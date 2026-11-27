@@ -1,47 +1,49 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minhas ofertas | FATEC Caronas</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/resultados.css" />
-  </head>
-  <body>
-    <div id="header"></div>
-
-    <main id="app">
-      
-      <section class="cartao">
-        <h1>Minhas ofertas</h1>
-        <p>Gerencie as caronas que você publicou.</p>
-
-        <a href="publicar-oferta.html" class="botao" id="abrir-formulario-oferta">
-          Publicar carona
-        </a>
-
-        <div class="lista" id="lista-ofertas"></div>
-      </section>
-    </main>
-
-    <div id="footer"></div>
-    <div id="nav-mobile"></div>
-
-    <script src="../js/dados.js"></script>
-    <script src="../js/servicos/sessao.js"></script>
-    <script src="../js/servicos/curso.js"></script>
-    <script src="../js/servicos/aluno.js"></script>
-    <script src="../js/servicos/oferta.js"></script>
-    <script src="../js/servicos/solicitacao.js"></script>
-    <script src="../js/servicos/protecao.js"></script>
-    <script src="../js/components.js"></script>
-    <script src="../js/utils/index.js"></script>
-    <script src="../js/ofertas.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minhas ofertas | FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/ofertas.css" />
+</head>
+<body>
+  <div id="header"></div>
+  <main id="app" class="minhas-ofertas">
+    <a class="pagina_trilha" href="ofertas.html">← Minhas ofertas / Minhas ofertas</a>
+    <section class="ofertas-cabecalho">
+      <div><h1>Minhas ofertas</h1><p>Gerencie suas caronas e as solicitações dos colegas.</p></div>
+      <a href="publicar-oferta.html" class="botao" id="abrir-formulario-oferta"><span aria-hidden="true">+</span> Publicar carona</a>
+    </section>
+    <section class="ofertas-indicadores" aria-label="Resumo das ofertas">
+      <div><strong id="total-ativas">0</strong><span>Caronas ativas</span></div>
+      <div><strong id="total-pendentes">0</strong><span>Solicitações pendentes</span></div>
+      <div><strong id="total-ocupadas">0</strong><span>Vagas ocupadas</span></div>
+    </section>
+    <div id="lista-ofertas" class="ofertas-lista"></div>
+    <dialog id="modal-cancelar-oferta" class="ofertas-modal">
+      <h2>Cancelar esta carona?</h2>
+      <p>Esta oferta deixará de estar disponível. Esta ação não pode ser desfeita.</p>
+      <p id="resumo-cancelamento"></p>
+      <p id="erro-cancelamento" role="alert"></p>
+      <button type="button" class="botao" id="confirmar-cancelamento">Sim, cancelar carona</button>
+      <button type="button" class="botao botao--secundario" id="voltar-cancelamento">Voltar</button>
+    </dialog>
+  </main>
+  <div id="footer"></div>
+  <div id="nav-mobile"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/servicos/sessao.js"></script>
+  <script src="../js/servicos/curso.js"></script>
+  <script src="../js/servicos/aluno.js"></script>
+  <script src="../js/servicos/oferta.js"></script>
+  <script src="../js/servicos/solicitacao.js"></script>
+  <script src="../js/servicos/protecao.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/utils/index.js"></script>
+  <script src="../js/ofertas.js"></script>
+</body>
 </html>
