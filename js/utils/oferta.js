@@ -1,0 +1,105 @@
+const SENTIDOS_OFERTA = ['Ida', 'Volta', 'Ida e volta'];
+
+function temIda(oferta) {
+  return oferta.sentido === 'Ida' || oferta.sentido === 'Ida e volta';
+}
+
+function temVolta(oferta) {
+  return oferta.sentido === 'Volta' || oferta.sentido === 'Ida e volta';
+}
+
+function horarioValido(horario) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(horario || ''));
+}
+
+function voltaDepoisDaIda(horarioIda, horarioVolta) {
+  if (horarioVolta > horarioIda) return true;
+
+  return horarioVolta < '05:00' && horarioIda >= '12:00';
+}
+
+function atendeSentido(oferta, sentidoBuscado) {
+  if (!sentidoBuscado) return true;
+  if (sentidoBuscado === 'Ida') return temIda(oferta);
+  if (sentidoBuscado === 'Volta') return temVolta(oferta);
+
+  return oferta.sentido === sentidoBuscado;
+}
+
+function normalizarDia(texto) {
+  return String(texto || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/-feira/g, '');
+}
+
+function ofertaNoDia(oferta, dia) {
+  if (!dia) return true;
+
+  const pesquisa = normalizarDia(dia);
+  const diasOferta = oferta.dias;
+
+  if (Array.isArray(diasOferta)) {
+    return diasOferta.map(normalizarDia).includes(pesquisa);
+  }
+
+  const dias = normalizarDia(diasOferta);
+
+  if (dias === 'todos os dias') {
+    return true;
+  }
+
+  if (dias === 'segunda a sexta') {
+    return ['segunda', 'terca', 'quarta', 'quinta', 'sexta'].includes(pesquisa);
+  }
+
+  return dias
+    .split(/[,;]|\s+e\s+/)
+    .map(normalizarDia)
+    .includes(pesquisa);
+}
+
+function obterSentido(oferta) {
+  const rotulos = {
+    'Ida': '↗ Ida',
+    'Volta': '↙ Volta',
+    'Ida e volta': '↕ Ida e volta'
+  };
+
+  return rotulos[oferta.sentido] || null;
+}
+
+function obterTrajeto(oferta, sentidoBuscado) {
+  const volta = oferta.sentido === 'Volta' ||
+    (oferta.sentido === 'Ida e volta' && sentidoBuscado === 'Volta');
+
+  if (volta) {
+    return { origem: 'FATEC', destino: oferta.regiao };
+  }
+
+  return { origem: oferta.regiao, destino: 'FATEC' };
+}
+
+function obterHorario(oferta, sentidoBuscado) {
+  if (sentidoBuscado === 'Ida' && temIda(oferta)) return oferta.horarioIda;
+  if (sentidoBuscado === 'Volta' && temVolta(oferta)) return oferta.horarioVolta;
+
+  return [oferta.horarioIda, oferta.horarioVolta].filter(Boolean).join(' · ');
+}
+
+function descreverHorarios(oferta) {
+  const partes = [];
+
+  if (temIda(oferta)) partes.push(`ida ${oferta.horarioIda}`);
+  if (temVolta(oferta)) partes.push(`volta ${oferta.horarioVolta}`);
+
+  return partes.join(' · ');
+}
+
+function descreverOferta(oferta) {
+  const { origem, destino } = obterTrajeto(oferta);
+
+  return `${origem} → ${destino} · ${descreverHorarios(oferta)}`;
+}

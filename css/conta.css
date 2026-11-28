@@ -1,9 +1,250 @@
+.conta_cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.conta_cabecalho h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.conta_cabecalho p {
+  font-size: 16px;
+  color: var(--cor-texto-secundario);
+}
+
 .conta_sair {
-  margin-top: var(--espacamento-l);
+  flex-shrink: 0;
+  margin-top: 14px;
+}
+
+.conta_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 808fr) minmax(280px, 360fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.conta_cartao,
+.conta_lateral {
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+}
+
+.conta_cartao {
+  display: flex;
+  flex-direction: column;
+}
+
+.conta_perfil {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.conta_avatar {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fdecec;
+  color: var(--cor-primaria);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.conta_nome {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.conta_detalhe {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--cor-texto-secundario);
+}
+
+.conta_dados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 24px;
+  margin: 0;
+  padding: 24px;
+}
+
+.conta_dados dt {
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+.conta_dados dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.conta_acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.conta_acoes .botao,
+.conta_sair {
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.conta_excluir {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-primaria);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.conta_excluir:hover {
+  background: var(--cor-primaria-clara);
+}
+
+.conta_excluir:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.conta_lateral {
+  padding: 24px;
+}
+
+.conta_lateral h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.conta_resumo {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.conta_resumo li + li {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.conta_resumo a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.conta_resumo strong {
+  min-width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f4f4f5;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.conta_resumo span {
+  font-size: 15px;
+}
+
+.conta_resumo a:hover strong,
+.conta_resumo a:focus-visible strong {
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+.conta_resumo a:focus-visible,
+.conta_acoes .botao:focus-visible,
+.conta_sair:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.conta_aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f4f4f5;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--cor-texto-secundario);
+}
+
+.conta_aviso svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.conta_aviso--bloqueio {
+  background: #fff4d6;
+  color: #805500;
+}
+
+@media (max-width: 900px) {
+  .conta_layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
+  .conta_cabecalho {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .conta_cabecalho h1 {
+    font-size: 26px;
+  }
+
   .conta_sair {
-    width: 100%;
+    margin-top: 0;
+  }
+
+  .conta_perfil,
+  .conta_dados,
+  .conta_lateral {
+    padding: 18px;
+  }
+
+  .conta_dados {
+    grid-template-columns: 1fr;
+  }
+
+  .conta_acoes {
+    flex-direction: column;
+    padding: 16px 18px;
   }
 }

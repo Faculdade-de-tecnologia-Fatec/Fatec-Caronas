@@ -42,14 +42,6 @@ function adicionarSolicitacao(solicitacao) {
   return novaSolicitacao;
 }
 
-function removerSolicitacao(id) {
-  dados.solicitacoes = dados.solicitacoes.filter(
-    solicitacao => String(solicitacao.id) !== String(id)
-  );
-
-  salvar();
-}
-
 function atualizarStatusSolicitacao(id, novoStatus) {
   const solicitacao = buscarSolicitacao(id);
 
