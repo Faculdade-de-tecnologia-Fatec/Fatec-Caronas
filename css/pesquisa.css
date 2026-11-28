@@ -328,6 +328,30 @@
   background: #fff;
   border-radius: var(--raio-pill);
 }
+.resultados_seguranca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  color: var(--cor-texto-secundario);
+}
+.resultados_seguranca svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.resultados_seguranca p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.filtros_titulo-mobile {
+  display: none;
+}
 .rodape {
   display: flex;
   justify-content: space-between;
