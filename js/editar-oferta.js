@@ -98,7 +98,7 @@ function validarEdicao(oferta, dadosEditados) {
   if (Number(dadosEditados.vagas) < vagasOcupadas) {
     erros.push({
       campo: 'vagas',
-      mensagem: `A oferta possui ${vagasOcupadas} vagas ocupadas.`
+      mensagem: `A oferta possui ${vagasOcupadas} ${vagasOcupadas === 1 ? 'vaga ocupada' : 'vagas ocupadas'}.`
     });
   }
 
