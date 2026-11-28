@@ -14,6 +14,13 @@ function nomeCursoDoAluno(aluno) {
   return curso ? curso.nome : 'Curso não informado';
 }
 
+function siglaDoCurso(aluno) {
+  const nome = nomeCursoDoAluno(aluno);
+  const sigla = nome.split(/\s+/).filter(parte => /^[A-ZÀ-Ö]/.test(parte)).map(parte => parte.charAt(0)).join('');
+
+  return sigla.length > 1 ? sigla : nome;
+}
+
 function obterIniciais(nome) {
   return String(nome || '')
     .trim()

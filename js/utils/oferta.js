@@ -98,6 +98,15 @@ function descreverHorarios(oferta) {
   return partes.join(' · ');
 }
 
+function formatarDataCurta(data) {
+  const meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const [ano, mes, dia] = String(data || '').split('-').map(Number);
+
+  if (!ano || !mes || !dia) return '';
+
+  return `${String(dia).padStart(2, '0')} ${meses[mes - 1]}`;
+}
+
 function descreverOferta(oferta) {
   const { origem, destino } = obterTrajeto(oferta);
 
