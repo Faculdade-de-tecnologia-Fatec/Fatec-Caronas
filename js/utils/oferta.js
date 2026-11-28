@@ -107,6 +107,36 @@ function formatarDataCurta(data) {
   return `${String(dia).padStart(2, '0')} ${meses[mes - 1]}`;
 }
 
+function nomeDoDiaDaSemana(data) {
+  const dias = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  const [ano, mes, dia] = String(data || '').split('-').map(Number);
+
+  return dias[new Date(ano, mes - 1, dia).getDay()];
+}
+
+function formatarDataComDia(data) {
+  const [ano, mes, dia] = String(data || '').split('-');
+
+  return `${dia}/${mes}/${ano} · ${nomeDoDiaDaSemana(data)}`;
+}
+
+function proximasDatasDaOferta(oferta, quantidade, ignorar = []) {
+  const datas = [];
+  const dia = new Date();
+
+  for (let tentativas = 0; datas.length < quantidade && tentativas < 120; tentativas++) {
+    const data = [dia.getFullYear(), String(dia.getMonth() + 1).padStart(2, '0'), String(dia.getDate()).padStart(2, '0')].join('-');
+
+    if (ofertaNoDia(oferta, nomeDoDiaDaSemana(data)) && !ignorar.includes(data)) {
+      datas.push(data);
+    }
+
+    dia.setDate(dia.getDate() + 1);
+  }
+
+  return datas;
+}
+
 function descreverOferta(oferta) {
   const { origem, destino } = obterTrajeto(oferta);
 

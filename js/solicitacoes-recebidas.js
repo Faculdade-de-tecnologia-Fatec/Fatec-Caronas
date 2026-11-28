@@ -50,22 +50,22 @@ function criarCartaoPendente(solicitacao, oferta, podeResponder) {
   const id = escaparHTML(String(solicitacao.id));
 
   return `
-    <article class="recebidas_cartao">
-      <p class="recebidas_situacao">
-        <span class="recebidas_chip">${ICONE_RELOGIO} Pendente</span>
+    <article class="solicitacao_cartao">
+      <p class="solicitacao_situacao">
+        <span class="solicitacao_chip">${ICONE_RELOGIO} Pendente</span>
         <span>${escaparHTML(descreverPedido(solicitacao))}</span>
       </p>
-      <div class="recebidas_perfil">
-        <span class="recebidas_avatar" aria-hidden="true">${escaparHTML(obterIniciais(nome))}</span>
+      <div class="solicitacao_perfil">
+        <span class="solicitacao_avatar" aria-hidden="true">${escaparHTML(obterIniciais(nome))}</span>
         <div>
           <h3>${escaparHTML(nome)}</h3>
           <p>${escaparHTML(curso)}</p>
         </div>
       </div>
-      <p class="recebidas_trajeto">${escaparHTML(linhaDoTrajeto(oferta))}</p>
-      <p class="recebidas_detalhe">Solicitou 1 vaga · encontro em ${escaparHTML(oferta.pontoEncontro)}</p>
+      <p class="solicitacao_trajeto">${escaparHTML(linhaDoTrajeto(oferta))}</p>
+      <p class="solicitacao_detalhe">Solicitou 1 vaga · encontro em ${escaparHTML(oferta.pontoEncontro)}</p>
       ${podeResponder ? `
-        <div class="recebidas_acoes">
+        <div class="solicitacao_acoes">
           <button type="button" class="botao" data-aceitar="${id}" aria-label="Aceitar a solicitação de ${escaparHTML(nome)}">Aceitar</button>
           <button type="button" class="botao botao--secundario" data-recusar="${id}" aria-label="Recusar a solicitação de ${escaparHTML(nome)}">Recusar</button>
         </div>
@@ -81,7 +81,7 @@ function criarItemConfirmado(solicitacao) {
 
   return `
     <li>
-      <span class="recebidas_avatar recebidas_avatar--pequeno" aria-hidden="true">${escaparHTML(obterIniciais(nome))}</span>
+      <span class="solicitacao_avatar solicitacao_avatar--pequeno" aria-hidden="true">${escaparHTML(obterIniciais(nome))}</span>
       <div>
         <p class="recebidas_confirmado-nome">${escaparHTML(nome)}</p>
         <p class="recebidas_confirmado-detalhe">${escaparHTML(descreverPedido(solicitacao))}</p>
@@ -108,7 +108,7 @@ function mostrarSolicitacoes(oferta) {
 
   document.getElementById('lista-pendentes').innerHTML = pendentes.length
     ? pendentes.map(solicitacao => criarCartaoPendente(solicitacao, oferta, podeResponder)).join('')
-    : '<p class="recebidas_vazio">Nenhuma solicitação esperando resposta nesta carona.</p>';
+    : '<p class="solicitacao_vazio">Nenhuma solicitação esperando resposta nesta carona.</p>';
 
   document.getElementById('confirmados-titulo').textContent = aceitas.length
     ? `${plural(aceitas.length, 'passageiro', 'passageiros')} com vaga confirmada.`

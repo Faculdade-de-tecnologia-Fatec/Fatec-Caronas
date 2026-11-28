@@ -93,3 +93,54 @@ function recusarSolicitacao(id, raMotorista) {
 
   return solicitacao;
 }
+
+function listarSolicitacoesDoPassageiro(raPassageiro) {
+  return dados.solicitacoes.filter(
+    solicitacao => String(solicitacao.raPassageiro) === String(raPassageiro)
+  );
+}
+
+function buscarSolicitacaoParaCancelar(id, raPassageiro) {
+  const solicitacao = buscarSolicitacao(id);
+
+  if (!solicitacao || String(solicitacao.raPassageiro) !== String(raPassageiro)) {
+    throw new Error('Solicitação não encontrada.');
+  }
+
+  if (!['Pendente', 'Aceita'].includes(solicitacao.status)) {
+    throw new Error('Só é possível cancelar uma solicitação pendente ou aceita.');
+  }
+
+  return solicitacao;
+}
+
+function cancelarSolicitacao(id, raPassageiro) {
+  const solicitacao = buscarSolicitacaoParaCancelar(id, raPassageiro);
+
+  solicitacao.status = 'Cancelada';
+  salvar();
+
+  return solicitacao;
+}
+
+function cancelarDataDaSolicitacao(id, raPassageiro, data) {
+  const solicitacao = buscarSolicitacaoParaCancelar(id, raPassageiro);
+  const oferta = buscarOferta(solicitacao.idOferta);
+
+  if (solicitacao.tipo !== 'Fixa') {
+    throw new Error('Só a solicitação fixa permite cancelar uma data.');
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data || '')) || !oferta || !ofertaNoDia(oferta, nomeDoDiaDaSemana(data))) {
+    throw new Error('Escolha uma data em que a carona acontece.');
+  }
+
+  const datasCanceladas = Array.isArray(solicitacao.datasCanceladas) ? solicitacao.datasCanceladas : [];
+
+  if (!datasCanceladas.includes(data)) {
+    solicitacao.datasCanceladas = [...datasCanceladas, data].sort();
+    salvar();
+  }
+
+  return solicitacao;
+}
