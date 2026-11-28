@@ -26,16 +26,63 @@ const tipoSolicitacao = document.getElementById('tipo-solicitacao');
 const campoDataCarona = document.getElementById('campo-data-carona');
 const dataCarona = document.getElementById('data-carona');
 const statusSolicitacao = document.getElementById('status-solicitacao');
+const erroSolicitacao = document.getElementById('erro-solicitacao');
+const subtituloPagina = tituloPagina.querySelector('p');
 
 const botaoSolicitarVaga = document.getElementById('solicitar-vaga');
 const botaoIndisponivel = document.getElementById('botao-indisponivel');
+const botaoVerSolicitacoes = document.getElementById('ver-solicitacoes');
 const botaoBuscarOutraCarona = document.getElementById('buscar-outra-carona');
 
+const avisoEnviada = document.getElementById('aviso-enviada');
 const avisoLotada = document.getElementById('aviso-lotada');
 const avisoCancelada = document.getElementById('aviso-cancelada');
 
+const ICONE_PENDENTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const ICONE_ACEITA = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>';
+
 function plural(quantidade, singular, varios) {
   return `${quantidade} ${quantidade === 1 ? singular : varios}`;
+}
+
+function primeiroNomeDoMotorista(oferta) {
+  const motorista = buscarAluno(oferta.raMotorista);
+  return motorista ? motorista.nome.split(' ')[0] : 'quem dirige';
+}
+
+function descreverSolicitacao(solicitacao) {
+  return solicitacao.tipo === 'Fixa'
+    ? `${solicitacao.status} · Fixa`
+    : `${solicitacao.status} · Avulsa · ${formatarDataCurta(solicitacao.data)}`;
+}
+
+function mostrarSolicitacoesAtivas(ativas) {
+  statusSolicitacao.hidden = ativas.length === 0;
+  statusSolicitacao.innerHTML = ativas
+    .map(solicitacao => {
+      const aceita = solicitacao.status === 'Aceita';
+      return `<li class="chip ${aceita ? 'chip--verde' : 'chip--amarelo'}">${aceita ? ICONE_ACEITA : ICONE_PENDENTE}${escaparHTML(descreverSolicitacao(solicitacao))}</li>`;
+    })
+    .join('');
+  botaoVerSolicitacoes.hidden = ativas.length === 0;
+}
+
+function explicarSolicitacoesAtivas(oferta, ativas) {
+  if (ativas.length > 1) {
+    return `Você tem ${ativas.length} solicitações nesta carona. Acompanhe cada uma em Minhas solicitações.`;
+  }
+
+  const [solicitacao] = ativas;
+  const confirmacao = solicitacao.status === 'Aceita'
+    ? 'Sua vaga está confirmada.'
+    : `A vaga será confirmada quando ${primeiroNomeDoMotorista(oferta)} aceitar.`;
+
+  return `Sua solicitação ${solicitacao.tipo.toLowerCase()} está ${solicitacao.status.toLowerCase()}. ${confirmacao}`;
+}
+
+function mostrarErroDaSolicitacao(mensagem) {
+  erroSolicitacao.textContent = mensagem;
+  erroSolicitacao.hidden = !mensagem;
 }
 
 function tipoEscolhido() {
@@ -129,7 +176,11 @@ function carregarDetalhesOferta() {
     indisponivel: ['Oferta indisponível', 'Não é possível solicitar vagas nesta oferta.', 'Oferta indisponível'],
     propria: ['Esta carona é sua', 'Você não pode solicitar uma vaga na própria carona.', 'Esta carona é sua'],
     'sem-aluno': ['Aluno não selecionado', 'Entre com o seu RA antes de solicitar esta vaga.', 'Aluno não selecionado'],
-    'ja-enviada': ['Solicitação já enviada', 'Você já tem solicitação ativa em todas as datas disponíveis desta carona.', 'Solicitação já enviada'],
+    'ja-enviada': [
+      plural(calcularVagasLivres(oferta.id), 'vaga restante', 'vagas restantes'),
+      reserva.ativas.length ? explicarSolicitacoesAtivas(oferta, reserva.ativas) : '',
+      'Vaga já solicitada'
+    ],
     lotada: ['Todas as vagas foram preenchidas', 'Não há vaga nas próximas datas desta carona.', 'Sem vagas']
   };
 
@@ -161,10 +212,8 @@ function carregarDetalhesOferta() {
     atualizarVagas(oferta, reserva);
   }
 
-  statusSolicitacao.hidden = reserva.ativas.length === 0;
-  statusSolicitacao.textContent = reserva.ativas
-    .map(solicitacao => `Solicitação ${solicitacao.status.toLowerCase()} · ${solicitacao.tipo === 'Fixa' ? 'Fixa' : `Avulsa · ${formatarDataCurta(solicitacao.data)}`}`)
-    .join('. ');
+  mostrarSolicitacoesAtivas(bloqueio === 'propria' ? [] : reserva.ativas);
+  mostrarErroDaSolicitacao('');
 
   avisoCancelada.hidden = !ofertaCancelada;
   avisoLotada.hidden = !(ofertaAtiva && reserva.lotada);
@@ -192,9 +241,14 @@ botaoSolicitarVaga.addEventListener('click', () => {
   try {
     criarSolicitacao();
     carregarDetalhesOferta();
+
+    const oferta = buscarOferta(idOferta);
+
+    avisoEnviada.hidden = false;
+    subtituloPagina.textContent = `Solicitação registrada. Aguarde a decisão de ${primeiroNomeDoMotorista(oferta)}.`;
   } catch (erro) {
-    statusSolicitacao.hidden = false;
-    statusSolicitacao.textContent = `Erro: ${erro.message}`;
+    avisoEnviada.hidden = true;
+    mostrarErroDaSolicitacao(erro.message);
   }
 });
 
@@ -202,6 +256,7 @@ botaoSolicitarVaga.addEventListener('click', () => {
   campo.addEventListener('change', () => {
     const oferta = buscarOferta(idOferta);
 
+    mostrarErroDaSolicitacao('');
     if (oferta) atualizarVagas(oferta, analisarReserva(oferta, obterAlunoAtual()));
   });
 });
