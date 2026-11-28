@@ -77,6 +77,12 @@ function cancelarOferta(id) {
 
   oferta.status = 'Cancelada';
 
+  dados.solicitacoes.forEach(solicitacao => {
+    if (String(solicitacao.idOferta) === String(oferta.id) && ['Pendente', 'Aceita'].includes(solicitacao.status)) {
+      solicitacao.status = 'Cancelada';
+    }
+  });
+
   salvar();
 }
 
@@ -87,11 +93,28 @@ function editarOferta(id, ofertaAtualizada) {
     throw new Error('Oferta não encontrada.');
   }
 
-  if (temAceita(oferta)) {
-    throw new Error('Não é possível editar uma oferta com solicitações aceitas.');
+  if (oferta.status !== 'Ativa') {
+    throw new Error('Uma oferta cancelada não pode ser editada.');
   }
 
-  Object.assign(oferta, montarDadosOferta(ofertaAtualizada));
+  const novosDados = montarDadosOferta(ofertaAtualizada);
+
+  if (temAceita(oferta)) {
+    const mudouTrajeto = ['sentido', 'dias', 'horarioIda', 'horarioVolta']
+      .some(campo => String(novosDados[campo]) !== String(oferta[campo] ?? ''));
+
+    if (mudouTrajeto) {
+      throw new Error('Com solicitação aceita não dá para mudar sentido, dias ou horários.');
+    }
+  }
+
+  const ocupadas = maiorOcupacao(oferta);
+
+  if (novosDados.vagas < ocupadas) {
+    throw new Error(`A oferta tem ${ocupadas} ${ocupadas === 1 ? 'vaga ocupada' : 'vagas ocupadas'}. As vagas não podem ficar abaixo disso.`);
+  }
+
+  Object.assign(oferta, novosDados);
 
   salvar();
 
@@ -106,20 +129,42 @@ function temAceita(oferta) {
   );
 }
 
-function calcularVagasLivres(idOferta) {
+function aceitasDaOferta(oferta) {
+  return dados.solicitacoes.filter(
+    solicitacao =>
+      String(solicitacao.idOferta) === String(oferta.id) &&
+      solicitacao.status === 'Aceita'
+  );
+}
+
+function ocupacaoNaData(oferta, data) {
+  return aceitasDaOferta(oferta).filter(solicitacao => {
+    if (solicitacao.tipo === 'Fixa') {
+      return !(solicitacao.datasCanceladas || []).includes(data);
+    }
+
+    return solicitacao.data === data;
+  }).length;
+}
+
+function maiorOcupacao(oferta) {
+  const aceitas = aceitasDaOferta(oferta);
+  const fixas = aceitas.filter(solicitacao => solicitacao.tipo === 'Fixa').length;
+  const datas = [...new Set(aceitas.filter(solicitacao => solicitacao.tipo !== 'Fixa').map(solicitacao => solicitacao.data))];
+
+  return Math.max(fixas, ...datas.map(data => ocupacaoNaData(oferta, data)));
+}
+
+function calcularVagasLivres(idOferta, data) {
   const oferta = buscarOferta(idOferta);
 
   if (!oferta) {
     return 0;
   }
 
-  const vagasOcupadas = dados.solicitacoes.filter(
-    solicitacao =>
-      String(solicitacao.idOferta) === String(idOferta) &&
-      solicitacao.status === 'Aceita'
-  ).length;
+  const ocupadas = data ? ocupacaoNaData(oferta, data) : maiorOcupacao(oferta);
 
-  return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
+  return Math.max(0, Number(oferta.vagas) - ocupadas);
 }
 
 function horarioEmMinutos(horario) {
@@ -133,7 +178,7 @@ function buscarCaronas(filtros = {}) {
   const distancia = oferta => Math.abs(horarioEmMinutos(obterHorario(oferta, sentido)) - minutosBusca);
 
   const caronas = dados.ofertas.filter(oferta => {
-    const vagasLivres = calcularVagasLivres(oferta.id);
+    const vagasLivres = Math.max(0, ...proximasDatasDaOferta(oferta, 8).map(data => calcularVagasLivres(oferta.id, data)));
 
     return oferta.status === 'Ativa' &&
       String(oferta.raMotorista) !== String(raExcluido ?? '') &&

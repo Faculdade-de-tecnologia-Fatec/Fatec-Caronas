@@ -225,6 +225,29 @@
 .tipo-solicitacao input:focus-visible + span {
   outline: 2px solid var(--cor-primaria);
 }
+.detalhe-reserva_data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.detalhe-reserva_data select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-cartao);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--cor-texto);
+}
+.detalhe-reserva_data select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px var(--cor-foco);
+}
 .detalhe-reserva_solicitar,
 .detalhe-reserva_indisponivel,
 .detalhe-reserva_outra {
