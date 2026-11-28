@@ -11,26 +11,74 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
+    <link rel="stylesheet" href="../css/solicitacao.css" />
+    <link rel="stylesheet" href="../css/solicitacoes.css" />
   </head>
   <body>
     <div id="header"></div>
 
-    <main id="app">
-     
-      <section class="cartao">
+    <main id="app" class="solicitacao_pagina minhas-solicitacoes">
+      <header class="solicitacao_cabecalho">
+        <a class="pagina_trilha" href="index.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          Início / Minhas solicitações
+        </a>
         <h1>Minhas solicitações</h1>
-        <p>Acompanhe as solicitações de carona.</p>
+        <p>Acompanhe a confirmação das suas próximas caronas.</p>
+      </header>
 
-        <div class="lista" id="lista-solicitacoes"></div>
-      </section>
+      <div class="solicitacoes_filtros" role="group" aria-label="Filtrar por status" id="filtros-status">
+        <button type="button" data-status="" aria-pressed="true">Todas <span data-total=""></span></button>
+        <button type="button" data-status="Pendente" aria-pressed="false">Pendente <span data-total="Pendente"></span></button>
+        <button type="button" data-status="Aceita" aria-pressed="false">Aceita <span data-total="Aceita"></span></button>
+        <button type="button" data-status="Recusada" aria-pressed="false">Recusada <span data-total="Recusada"></span></button>
+        <button type="button" data-status="Cancelada" aria-pressed="false">Cancelada <span data-total="Cancelada"></span></button>
+      </div>
+
+      <p class="solicitacoes_aviso">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.3v3.7M8 5h.01"/></svg>
+        Solicitação enviada não é vaga confirmada. Aguarde o status Aceita antes de combinar a viagem.
+      </p>
+
+      <div class="solicitacao_lista" id="lista-solicitacoes" aria-live="polite"></div>
+
+      <p class="sr-only" id="solicitacoes-anuncio" aria-live="polite"></p>
     </main>
+
+    <dialog class="modal_caixa solicitacao_dialogo" id="dialogo-cancelar" aria-labelledby="cancelar-titulo">
+      <form method="dialog" id="formulario-cancelar" novalidate>
+        <div class="modal_topo">
+          <h2 class="modal_titulo" id="cancelar-titulo">Cancelar sua solicitação?</h2>
+          <button class="modal_fechar" type="button" value="voltar" aria-label="Fechar" data-fechar>&times;</button>
+        </div>
+        <p class="modal_texto" id="cancelar-texto"></p>
+        <p class="modal_resumo" id="cancelar-resumo"></p>
+
+        <fieldset class="solicitacoes_escopo" id="cancelar-escopo" hidden>
+          <legend class="sr-only">O que você quer cancelar</legend>
+          <label><input type="radio" name="escopo" value="data" checked> <span>Só uma data</span></label>
+          <label><input type="radio" name="escopo" value="tudo"> <span>A fixa inteira</span></label>
+        </fieldset>
+
+        <div class="solicitacoes_campo" id="cancelar-campo-data" hidden>
+          <label for="cancelar-data">Data que será cancelada</label>
+          <select id="cancelar-data" name="data"></select>
+        </div>
+
+        <p class="solicitacoes_erro" id="cancelar-erro" role="alert"></p>
+
+        <div class="modal_acoes">
+          <button class="modal_botao modal_botao--confirmar" type="submit">Sim, cancelar solicitação</button>
+          <button class="modal_botao modal_botao--voltar" type="button" data-fechar>Voltar</button>
+        </div>
+      </form>
+    </dialog>
 
     <div id="footer"></div>
     <div id="nav-mobile"></div>
 
     <script src="../js/dados.js"></script>
-
-
     <script src="../js/servicos/armazenamento.js"></script>
     <script src="../js/servicos/sessao.js"></script>
     <script src="../js/servicos/curso.js"></script>
