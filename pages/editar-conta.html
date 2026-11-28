@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar meus dados | FATEC Caronas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
+    <link rel="stylesheet" href="../css/formulario-aluno.css" />
+    <link rel="stylesheet" href="../css/editar-conta.css" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <main id="app" class="editar-conta">
+      <header class="editar-conta_cabecalho">
+        <a href="conta.html" class="pagina_trilha">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          Minha conta / Editar meus dados
+        </a>
+        <h1>Editar meus dados</h1>
+        <p>Mantenha seus dados atualizados para combinar as caronas.</p>
+      </header>
+
+      <div class="editar-conta_layout">
+        <section class="editar-conta_cartao">
+          <h2>Informações acadêmicas</h2>
+
+          <form id="formulario-aluno" novalidate>
+            <div class="formulario_campos">
+              <div class="formulario_campo formulario_campo--completo">
+                <label class="formulario_label" for="nome">Nome completo</label>
+                <input class="formulario_input" type="text" id="nome" name="nome" autocomplete="name" required>
+                <small class="formulario_mensagem" id="erro-nome"></small>
+              </div>
+
+              <div class="formulario_campo formulario_campo--completo">
+                <label class="formulario_label" for="ra">RA</label>
+                <input class="formulario_input" type="text" id="ra" name="ra" autocomplete="off" required>
+                <small class="formulario_mensagem" id="erro-ra"></small>
+              </div>
+
+              <div class="formulario_campo">
+                <label class="formulario_label" for="curso">Curso</label>
+                <select class="formulario_input formulario_select" id="curso" name="curso" required></select>
+                <small class="formulario_mensagem" id="erro-curso"></small>
+              </div>
+
+              <div class="formulario_campo">
+                <label class="formulario_label" for="semestre">Semestre</label>
+                <select class="formulario_input formulario_select" id="semestre" name="semestre" required></select>
+                <small class="formulario_mensagem" id="erro-semestre"></small>
+              </div>
+
+              <div class="formulario_campo formulario_campo--completo">
+                <label class="formulario_label" for="contato">Contato</label>
+                <input class="formulario_input" type="text" id="contato" name="contato" autocomplete="tel" required>
+                <small class="editar-conta_ajuda">Compartilhado apenas após a confirmação da vaga.</small>
+                <small class="formulario_mensagem" id="erro-contato"></small>
+              </div>
+            </div>
+
+            <div class="editar-conta_acoes">
+              <a href="conta.html" class="formulario_botao formulario_botao--secundario">Voltar</a>
+              <button type="submit" class="formulario_botao formulario_botao--primario" id="botao-salvar-aluno">Salvar alterações</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="editar-conta_lateral">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="4.5"/><path d="M4 26v-2a7 7 0 0 1 14 0v2M21 7a4.5 4.5 0 0 1 0 8M28 26v-2a7 7 0 0 0-5-6.7"/></svg>
+          <h2>Uma comunidade de alunos</h2>
+          <p>Seu perfil ajuda os colegas a identificar quem vai compartilhar o caminho.</p>
+          <hr>
+          <p class="editar-conta_nota">Não informe endereço residencial. Para combinar uma carona, use apenas a região e um local público de encontro.</p>
+        </aside>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+    <div id="nav-mobile"></div>
+
+    <script src="../js/dados.js"></script>
+
+    <script src="../js/servicos/armazenamento.js"></script>
+    <script src="../js/servicos/sessao.js"></script>
+    <script src="../js/servicos/curso.js"></script>
+    <script src="../js/servicos/aluno.js"></script>
+    <script src="../js/utils/protecao.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/aluno.js"></script>
+    <script src="../js/utils/validacao.js"></script>
+    <script src="../js/utils/modal.js"></script>
+    <script src="../js/editar-conta.js"></script>
+  </body>
+</html>

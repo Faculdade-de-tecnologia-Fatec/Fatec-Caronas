@@ -11,35 +11,88 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/modal.css" />
     <link rel="stylesheet" href="../css/conta.css" />
   </head>
   <body>
     <div id="header"></div>
 
-    <main id="app">
-      <a href="index.html" class="pagina_trilha">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
-        Início / Minha conta
-      </a>
-      <section class="cartao">
-        <h1>Minha conta</h1>
-        <div id="dados-conta"></div>
+    <main id="app" class="conta">
+      <header class="conta_cabecalho">
+        <div>
+          <h1>Minha conta</h1>
+          <p>Seus dados no FATEC Caronas. Só você pode editar ou excluir a sua conta.</p>
+        </div>
         <button type="button" class="botao botao--secundario conta_sair" id="botao-sair">Sair</button>
-      </section>
+      </header>
+
+      <div class="conta_layout">
+        <section class="conta_cartao" aria-labelledby="conta-nome">
+          <div class="conta_perfil">
+            <span class="conta_avatar" id="conta-iniciais" aria-hidden="true"></span>
+            <div>
+              <h2 class="conta_nome" id="conta-nome"></h2>
+              <p class="conta_detalhe" id="conta-curso-resumo"></p>
+            </div>
+          </div>
+
+          <dl class="conta_dados">
+            <div>
+              <dt>RA acadêmico</dt>
+              <dd id="conta-ra"></dd>
+            </div>
+            <div>
+              <dt>Contato</dt>
+              <dd id="conta-contato"></dd>
+            </div>
+            <div>
+              <dt>Curso</dt>
+              <dd id="conta-curso"></dd>
+            </div>
+            <div>
+              <dt>Semestre</dt>
+              <dd id="conta-semestre"></dd>
+            </div>
+          </dl>
+
+          <div class="conta_acoes">
+            <a href="editar-conta.html" class="botao botao--secundario">Editar meus dados</a>
+            <button type="button" class="conta_excluir" id="botao-excluir">Excluir minha conta</button>
+          </div>
+        </section>
+
+        <aside class="conta_lateral" aria-labelledby="titulo-suas-caronas">
+          <h2 id="titulo-suas-caronas">Suas caronas</h2>
+
+          <ul class="conta_resumo">
+            <li><a href="ofertas.html"><strong id="total-ofertas-ativas">0</strong><span>Ofertas ativas</span></a></li>
+            <li><a href="solicitacoes.html"><strong id="total-pendentes">0</strong><span>Solicitações pendentes</span></a></li>
+            <li><a href="solicitacoes.html"><strong id="total-aceitas">0</strong><span>Caronas confirmadas</span></a></li>
+          </ul>
+
+          <p class="conta_aviso" id="conta-aviso" role="status">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.3v3.7M8 5h.01"/></svg>
+            <span id="conta-aviso-texto"></span>
+          </p>
+        </aside>
+      </div>
     </main>
 
     <div id="footer"></div>
     <div id="nav-mobile"></div>
 
     <script src="../js/dados.js"></script>
+    <script src="../js/servicos/armazenamento.js"></script>
     <script src="../js/servicos/sessao.js"></script>
     <script src="../js/servicos/curso.js"></script>
     <script src="../js/servicos/aluno.js"></script>
     <script src="../js/servicos/oferta.js"></script>
     <script src="../js/servicos/solicitacao.js"></script>
-    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/utils/protecao.js"></script>
     <script src="../js/components.js"></script>
     <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/aluno.js"></script>
+    <script src="../js/utils/modal.js"></script>
     <script src="../js/conta.js"></script>
   </body>
 </html>

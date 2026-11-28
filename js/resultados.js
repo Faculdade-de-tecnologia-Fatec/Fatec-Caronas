@@ -9,43 +9,15 @@ function inicializarResultados() {
   }
 
   function atualizarResultados() {
-    let ofertas = listarOfertas().filter(
-      oferta => oferta.status === 'Ativa' && calcularVagasLivres(oferta.id) > 0
-    );
+    const sentidos = { ida: 'Ida', volta: 'Volta' };
 
-    const sentido = document.getElementById('filtro-sentido').value;
-    const regiao = document.getElementById('filtro-regiao').value;
-    const dia = document.getElementById('filtro-dia').value;
-    const horario = document.getElementById('filtro-horario').value;
-    const vagas = Number(document.getElementById('filtro-vagas').value);
-
-    if (sentido === 'ida') {
-      ofertas = ofertas.filter(oferta => atendeSentido(oferta, 'Ida'));
-    }
-
-    if (sentido === 'volta') {
-      ofertas = ofertas.filter(oferta => atendeSentido(oferta, 'Volta'));
-    }
-
-    if (regiao) {
-      ofertas = ofertas.filter(oferta => oferta.regiao === regiao);
-    }
-
-    if (dia) {
-      ofertas = ofertas.filter(oferta => ofertaNoDia(oferta, dia));
-    }
-
-    if (horario) {
-      ofertas = ofertas.filter(oferta =>
-        [oferta.horarioIda, oferta.horarioVolta].includes(horario)
-      );
-    }
-
-    if (vagas > 0) {
-      ofertas = ofertas.filter(oferta =>
-        calcularVagasLivres(oferta.id) >= vagas
-      );
-    }
+    const ofertas = buscarCaronas({
+      sentido: sentidos[document.getElementById('filtro-sentido').value] || '',
+      regiao: document.getElementById('filtro-regiao').value,
+      dia: document.getElementById('filtro-dia').value,
+      horario: document.getElementById('filtro-horario').value,
+      vagas: Number(document.getElementById('filtro-vagas').value)
+    });
 
     quantidade.textContent = `${ofertas.length} caronas encontradas`;
 

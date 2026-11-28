@@ -13,9 +13,9 @@ const navMobileHTML = `
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11.92 4.58h6.42c1.01 0 1.83.82 1.83 1.83v1.84a2.75 2.75 0 0 0 0 5.5v1.83c0 1.01-.82 1.83-1.83 1.83h-6.42M11.92 4.58H3.67c-1.01 0-1.83.82-1.83 1.83v1.84a2.75 2.75 0 0 1 0 5.5v1.83c0 1.01.82 1.83 1.83 1.83h8.25M11.92 4.58v1.84m0 3.66v1.84m0 3.66v1.84"/></svg>
       <span>Solicitações</span>
     </a>
-    <a href="../pages/alunos.html" class="nav-mobile_link" data-pagina="alunos">
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.25" cy="7.33" r="3.21"/><path d="M2.75 19.25v-1.83a5.5 5.5 0 0 1 11 0v1.83M15.58 4.58a3.21 3.21 0 0 1 0 5.5M19.25 19.25v-1.83a5.5 5.5 0 0 0-3.67-5.18"/></svg>
-      <span>Alunos</span>
+    <a href="../pages/conta.html" class="nav-mobile_link" data-pagina="conta">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="9.17"/><circle cx="11" cy="9.17" r="3.67"/><path d="M5.5 17.65a6.42 6.42 0 0 1 11 0"/></svg>
+      <span>Conta</span>
     </a>
   </nav>`;
 
@@ -26,9 +26,9 @@ function obterPaginaAtual() {
     'ofertas.html': 'ofertas',
     'publicar-oferta.html': 'ofertas',
     'solicitacoes.html': 'solicitacoes',
-    'alunos.html': 'alunos',
-    'cadastro-aluno.html': 'alunos',
     'conta.html': 'conta',
+    'editar-conta.html': 'conta',
+    'editar-oferta.html': 'ofertas',
     'resultados.html': 'inicio',
     'pesquisa.html': 'inicio',
     'detalhe.html': 'inicio'
@@ -62,16 +62,23 @@ function mostrarAlunoNoCabecalho() {
   conta.setAttribute('aria-label', `Minha conta: ${aluno.nome}`);
 }
 
+async function carregarComponente(arquivo, seletorDestino, seletorConteudo) {
+    const resposta = await fetch(new URL(arquivo, componentsBaseUrl), { cache: 'no-store' });
+    const documento = new DOMParser().parseFromString(await resposta.text(), 'text/html');
+    const conteudo = documento.querySelector(seletorConteudo);
+    const destino = document.querySelector(seletorDestino);
+
+    if (destino && conteudo) {
+        destino.replaceChildren(conteudo);
+    }
+}
+
 async function loadComponents() {
-    const opcoesDeFetch = { cache: 'no-store' };
-    const header = await fetch(new URL('header.html', componentsBaseUrl), opcoesDeFetch);
-    const footer = await fetch(new URL('footer.html', componentsBaseUrl), opcoesDeFetch);
+    await Promise.all([
+        carregarComponente('header.html', '#header', 'header'),
+        carregarComponente('footer.html', '#footer', 'footer')
+    ]);
 
-    const headerHTML = await header.text();
-    const footerHTML = await footer.text();
-
-    document.querySelector('#header').innerHTML = headerHTML;
-    document.querySelector('#footer').innerHTML = footerHTML;
     document.querySelector('#nav-mobile').innerHTML = navMobileHTML;
     mostrarAlunoNoCabecalho();
     ativarNavegacao();

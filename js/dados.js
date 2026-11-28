@@ -1,5 +1,3 @@
-const CHAVE_DADOS = 'fatec_caronas_dados';
-
 function criarDadosIniciais() {
   return {
     cursos: [
@@ -181,35 +179,3 @@ function atualizarDadosAntigos(dadosLidos) {
 
   return mudou;
 }
-
-function carregar() {
-  const dadosSalvos = localStorage.getItem(CHAVE_DADOS);
-
-  if (dadosSalvos) {
-    try {
-      const dadosLidos = JSON.parse(dadosSalvos);
-
-      if (atualizarDadosAntigos(dadosLidos)) {
-        dados = dadosLidos;
-        salvar();
-      }
-
-      return dadosLidos;
-    } catch (erro) {
-      console.error('Erro ao ler os dados salvos:', erro);
-    }
-  }
-
-  const dadosIniciais = criarDadosIniciais();
-
-  dados = dadosIniciais;
-  salvar();
-
-  return dadosIniciais;
-}
-
-function salvar() {
-  localStorage.setItem(CHAVE_DADOS, JSON.stringify(dados));
-}
-
-dados = carregar();

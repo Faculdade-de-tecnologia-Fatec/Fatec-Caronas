@@ -134,54 +134,6 @@ function criarCardOferta(oferta, motorista, sentidoBuscado) {
   return article;
 }
 
-function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
-  const aluno = obterAlunoAtual();
-
-  return listarOfertas().filter(oferta => {
-    const sentidoMatch = atendeSentido(oferta, sentido);
-    const regiaoMatch = !regiao || oferta.regiao === regiao;
-
-    const diaMatch = ofertaNoDia(oferta, dia);
-
-    const horarioMatch = !horario ||
-      Math.abs(
-        horarioParaMinutos(obterHorario(oferta, sentido)) - horarioParaMinutos(horario)
-      ) <= 120;
-
-    const vagasLivres = calcularVagasLivres(oferta.id);
-    const vagasMatch = vagasLivres > 0 &&
-      (!vagas || vagasLivres >= Number(vagas));
-
-    const ofertaAtiva = oferta.status === 'Ativa';
-
-    const naoEOfertaPropria =
-      !aluno || String(oferta.raMotorista) !== String(aluno.ra);
-
-    return sentidoMatch && regiaoMatch && diaMatch &&
-      horarioMatch && vagasMatch && ofertaAtiva && naoEOfertaPropria;
-  }).sort((a, b) => {
-    if (!horario) return 0;
-
-    const horarioBusca = horarioParaMinutos(horario);
-
-    const diferencaA = Math.abs(
-      horarioParaMinutos(obterHorario(a, sentido)) - horarioBusca
-    );
-
-    const diferencaB = Math.abs(
-      horarioParaMinutos(obterHorario(b, sentido)) - horarioBusca
-    );
-
-    return diferencaA - diferencaB;
-  });
-}
-
-function filtrarOfertasPorMotorista(raMotorista) {
-  return listarOfertas().filter(
-    oferta => String(oferta.raMotorista) === String(raMotorista)
-  );
-}
-
 function obterFiltrosAtivos() {
   return {
     sentido: document.querySelector('input[name="sentido"]:checked')?.value || '',
@@ -210,13 +162,8 @@ function limparFiltros() {
 function listarResultadosFiltrados() {
   const filtros = obterFiltrosAtivos();
 
-  const resultados = filtrarOfertas(
-    filtros.sentido,
-    filtros.regiao,
-    filtros.dia,
-    filtros.horario,
-    filtros.vagas
-  );
+  const aluno = obterAlunoAtual();
+  const resultados = buscarCaronas({ ...filtros, raExcluido: aluno?.ra });
 
   atualizarResumoBusca(filtros);
 
@@ -261,11 +208,6 @@ function atualizarResumoBusca(filtros) {
 
   detalhes.push(sentido);
   resumoDetalhes.textContent = detalhes.join(' · ');
-}
-
-function horarioParaMinutos(horario) {
-  const [horas, minutos] = String(horario || '').split(':').map(Number);
-  return horas * 60 + minutos;
 }
 
 let inicioArrasto = null;
