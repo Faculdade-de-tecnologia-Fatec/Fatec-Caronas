@@ -180,3 +180,14 @@ function calcularVagasLivres(idOferta) {
 
   return Math.max(0, Number(oferta.vagas) - vagasOcupadas);
 }
+
+function obterSentido(oferta) {
+  const [origem, destino] = oferta.sentido
+    .split('→')
+    .map(local => local.trim().toLowerCase());
+
+  if (destino?.includes('fatec')) return '↗ Ida';
+  if (origem?.includes('fatec')) return '↙ Volta';
+
+  return null;
+}

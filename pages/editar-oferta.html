@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar carona | FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/publicar-oferta.css">
+  <link rel="stylesheet" href="../css/editar-oferta.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main id="app" class="editar-oferta">
+    <header class="publicar-cabecalho">
+      <a href="ofertas.html" class="pagina_trilha">← Minhas ofertas / Editar carona</a>
+      <h1>Editar carona</h1>
+      <p>Compartilhe o caminho com outros alunos da FATEC.</p>
+    </header>
+    <section id="oferta-nao-encontrada" class="cartao editar-indisponivel" hidden>
+      <div id="indicador-acesso-negado" class="editar-acesso-icone" aria-hidden="true" hidden>
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <path d="M12 3 19 6v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3Z" />
+          <rect x="9" y="10" width="6" height="5" rx="1" />
+          <path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10" />
+        </svg>
+      </div>
+      <div id="indicador-nao-encontrada" class="editar-acesso-icone editar-nao-encontrada-icone" aria-hidden="true" hidden>
+        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+          <circle cx="10.8" cy="10.8" r="6.3" />
+          <path d="m15.5 15.5 4 4M8.5 10.8h4.6M10.8 8.5v4.6" />
+        </svg>
+      </div>
+      <p id="etiqueta-acesso-negado" class="editar-acesso-etiqueta" hidden>Acesso restrito</p>
+      <p id="etiqueta-nao-encontrada" class="editar-acesso-etiqueta editar-nao-encontrada-etiqueta" hidden>Carona não localizada</p>
+      <h2>Oferta não encontrada</h2>
+      <p>Esta carona pode ter sido removida ou o link pode estar incorreto. Volte às suas ofertas para consultar as caronas disponíveis.</p>
+      <a href="ofertas.html" class="botao botao--secundario">Voltar para minhas ofertas</a>
+    </section>
+    <div class="publicar-layout" id="conteudo-editar-oferta">
+      <section class="publicar-card">
+        <h2>Para onde vamos?</h2>
+        <!-- RN15: aviso exibido pelo JavaScript quando houver solicitações aceitas. -->
+        <p id="aviso-edicao-bloqueada" class="editar-aviso" role="status" hidden>Esta carona possui solicitações aceitas. Alguns campos não podem ser alterados.</p>
+        <form id="formulario-oferta" class="formulario" novalidate>
+          <fieldset class="campo editar-grupo">
+            <legend class="editar-legend">Sentido</legend>
+            <div class="sentido-opcoes">
+              <label class="opcao-sentido"><input type="radio" id="sentido-ida" name="sentido" value="Ida"> <span>↗ Ida para a FATEC</span></label>
+              <label class="opcao-sentido"><input type="radio" id="sentido-volta" name="sentido" value="Volta"> <span>↙ Volta da FATEC</span></label>
+            </div>
+            <small class="mensagem-erro" id="erro-sentido"></small>
+          </fieldset>
+          <div class="publicar-duas-colunas">
+            <div class="campo">
+              <label class="campo_label" for="regiao" id="rotulo-regiao">Origem · região</label>
+              <select class="campo_input" id="regiao" name="regiao">
+                <option value="">Selecione uma região</option>
+                <option>Centro</option><option>Jardim Europa</option><option>Alvinópolis</option><option>Jardim Imperial</option><option>Caetetuba</option><option>Outro</option>
+              </select>
+              <small class="mensagem-erro" id="erro-regiao"></small>
+            </div>
+            <div class="campo">
+              <label class="campo_label" for="campus" id="rotulo-campus">Destino</label>
+              <select class="campo_input" id="campus" disabled><option value="Fatec - Atibaia">Fatec - Atibaia</option></select>
+            </div>
+          </div>
+          <div class="publicar-duas-colunas">
+            <div class="campo">
+              <label class="campo_label" for="cidade" id="rotulo-cidade">Cidade de origem</label>
+              <input class="campo_input" id="cidade" name="cidade" placeholder="Ex.: Atibaia" required>
+              <small class="mensagem-erro" id="erro-cidade"></small>
+            </div>
+            <div class="campo">
+              <label class="campo_label" for="horarios">Horário de saída</label>
+              <input class="campo_input" type="time" id="horarios" name="horarios">
+              <small class="mensagem-erro" id="erro-horarios"></small>
+            </div>
+          </div>
+          <div class="campo">
+            <label class="campo_label" for="vagas">Quantidade de vagas</label>
+            <input class="campo_input" type="number" id="vagas" name="vagas" min="1" step="1" placeholder="Ex.: 3">
+            <small class="editar-ajuda">Informe apenas as vagas disponíveis para passageiros.</small>
+            <small class="mensagem-erro" id="erro-vagas"></small>
+          </div>
+          <div class="campo">
+            <label class="campo_label" for="pontoEncontro">Ponto de encontro aproximado</label>
+            <input class="campo_input" id="pontoEncontro" name="pontoEncontro" placeholder="Ex.: Praça Central, perto do ponto de ônibus">
+            <small class="editar-ajuda">Use um local público da região. Não informe endereço residencial.</small>
+            <small class="mensagem-erro" id="erro-pontoEncontro"></small>
+          </div>
+          <fieldset class="campo editar-grupo">
+            <legend class="campo_label">Dias disponíveis</legend>
+            <div class="dias-opcoes editar-dias">
+              <label><input type="checkbox" id="dia-0" name="dias" value="Segunda"> Seg</label>
+              <label><input type="checkbox" id="dia-1" name="dias" value="Terça"> Ter</label>
+              <label><input type="checkbox" id="dia-2" name="dias" value="Quarta"> Qua</label>
+              <label><input type="checkbox" id="dia-3" name="dias" value="Quinta"> Qui</label>
+              <label><input type="checkbox" id="dia-4" name="dias" value="Sexta"> Sex</label>
+              <label><input type="checkbox" id="dia-5" name="dias" value="Sábado"> Sáb</label>
+              <label><input type="checkbox" id="dia-6" name="dias" value="Domingo"> Dom</label>
+            </div>
+            <small class="editar-ajuda">Selecione os dias em que a carona se repete.</small>
+            <small class="mensagem-erro" id="erro-dias"></small>
+          </fieldset>
+          <div class="campo">
+            <label class="campo_label" for="combustivel">Divisão de combustível</label>
+            <select class="campo_input" id="combustivel" name="combustivel">
+              <option value="">Selecione uma opção</option>
+              <option value="Gratuito">Gratuito</option>
+              <option value="Dividido entre passageiros">Dividido entre passageiros</option>
+            </select>
+            <small class="editar-ajuda">Informativo, sem cálculo e sem pagamento.</small>
+            <small class="mensagem-erro" id="erro-combustivel"></small>
+          </div>
+          <small class="mensagem-erro" id="erro-geral" role="alert"></small>
+          <div class="publicar-acoes">
+            <a href="ofertas.html" class="botao botao--secundario">Voltar</a>
+            <button type="submit" class="botao botao--publicar" id="salvar-alteracoes" disabled>Salvar alterações</button>
+          </div>
+        </form>
+      </section>
+      <aside class="resumo-carona" aria-label="Resumo da carona">
+        <h2>Seu caminho</h2>
+        <div class="resumo-rota editar-rota">
+          <div class="resumo-ponto"><span class="resumo-circulo"></span><div><strong id="resumo-origem">Origem</strong><small id="resumo-origem-descricao">Encontro em local público</small></div></div>
+          <div class="resumo-ponto"><span class="resumo-circulo resumo-circulo--final"></span><div><strong id="resumo-destino">Destino</strong><small id="resumo-destino-descricao">Entrada principal do campus</small></div></div>
+        </div>
+        <hr>
+        <h3 id="resumo-horario">Dia · horário</h3>
+        <p id="resumo-vagas">Quantidade de vagas disponíveis.</p>
+        <div class="resumo-aviso"><span aria-hidden="true">ⓘ</span><span>As solicitações aparecerão em Minhas ofertas. Você decide quem vai com você.</span></div>
+      </aside>
+    </div>
+  </main>
+  <div id="footer"></div>
+  <div id="nav-mobile"></div>
+  <script src="../js/dados.js"></script>
+  <script src="../js/servicos/sessao.js"></script>
+  <script src="../js/servicos/curso.js"></script>
+  <script src="../js/servicos/aluno.js"></script>
+  <script src="../js/servicos/oferta.js"></script>
+  <script src="../js/servicos/solicitacao.js"></script>
+  <script src="../js/servicos/protecao.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/utils/index.js"></script>
+  <script src="../js/utils/modal.js"></script>
+  <script src="../js/editar-oferta.js"></script>
+</body>
+</html>
