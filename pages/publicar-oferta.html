@@ -18,146 +18,128 @@
     <div id="header"></div>
 
     <main id="app">
-      <a href="ofertas.html" class="pagina_trilha">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
-        Minhas ofertas / Publicar carona
-      </a>
-      <section class="cartao">
+      <header class="publicar-cabecalho">
+        <a href="ofertas.html" class="pagina_trilha">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+          Minhas ofertas / Publicar carona
+        </a>
         <h1>Publicar carona</h1>
-        <p>Preencha os dados para oferecer uma carona.</p>
+        <p>Compartilhe o caminho com outros alunos da FATEC.</p>
+      </header>
 
-        <p class="mensagem-erro" id="aviso-sem-aluno" hidden>
-          Nenhum aluno está em uso. Selecione um aluno antes de publicar uma carona.
-        </p>
+      <p class="mensagem-erro" id="aviso-sem-aluno" hidden>
+        Nenhum aluno está em uso. Entre com o seu RA antes de publicar uma carona.
+      </p>
 
-        <div id="conteudo-publicar-oferta" hidden>
-          <p>Publicando como: <strong id="nome-motorista-oferta"></strong></p>
+      <div class="publicar-layout" id="conteudo-publicar-oferta" hidden>
+        <section class="publicar-card">
+          <h2>Para onde vamos?</h2>
 
           <form id="formulario-oferta" class="formulario" novalidate>
             <div class="campo">
               <span class="campo_label">Sentido</span>
-
-              <label for="sentido-ida">
-                <input
-                  type="radio"
-                  id="sentido-ida"
-                  name="sentido"
-                  value="Ida para a FATEC"
-                >
-                Ida para a FATEC
-              </label>
-
-              <label for="sentido-volta">
-                <input
-                  type="radio"
-                  id="sentido-volta"
-                  name="sentido"
-                  value="Volta da FATEC"
-                >
-                Volta da FATEC
-              </label>
-
+              <div class="sentido-opcoes">
+                <label class="opcao-sentido"><input type="radio" name="sentido" value="Ida"> <span>↗ Ida para a FATEC</span></label>
+                <label class="opcao-sentido"><input type="radio" name="sentido" value="Volta"> <span>↙ Volta da FATEC</span></label>
+                <label class="opcao-sentido"><input type="radio" name="sentido" value="Ida e volta"> <span>↕ Ida e volta</span></label>
+              </div>
               <small class="mensagem-erro" id="erro-sentido"></small>
             </div>
 
-            <div class="campo">
-              <label class="campo_label" for="regiao">Região</label>
-
-              <select class="campo_input" id="regiao" name="regiao">
-                <option value="">Selecione uma região</option>
-                <option value="Centro">Centro</option>
-                <option value="Alvinópolis">Alvinópolis</option>
-                <option value="Jardim Imperial">Jardim Imperial</option>
-                <option value="Caetetuba">Caetetuba</option>
-                <option value="Outro">Outro</option>
-              </select>
-
-              <small class="mensagem-erro" id="erro-regiao"></small>
+            <div class="publicar-duas-colunas">
+              <div class="campo">
+                <label class="campo_label" for="regiao" id="rotulo-regiao">Origem · região</label>
+                <select class="campo_input" id="regiao" name="regiao">
+                  <option value="">Selecione uma região</option>
+                  <option value="Centro">Centro</option>
+                  <option value="Jardim Europa">Jardim Europa</option>
+                  <option value="Alvinópolis">Alvinópolis</option>
+                  <option value="Jardim Imperial">Jardim Imperial</option>
+                  <option value="Caetetuba">Caetetuba</option>
+                  <option value="Outro">Outro</option>
+                </select>
+                <small class="mensagem-erro" id="erro-regiao"></small>
+              </div>
+              <div class="campo">
+                <label class="campo_label" for="campus" id="rotulo-campus">Destino</label>
+                <select class="campo_input" id="campus" disabled><option>FATEC</option></select>
+              </div>
             </div>
 
-            <div class="campo">
-              <label class="campo_label" for="pontoEncontro">
-                Ponto aproximado de encontro
-              </label>
-
-              <input
-                class="campo_input"
-                type="text"
-                id="pontoEncontro"
-                name="pontoEncontro"
-                placeholder="Ex.: Praça da Matriz"
-              >
-
-              <small class="mensagem-erro" id="erro-pontoEncontro"></small>
-            </div>
-
-            <div class="campo">
-              <span class="campo_label">Dias da semana</span>
-
-              <label for="dia-0"><input type="checkbox" id="dia-0" name="dias" value="Segunda-feira"> Segunda-feira</label>
-              <label for="dia-1"><input type="checkbox" id="dia-1" name="dias" value="Terça-feira"> Terça-feira</label>
-              <label for="dia-2"><input type="checkbox" id="dia-2" name="dias" value="Quarta-feira"> Quarta-feira</label>
-              <label for="dia-3"><input type="checkbox" id="dia-3" name="dias" value="Quinta-feira"> Quinta-feira</label>
-              <label for="dia-4"><input type="checkbox" id="dia-4" name="dias" value="Sexta-feira"> Sexta-feira</label>
-              <label for="dia-5"><input type="checkbox" id="dia-5" name="dias" value="Sábado"> Sábado</label>
-              <label for="dia-6"><input type="checkbox" id="dia-6" name="dias" value="Domingo"> Domingo</label>
-
-              <small class="mensagem-erro" id="erro-dias"></small>
-            </div>
-
-            <div class="campo">
-              <label class="campo_label" for="horarios">Horário</label>
-
-              <select
-                class="campo_input"
-                id="horarios"
-                name="horarios"
-                disabled
-              >
-                <option value="">Escolha primeiro o sentido</option>
-              </select>
-
-              <small class="mensagem-erro" id="erro-horarios"></small>
+            <div class="publicar-duas-colunas">
+              <div class="campo" id="campo-horario-ida">
+                <label class="campo_label" for="horarioIda">Horário de ida</label>
+                <input class="campo_input" type="time" id="horarioIda" name="horarioIda">
+                <small class="mensagem-erro" id="erro-horarioIda"></small>
+              </div>
+              <div class="campo" id="campo-horario-volta" hidden>
+                <label class="campo_label" for="horarioVolta">Horário de volta</label>
+                <input class="campo_input" type="time" id="horarioVolta" name="horarioVolta">
+                <small class="mensagem-erro" id="erro-horarioVolta"></small>
+              </div>
             </div>
 
             <div class="campo">
               <label class="campo_label" for="vagas">Quantidade de vagas</label>
-
-              <input
-                class="campo_input"
-                type="number"
-                id="vagas"
-                name="vagas"
-                min="1"
-                step="1"
-                placeholder="Ex.: 3"
-              >
-
+              <input class="campo_input" type="number" id="vagas" name="vagas" min="1" step="1" placeholder="Ex.: 3">
+              <small class="campo_ajuda">Informe apenas as vagas disponíveis para passageiros.</small>
               <small class="mensagem-erro" id="erro-vagas"></small>
             </div>
 
             <div class="campo">
-              <label class="campo_label" for="combustivel">Combustível</label>
+              <label class="campo_label" for="pontoEncontro">Ponto de encontro aproximado</label>
+              <input class="campo_input" id="pontoEncontro" name="pontoEncontro" placeholder="Ex.: Praça Central, perto do ponto de ônibus">
+              <small class="campo_ajuda">Use um local público da região. Não informe endereço residencial.</small>
+              <small class="mensagem-erro" id="erro-pontoEncontro"></small>
+            </div>
 
+            <div class="campo">
+              <span class="campo_label">Dias disponíveis</span>
+              <div class="dias-opcoes">
+                <label><input type="checkbox" name="dias" value="Segunda"> Seg</label>
+                <label><input type="checkbox" name="dias" value="Terça"> Ter</label>
+                <label><input type="checkbox" name="dias" value="Quarta"> Qua</label>
+                <label><input type="checkbox" name="dias" value="Quinta"> Qui</label>
+                <label><input type="checkbox" name="dias" value="Sexta"> Sex</label>
+                <label><input type="checkbox" name="dias" value="Sábado"> Sáb</label>
+                <label><input type="checkbox" name="dias" value="Domingo"> Dom</label>
+              </div>
+              <small class="campo_ajuda">Selecione os dias em que a carona se repete.</small>
+              <small class="mensagem-erro" id="erro-dias"></small>
+            </div>
+
+            <div class="campo">
+              <label class="campo_label" for="combustivel">Divisão de combustível</label>
               <select class="campo_input" id="combustivel" name="combustivel">
                 <option value="">Selecione uma opção</option>
-                <option value="Dividido entre passageiros">Dividido entre passageiros</option>
                 <option value="Gratuito">Gratuito</option>
+                <option value="Dividido entre passageiros">Dividido entre passageiros</option>
               </select>
-
+              <small class="campo_ajuda">Informativo, sem cálculo e sem pagamento.</small>
               <small class="mensagem-erro" id="erro-combustivel"></small>
             </div>
 
-            <small class="mensagem-erro" id="erro-geral"></small>
+            <small class="mensagem-erro" id="erro-geral" role="alert"></small>
 
-            <button type="submit" class="botao">Publicar carona</button>
-
-            <a href="ofertas.html" class="botao botao--secundario" id="cancelar-publicacao">
-              Cancelar
-            </a>
+            <div class="publicar-acoes">
+              <a href="ofertas.html" class="botao botao--secundario">Voltar</a>
+              <button type="submit" class="botao botao--publicar">Publicar carona</button>
+            </div>
           </form>
-        </div>
-      </section>
+        </section>
+
+        <aside class="resumo-carona" aria-label="Resumo da carona">
+          <h2>Seu caminho</h2>
+          <div class="resumo-rota">
+            <div class="resumo-ponto"><span class="resumo-circulo"></span><div><strong id="resumo-origem">Sua região</strong><small id="resumo-origem-descricao">Encontro em local público</small></div></div>
+            <div class="resumo-ponto"><span class="resumo-circulo resumo-circulo--final"></span><div><strong id="resumo-destino">FATEC</strong><small id="resumo-destino-descricao">Entrada principal do campus</small></div></div>
+          </div>
+          <hr>
+          <h3 id="resumo-horario">Dia · horário</h3>
+          <p id="resumo-vagas">Quantidade de vagas disponíveis.</p>
+          <div class="resumo-aviso"><span aria-hidden="true">ⓘ</span><span>As solicitações aparecerão em Minhas ofertas. Você decide quem vai com você.</span></div>
+        </aside>
+      </div>
     </main>
 
     <div id="footer"></div>
@@ -173,6 +155,7 @@
     <script src="../js/components.js"></script>
     <script src="../js/utils/index.js"></script>
     <script src="../js/utils/modal.js"></script>
+    <script src="../js/utils/formulario-oferta.js"></script>
     <script src="../js/publicar-oferta.js"></script>
   </body>
 </html>

@@ -23,6 +23,10 @@ function adicionarSolicitacao(solicitacao) {
     throw new Error('Não existem vagas disponíveis nesta oferta.');
   }
 
+  if (solicitacao.tipo === 'Fixa' && oferta.sentido !== 'Ida e volta') {
+    throw new Error('A solicitação fixa só existe em ofertas de ida e volta.');
+  }
+
   const novaSolicitacao = {
     ...solicitacao,
     id: dados.solicitacoes.length

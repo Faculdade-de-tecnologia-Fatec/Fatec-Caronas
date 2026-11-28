@@ -20,16 +20,11 @@ function inicializarResultados() {
     const vagas = Number(document.getElementById('filtro-vagas').value);
 
     if (sentido === 'ida') {
-      ofertas = ofertas.filter(oferta =>
-        oferta.sentido.toLowerCase().includes('fatec') &&
-        !oferta.sentido.toLowerCase().startsWith('volta')
-      );
+      ofertas = ofertas.filter(oferta => atendeSentido(oferta, 'Ida'));
     }
 
     if (sentido === 'volta') {
-      ofertas = ofertas.filter(oferta =>
-        oferta.sentido.toLowerCase().includes('volta')
-      );
+      ofertas = ofertas.filter(oferta => atendeSentido(oferta, 'Volta'));
     }
 
     if (regiao) {
@@ -37,13 +32,13 @@ function inicializarResultados() {
     }
 
     if (dia) {
-      ofertas = ofertas.filter(oferta =>
-        oferta.dias.toLowerCase().includes(dia.toLowerCase())
-      );
+      ofertas = ofertas.filter(oferta => ofertaNoDia(oferta, dia));
     }
 
     if (horario) {
-      ofertas = ofertas.filter(oferta => oferta.horarios === horario);
+      ofertas = ofertas.filter(oferta =>
+        [oferta.horarioIda, oferta.horarioVolta].includes(horario)
+      );
     }
 
     if (vagas > 0) {
@@ -61,8 +56,8 @@ function inicializarResultados() {
           return `
             <article class="cartao resultado-card">
               <div class="resultado-card_topo">
-                <span class="chip">${escaparHTML(oferta.sentido)}</span>
-                <strong>${escaparHTML(oferta.horarios)}</strong>
+                <span class="chip">${escaparHTML(obterSentido(oferta))}</span>
+                <strong>${escaparHTML(obterHorario(oferta))}</strong>
               </div>
 
               <div class="resultado-rota">

@@ -16,7 +16,7 @@ function inicializarSolicitacoes() {
           <article class="cartao">
             <h3>Solicitação #${escaparHTML(solicitacao.id)}</h3>
             <p><strong>Passageiro:</strong> ${escaparHTML(aluno?.nome || solicitacao.raPassageiro)}</p>
-            <p><strong>Oferta:</strong> ${escaparHTML(oferta?.sentido || 'Oferta não encontrada')}</p>
+            <p><strong>Oferta:</strong> ${escaparHTML(oferta ? descreverOferta(oferta) : 'Oferta não encontrada')}</p>
             <p><strong>Tipo:</strong> ${escaparHTML(solicitacao.tipo)}</p>
             <p><strong>Data:</strong> ${escaparHTML(solicitacao.data)}</p>
             <span class="chip">${escaparHTML(solicitacao.status)}</span>

@@ -1,7 +1,6 @@
 function inicializarPublicarOferta() {
   const avisoSemAluno = document.getElementById('aviso-sem-aluno');
   const conteudo = document.getElementById('conteudo-publicar-oferta');
-  const nomeMotorista = document.getElementById('nome-motorista-oferta');
   const formulario = document.getElementById('formulario-oferta');
 
   if (!formulario) {
@@ -18,45 +17,13 @@ function inicializarPublicarOferta() {
 
   avisoSemAluno.hidden = true;
   conteudo.hidden = false;
-  nomeMotorista.textContent = aluno.nome;
 
-  const campoHorario = formulario.elements.namedItem('horarios');
-
-  const horariosPorSentido = {
-    'Ida para a FATEC': ['17:30', '18:00', '18:30', '19:00'],
-    'Volta da FATEC': ['22:00', '22:30', '23:00']
-  };
-
-  formulario.querySelectorAll('input[name="sentido"]').forEach(radio => {
-    radio.addEventListener('change', () => {
-      const horarios = horariosPorSentido[radio.value] || [];
-
-      campoHorario.innerHTML = `
-        <option value="">Selecione um horário</option>
-        ${horarios.map(horario => `<option value="${horario}">${horario}</option>`).join('')}
-      `;
-
-      campoHorario.disabled = false;
-      limparErro(formulario, 'horarios');
-    });
-  });
+  iniciarFormularioOferta(formulario);
 
   formulario.addEventListener('submit', async event => {
     event.preventDefault();
 
-    const sentidoSelecionado = formulario.querySelector('input[name="sentido"]:checked');
-
-    const dadosOferta = {
-      sentido: sentidoSelecionado?.value || '',
-      regiao: formulario.elements.namedItem('regiao').value,
-      pontoEncontro: formulario.elements.namedItem('pontoEncontro').value.trim(),
-      dias: Array.from(
-        formulario.querySelectorAll('input[name="dias"]:checked')
-      ).map(campo => campo.value).join(', '),
-      horarios: campoHorario.value,
-      vagas: Number(formulario.elements.namedItem('vagas').value),
-      combustivel: formulario.elements.namedItem('combustivel').value
-    };
+    const dadosOferta = lerFormularioOferta(formulario);
 
     limparTodosErros(formulario);
 
@@ -72,8 +39,7 @@ function inicializarPublicarOferta() {
     try {
       adicionarOferta({
         ...dadosOferta,
-        raMotorista: aluno.ra,
-        status: 'Ativa'
+        raMotorista: aluno.ra
       });
 
       await mostrarModal({

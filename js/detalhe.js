@@ -55,7 +55,7 @@ function carregarDetalhesOferta() {
   conteudoDetalhes.hidden = false;
   ofertaNaoEncontrada.hidden = true;
 
-  const [origem, destino] = oferta.sentido.split('→').map(local => local.trim());
+  const { origem, destino } = obterTrajeto(oferta);
   const motorista = buscarAluno(oferta.raMotorista);
 
   const vagasDisponiveis = calcularVagasLivres(oferta.id);
@@ -66,17 +66,17 @@ function carregarDetalhesOferta() {
 
   detalheSentido.textContent = obterSentido(oferta) || oferta.sentido;
   detalheData.textContent = oferta.status;
-  detalheHorario.textContent = oferta.horarios;
+  detalheHorario.textContent = obterHorario(oferta);
   detalheOrigem.textContent = origem;
-  detalheOrigemDescricao.textContent = origem.toLowerCase().includes('fatec')
-    ? 'Campus da Fatec'
-    : `Região ${oferta.regiao}`;
-  detalheDestino.textContent = destino;
-  detalheDestinoDescricao.textContent = destino.toLowerCase().includes('fatec')
+  detalheOrigemDescricao.textContent = origem === 'FATEC'
     ? 'Entrada principal do campus'
-    : `Destino da carona · região ${oferta.regiao}`;
+    : 'Encontro em local público';
+  detalheDestino.textContent = destino;
+  detalheDestinoDescricao.textContent = destino === 'FATEC'
+    ? 'Entrada principal do campus'
+    : 'Encontro em local público';
   detalhePontoEncontro.textContent = `${oferta.pontoEncontro} · região ${oferta.regiao}`;
-  detalheDias.textContent = oferta.dias;
+  detalheDias.textContent = `${oferta.dias} · ${descreverHorarios(oferta)}`;
   detalhePrevisao.textContent = oferta.combustivel
     ? `Combustível · ${oferta.combustivel}`
     : '';
@@ -139,6 +139,16 @@ function carregarDetalhesOferta() {
   }
 
   tipoSolicitacao.hidden = solicitacaoBloqueada;
+
+  const opcaoFixa = tipoSolicitacao.querySelector('input[value="Fixa"]');
+  const permiteFixa = oferta.sentido === 'Ida e volta';
+
+  opcaoFixa.closest('label').hidden = !permiteFixa;
+
+  if (!permiteFixa && opcaoFixa.checked) {
+    tipoSolicitacao.querySelector('input[value="Avulsa"]').checked = true;
+  }
+
   statusSolicitacao.hidden = !solicitacaoExistente;
 
   if (solicitacaoExistente) {

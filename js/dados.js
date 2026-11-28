@@ -52,11 +52,12 @@ function criarDadosIniciais() {
       {
         id: 1,
         raMotorista: '2026001',
-        sentido: 'Atibaia → Fatec - Atibaia',
+        sentido: 'Ida e volta',
         regiao: 'Centro',
         pontoEncontro: 'Praça da Matriz',
         dias: 'Segunda a sexta',
-        horarios: '18:30',
+        horarioIda: '18:30',
+        horarioVolta: '22:40',
         vagas: 3,
         combustivel: 'Dividido entre passageiros',
         status: 'Ativa'
@@ -64,11 +65,12 @@ function criarDadosIniciais() {
       {
         id: 2,
         raMotorista: '2026002',
-        sentido: 'Bragança Paulista → Fatec - Atibaia',
-        regiao: 'Centro',
+        sentido: 'Ida',
+        regiao: 'Alvinópolis',
         pontoEncontro: 'Terminal Rodoviário',
         dias: 'Segunda, quarta e sexta',
-        horarios: '18:00',
+        horarioIda: '18:00',
+        horarioVolta: '',
         vagas: 2,
         combustivel: 'Dividido entre passageiros',
         status: 'Ativa'
@@ -76,11 +78,12 @@ function criarDadosIniciais() {
       {
         id: 3,
         raMotorista: '2026004',
-        sentido: 'Piracaia → Fatec - Atibaia',
+        sentido: 'Volta',
         regiao: 'Jardim Europa',
         pontoEncontro: 'Praça Da Matriz',
         dias: 'Terça e quinta',
-        horarios: '17:45',
+        horarioIda: '',
+        horarioVolta: '22:30',
         vagas: 3,
         combustivel: 'Gratuito',
         status: 'Ativa'
@@ -108,7 +111,7 @@ function criarDadosIniciais() {
         id: 3,
         idOferta: 2,
         raPassageiro: '2026005',
-        tipo: 'Fixa',
+        tipo: 'Avulsa',
         data: '2026-11-18',
         status: 'Recusada'
       },
@@ -145,6 +148,34 @@ function atualizarDadosAntigos(dadosLidos) {
 
     aluno.idCurso = curso ? curso.id : null;
     delete aluno.curso;
+    mudou = true;
+  });
+
+  const sentidosAtuais = ['Ida', 'Volta', 'Ida e volta'];
+
+  (dadosLidos.ofertas || []).forEach(oferta => {
+    if (sentidosAtuais.includes(oferta.sentido) && oferta.horarios === undefined) {
+      return;
+    }
+
+    const texto = String(oferta.sentido || '').toLowerCase();
+    let sentido = oferta.sentido;
+
+    if (!sentidosAtuais.includes(sentido)) {
+      if (texto.includes('→')) {
+        const destino = texto.split('→')[1] || '';
+        sentido = destino.includes('fatec') ? 'Ida' : 'Volta';
+      } else {
+        sentido = texto.startsWith('volta') ? 'Volta' : 'Ida';
+      }
+    }
+
+    const horario = oferta.horarios || '';
+
+    oferta.sentido = sentido;
+    oferta.horarioIda = sentido !== 'Volta' ? (oferta.horarioIda || horario) : '';
+    oferta.horarioVolta = sentido !== 'Ida' ? (oferta.horarioVolta || horario) : '';
+    delete oferta.horarios;
     mudou = true;
   });
 
