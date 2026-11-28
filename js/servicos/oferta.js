@@ -1,3 +1,5 @@
+const SENTIDOS_OFERTA = ['Ida', 'Volta', 'Ida e volta'];
+
 function listarOfertas() {
   return dados.ofertas;
 }
@@ -8,10 +10,28 @@ function buscarOferta(id) {
   );
 }
 
+function temIda(oferta) {
+  return oferta.sentido === 'Ida' || oferta.sentido === 'Ida e volta';
+}
+
+function temVolta(oferta) {
+  return oferta.sentido === 'Volta' || oferta.sentido === 'Ida e volta';
+}
+
+function horarioValido(horario) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(horario || ''));
+}
+
+function voltaDepoisDaIda(horarioIda, horarioVolta) {
+  if (horarioVolta > horarioIda) return true;
+
+  return horarioVolta < '05:00' && horarioIda >= '12:00';
+}
+
 function validarOferta(dadosOferta) {
   const erros = [];
 
-  if (!dadosOferta.sentido) {
+  if (!SENTIDOS_OFERTA.includes(dadosOferta.sentido)) {
     erros.push({
       campo: 'sentido',
       mensagem: 'Selecione o sentido da carona.'
@@ -42,19 +62,32 @@ function validarOferta(dadosOferta) {
     });
   }
 
-  if (!dadosOferta.horarios) {
+  if (temIda(dadosOferta) && !horarioValido(dadosOferta.horarioIda)) {
     erros.push({
-      campo: 'horarios',
-      mensagem: 'Selecione um horário.'
+      campo: 'horarioIda',
+      mensagem: 'Informe o horário de ida.'
     });
   }
 
-  if (
-    dadosOferta.vagas === '' ||
-    dadosOferta.vagas === null ||
-    dadosOferta.vagas === undefined ||
-    Number(dadosOferta.vagas) <= 0
+  if (temVolta(dadosOferta) && !horarioValido(dadosOferta.horarioVolta)) {
+    erros.push({
+      campo: 'horarioVolta',
+      mensagem: 'Informe o horário de volta.'
+    });
+  } else if (
+    dadosOferta.sentido === 'Ida e volta' &&
+    horarioValido(dadosOferta.horarioIda) &&
+    !voltaDepoisDaIda(dadosOferta.horarioIda, dadosOferta.horarioVolta)
   ) {
+    erros.push({
+      campo: 'horarioVolta',
+      mensagem: 'O horário de volta precisa ser depois do horário de ida.'
+    });
+  }
+
+  const quantidadeVagas = Number(dadosOferta.vagas);
+
+  if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
     erros.push({
       campo: 'vagas',
       mensagem: 'A quantidade de vagas deve ser maior que zero.'
@@ -71,37 +104,40 @@ function validarOferta(dadosOferta) {
   return erros;
 }
 
+function montarDadosOferta(dadosOferta) {
+  return {
+    sentido: dadosOferta.sentido,
+    regiao: dadosOferta.regiao,
+    pontoEncontro: dadosOferta.pontoEncontro.trim(),
+    dias: dadosOferta.dias,
+    horarioIda: temIda(dadosOferta) ? dadosOferta.horarioIda : '',
+    horarioVolta: temVolta(dadosOferta) ? dadosOferta.horarioVolta : '',
+    vagas: Number(dadosOferta.vagas),
+    combustivel: dadosOferta.combustivel
+  };
+}
+
 function adicionarOferta(oferta) {
   if (!buscarAluno(oferta.raMotorista)) {
     throw new Error('Somente alunos cadastrados podem publicar ofertas.');
   }
 
-  if (
-    !oferta.sentido ||
-    !oferta.regiao ||
-    !oferta.pontoEncontro ||
-    !oferta.dias ||
-    !oferta.horarios ||
-    !oferta.combustivel
-  ) {
-    throw new Error('Preencha todos os campos da oferta.');
-  }
-  const quantidadeVagas = Number(oferta.vagas);
+  const erros = validarOferta(oferta);
 
-  if (!Number.isInteger(quantidadeVagas) || quantidadeVagas <= 0) {
-    throw new Error('A quantidade de vagas deve ser maior que zero.');
+  if (erros.length > 0) {
+    throw new Error(erros[0].mensagem);
   }
 
   const maiorId = dados.ofertas.reduce((maior, ofertaAtual) => {
-  return Math.max(maior, Number(ofertaAtual.id) || 0);
-}, 0);
+    return Math.max(maior, Number(ofertaAtual.id) || 0);
+  }, 0);
 
-const novaOferta = {
-  ...oferta,
-  id: maiorId + 1,
-  vagas: Number(oferta.vagas),
-  status: 'Ativa'
-};
+  const novaOferta = {
+    id: maiorId + 1,
+    raMotorista: oferta.raMotorista,
+    ...montarDadosOferta(oferta),
+    status: 'Ativa'
+  };
 
   dados.ofertas.push(novaOferta);
 
@@ -122,10 +158,10 @@ function cancelarOferta(id) {
   const oferta = buscarOferta(id);
 
   if (!oferta) {
-    throw new Error("Oferta não encontrada.");
+    throw new Error('Oferta não encontrada.');
   }
 
-  oferta.status = "Cancelada";
+  oferta.status = 'Cancelada';
 
   salvar();
 }
@@ -141,16 +177,13 @@ function editarOferta(id, ofertaAtualizada) {
     throw new Error('Não é possível editar uma oferta com solicitações aceitas.');
   }
 
-  if (!ofertaAtualizada.sentido || !ofertaAtualizada.regiao || !ofertaAtualizada.vagas) {
-    throw new Error('Preencha os dados obrigatórios da oferta.');
+  const erros = validarOferta(ofertaAtualizada);
+
+  if (erros.length > 0) {
+    throw new Error(erros[0].mensagem);
   }
 
-  Object.assign(oferta, {
-    ...ofertaAtualizada,
-    id: oferta.id,
-    raMotorista: oferta.raMotorista,
-    vagas: Number(ofertaAtualizada.vagas)
-  });
+  Object.assign(oferta, montarDadosOferta(ofertaAtualizada));
 
   salvar();
 
@@ -182,12 +215,87 @@ function calcularVagasLivres(idOferta) {
 }
 
 function obterSentido(oferta) {
-  const [origem, destino] = oferta.sentido
-    .split('→')
-    .map(local => local.trim().toLowerCase());
+  const rotulos = {
+    'Ida': '↗ Ida',
+    'Volta': '↙ Volta',
+    'Ida e volta': '↕ Ida e volta'
+  };
 
-  if (destino?.includes('fatec')) return '↗ Ida';
-  if (origem?.includes('fatec')) return '↙ Volta';
+  return rotulos[oferta.sentido] || null;
+}
 
-  return null;
+function obterTrajeto(oferta, sentidoBuscado) {
+  const volta = oferta.sentido === 'Volta' ||
+    (oferta.sentido === 'Ida e volta' && sentidoBuscado === 'Volta');
+
+  if (volta) {
+    return { origem: 'FATEC', destino: oferta.regiao };
+  }
+
+  return { origem: oferta.regiao, destino: 'FATEC' };
+}
+
+function atendeSentido(oferta, sentidoBuscado) {
+  if (!sentidoBuscado) return true;
+  if (sentidoBuscado === 'Ida') return temIda(oferta);
+  if (sentidoBuscado === 'Volta') return temVolta(oferta);
+
+  return oferta.sentido === sentidoBuscado;
+}
+
+function obterHorario(oferta, sentidoBuscado) {
+  if (sentidoBuscado === 'Ida' && temIda(oferta)) return oferta.horarioIda;
+  if (sentidoBuscado === 'Volta' && temVolta(oferta)) return oferta.horarioVolta;
+
+  return [oferta.horarioIda, oferta.horarioVolta].filter(Boolean).join(' · ');
+}
+
+function descreverHorarios(oferta) {
+  const partes = [];
+
+  if (temIda(oferta)) partes.push(`ida ${oferta.horarioIda}`);
+  if (temVolta(oferta)) partes.push(`volta ${oferta.horarioVolta}`);
+
+  return partes.join(' · ');
+}
+
+function descreverOferta(oferta) {
+  const { origem, destino } = obterTrajeto(oferta);
+
+  return `${origem} → ${destino} · ${descreverHorarios(oferta)}`;
+}
+
+function normalizarDia(texto) {
+  return String(texto || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/-feira/g, '');
+}
+
+function ofertaNoDia(oferta, dia) {
+  if (!dia) return true;
+
+  const pesquisa = normalizarDia(dia);
+  const diasOferta = oferta.dias;
+
+  if (Array.isArray(diasOferta)) {
+    return diasOferta.map(normalizarDia).includes(pesquisa);
+  }
+
+  const dias = normalizarDia(diasOferta);
+
+  if (dias === 'todos os dias') {
+    return true;
+  }
+
+  if (dias === 'segunda a sexta') {
+    return ['segunda', 'terca', 'quarta', 'quinta', 'sexta'].includes(pesquisa);
+  }
+
+  return dias
+    .split(/[,;]|\s+e\s+/)
+    .map(normalizarDia)
+    .includes(pesquisa);
 }

@@ -12,7 +12,6 @@ const confirmarCancelamento = document.getElementById('confirmar-cancelamento');
 
 let idCancelar = null;
 
-// RF07: Carrega as ofertas do aluno atual
 function inicializarOfertas() {
     const aluno = obterAlunoAtual();
 
@@ -27,7 +26,6 @@ function inicializarOfertas() {
         ativas.some(o => String(o.id) === String(s.idOferta))
     );
 
-    // Atualiza os indicadores
     totalAtivas.textContent = ativas.length;
 
     totalPendentes.textContent = solicitacoesAtivas.filter(
@@ -38,14 +36,10 @@ function inicializarOfertas() {
         total + Math.max(0, Number(o.vagas) - calcularVagasLivres(o.id)), 0
     );
 
-    // Renderiza as ofertas
     listaOfertas.innerHTML = ofertas.length
         ? ofertas.map(oferta => {
-            const [origem, destino = ''] = oferta.sentido
-                .split('→')
-                .map(s => s.trim());
-
-            const ida = destino.toLowerCase().includes('fatec');
+            const { origem, destino } = obterTrajeto(oferta);
+            const horarios = descreverHorarios(oferta);
             const ativa = oferta.status === 'Ativa';
 
             const livres = calcularVagasLivres(oferta.id);
@@ -62,7 +56,7 @@ function inicializarOfertas() {
                 <article class="ofertas-item">
                     <div class="ofertas-status">
                         <span class="chip">
-                            ${ida ? '↗ Ida' : '↙ Volta'}
+                            ${escaparHTML(obterSentido(oferta))}
                         </span>
 
                         <span class="${ativa ? 'ofertas-ativa' : 'ofertas-cancelada'}">
@@ -73,17 +67,17 @@ function inicializarOfertas() {
                     <div class="ofertas-corpo">
                         <div class="ofertas-trajeto">
                             <div class="ofertas-ponto">
-                                ${escaparHTML(ida ? oferta.regiao : 'FATEC')}
+                                ${escaparHTML(origem)}
                             </div>
 
                             <div class="ofertas-ponto">
-                                ${escaparHTML(ida ? 'FATEC' : oferta.regiao)}
+                                ${escaparHTML(destino)}
                             </div>
                         </div>
 
                         <div class="ofertas-info">
                             <h2>
-                                ${escaparHTML(oferta.horarios)} ·
+                                ${escaparHTML(horarios.charAt(0).toUpperCase() + horarios.slice(1))} ·
                                 ${escaparHTML(oferta.dias)}
                             </h2>
 
@@ -147,7 +141,6 @@ function inicializarOfertas() {
         `;
 }
 
-// RF09: Abre o modal de cancelamento
 listaOfertas.addEventListener('click', e => {
     const botao = e.target.closest('[data-cancelar]');
 
@@ -167,26 +160,22 @@ listaOfertas.addEventListener('click', e => {
 
     idCancelar = oferta.id;
 
-    resumoCancelamento.textContent =
-        `${oferta.sentido} · ${oferta.horarios}`;
+    resumoCancelamento.textContent = descreverOferta(oferta);
 
     erroCancelamento.textContent = '';
 
     modalCancelar.showModal();
 });
 
-// Fecha o modal sem cancelar a oferta
 voltarCancelamento.addEventListener('click', () => {
     modalCancelar.close();
 });
 
-// Limpa os dados ao fechar o modal
 modalCancelar.addEventListener('close', () => {
     idCancelar = null;
     erroCancelamento.textContent = '';
 });
 
-// RF09: Confirma o cancelamento
 confirmarCancelamento.addEventListener('click', () => {
     try {
         if (idCancelar === null) return;
@@ -207,7 +196,6 @@ confirmarCancelamento.addEventListener('click', () => {
 
         modalCancelar.close();
 
-        // Atualiza a listagem e os indicadores
         inicializarOfertas();
 
     } catch (erro) {
@@ -215,5 +203,4 @@ confirmarCancelamento.addEventListener('click', () => {
     }
 });
 
-// Atualiza as ofertas ao abrir ou retornar para a página
 window.addEventListener('pageshow', inicializarOfertas);
