@@ -94,7 +94,7 @@ function inicializarOfertas() {
                     </div>
 
                     <div class="ofertas-acoes">
-                        <a class="botao" href="solicitacoes.html?id=${id}">
+                        <a class="botao" href="solicitacoes-recebidas.html?id=${id}">
                             ${pendentes && ativa
                                 ? `Solicitações (${pendentes})`
                                 : 'Ver solicitações'}
@@ -136,7 +136,9 @@ function inicializarOfertas() {
         }).join('')
         : `
             <div class="ofertas-vazio">
-                Você ainda não publicou nenhuma carona.
+                <h2>Você ainda não publicou nenhuma carona</h2>
+                <p>Ofereça uma vaga no caminho para a FATEC e os colegas da sua região vão poder pedir carona.</p>
+                <a href="publicar-oferta.html" class="botao">Publicar minha primeira carona</a>
             </div>
         `;
 }
