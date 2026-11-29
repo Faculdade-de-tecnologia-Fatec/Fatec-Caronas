@@ -12,6 +12,20 @@ function horarioValido(horario) {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(String(horario || ''));
 }
 
+const PADROES_ENDERECO = [
+  /\bn[º°]\s*\d/i,
+  /\bn[uú]mero\s*\d/i,
+  /\b(apto|apartamento|ap\.)\s*\d/i,
+  /\bcasa\s*\d/i,
+  /\bbloco\s+[a-z0-9]\b/i,
+  /\b\d{5}-?\d{3}\b/,
+  /^\s*(rua|r\.|avenida|av\.?|travessa|alameda|estrada)\s[^,]*,\s*\d/i
+];
+
+function pareceEnderecoCompleto(texto) {
+  return PADROES_ENDERECO.some(padrao => padrao.test(String(texto || '')));
+}
+
 function voltaDepoisDaIda(horarioIda, horarioVolta) {
   if (horarioVolta > horarioIda) return true;
 
