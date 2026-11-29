@@ -1,3 +1,7 @@
+function listarAlunos() {
+  return dados.alunos;
+}
+
 function buscarAluno(ra) {
   return dados.alunos.find(
     aluno => aluno.ra === String(ra)
