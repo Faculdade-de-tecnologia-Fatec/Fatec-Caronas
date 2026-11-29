@@ -43,7 +43,7 @@
 }
 .home-sentido {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   padding: 4px;
   background: var(--cor-fundo);
   border: 0;
@@ -208,8 +208,14 @@
     margin-bottom: 24px;
   }
   .home-sentido_opcao > span {
-    font-size: 12px;
+    font-size: 13px;
     padding: 0 4px;
+  }
+  .home-sentido_texto-desktop {
+    display: none;
+  }
+  .home-sentido_texto-mobile {
+    display: inline;
   }
   .home-busca_campos {
     grid-template-columns: 1fr;
