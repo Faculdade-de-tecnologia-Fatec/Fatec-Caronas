@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apresentação | FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/apresentacao.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho_conteudo">
+      <a href="index.html" class="cabecalho_marca">
+        <span class="cabecalho_logo">
+          <svg width="23" height="23" viewBox="0 0 23 23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M20.125 7.6664L18.2083 9.58307M18.2083 9.58307L16.7708 6.03723C16.6353 5.67435 16.3929 5.36106 16.0757 5.13866C15.7586 4.91625 15.3814 4.79518 14.9941 4.7914H8.05C7.65948 4.78243 7.27555 4.89299 6.94961 5.10829C6.62368 5.32358 6.3713 5.63332 6.22629 5.99602L4.79167 9.58307M18.2083 9.58307H4.79167M18.2083 9.58307C19.2669 9.58307 20.125 10.4416 20.125 11.5002V15.3335C20.125 16.392 19.2669 17.2502 18.2083 17.2502M4.79167 9.58307L2.875 7.6664M4.79167 9.58307C3.73312 9.58307 2.875 10.4416 2.875 11.5002V15.3335C2.875 16.392 3.73312 17.2502 4.79167 17.2502M18.2083 17.2502H4.79167M18.2083 17.2502V19.1668M4.79167 17.2502V19.1668M6.70833 13.4168H6.71792M16.2917 13.4168H16.3012"/>
+          </svg>
+        </span>
+        <span class="cabecalho_nome">FATEC Caronas</span>
+      </a>
+      <a class="botao apresentacao-topo_acao" href="index.html">Abrir o sistema</a>
+    </div>
+  </header>
+
+  <main id="app" class="apresentacao">
+    <section class="apresentacao-abertura" aria-labelledby="titulo-projeto">
+      <p class="apresentacao-abertura_contexto">Projeto Integrador · 1º semestre de DSM · FATEC Atibaia</p>
+      <h1 id="titulo-projeto">Caronas entre alunos da FATEC, combinadas pela região.</h1>
+      <p class="apresentacao-abertura_texto">O motorista publica a carona com região, ponto de encontro, dias e horários. O passageiro busca, pede uma vaga avulsa ou fixa e só vê o contato depois do aceite. Ninguém informa endereço.</p>
+    </section>
+
+    <div class="apresentacao-layout">
+      <div class="apresentacao-principal">
+        <section class="cartao" aria-labelledby="titulo-alunos">
+          <div class="apresentacao-secao_cabecalho">
+            <h2 id="titulo-alunos">Entrar como um aluno de exemplo</h2>
+            <p>Cada aluno já tem um papel nos dados de exemplo. Escolha um e o sistema abre logado.</p>
+          </div>
+          <ul class="apresentacao-alunos" id="lista-alunos"></ul>
+          <p class="apresentacao-vazio" id="alunos-vazio" hidden>Nenhum aluno cadastrado. Restaure os dados de exemplo para começar.</p>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-roteiro">
+          <div class="apresentacao-secao_cabecalho">
+            <h2 id="titulo-roteiro">Roteiro da demonstração</h2>
+            <p>Uma ordem que passa pelas regras principais. Cada passo abre a tela certa com o aluno certo.</p>
+          </div>
+          <ol class="apresentacao-roteiro" id="lista-roteiro"></ol>
+        </section>
+      </div>
+
+      <aside class="apresentacao-lateral">
+        <section class="cartao" aria-labelledby="titulo-grupo">
+          <h2 id="titulo-grupo">Grupo</h2>
+          <ul class="apresentacao-grupo">
+            <li>Anderson Rodrigues</li>
+            <li>João Pedro</li>
+            <li>Donovan Bueno</li>
+          </ul>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-links">
+          <h2 id="titulo-links">Material do projeto</h2>
+          <ul class="apresentacao-links">
+            <li><a href="https://github.com/Faculdade-de-tecnologia-Fatec/Fatec-Caronas" target="_blank" rel="noopener">Repositório no GitHub</a></li>
+            <li><a href="https://www.figma.com/design/L8sKPacUnY6S7wmalv6fIg" target="_blank" rel="noopener">Telas no Figma</a></li>
+            <li><a href="https://trello.com/b/23HcjmbA" target="_blank" rel="noopener">Quadro no Trello</a></li>
+          </ul>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-telas">
+          <h2 id="titulo-telas">Todas as telas</h2>
+          <div id="lista-telas"></div>
+        </section>
+
+        <section class="cartao apresentacao-restaurar" aria-labelledby="titulo-restaurar">
+          <h2 id="titulo-restaurar">Dados de exemplo</h2>
+          <p>Volta alunos, caronas e solicitações para o começo. Use antes de apresentar.</p>
+          <button class="botao botao--secundario botao--bloco" type="button" id="restaurar-dados">Restaurar dados de exemplo</button>
+          <p class="apresentacao-restaurar_status" id="status-restaurar" role="status"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/dados.js"></script>
+  <script src="js/servicos/armazenamento.js"></script>
+  <script src="js/servicos/sessao.js"></script>
+  <script src="js/servicos/curso.js"></script>
+  <script src="js/servicos/aluno.js"></script>
+  <script src="js/servicos/oferta.js"></script>
+  <script src="js/servicos/solicitacao.js"></script>
+  <script src="js/utils/index.js"></script>
+  <script src="js/utils/aluno.js"></script>
+  <script src="js/utils/oferta.js"></script>
+  <script src="js/utils/modal.js"></script>
+  <script src="js/apresentacao.js"></script>
+</body>
+</html>
