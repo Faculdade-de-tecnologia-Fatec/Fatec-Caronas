@@ -71,7 +71,14 @@ main {
 }
 .logo{
     display: flex;
+    align-items: center;
+    gap: 12px;
     padding-bottom: 20px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.logo svg{
+    flex: 0 0 36px;
 }
 .conteudo{
     display: flex;
@@ -92,6 +99,18 @@ main {
     width: fit-content;
     gap: 10px;
     padding-top: 20px;
+    list-style: none;
+}
+.tiks-inferior li{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+.tiks-inferior svg{
+    flex: 0 0 22px;
 }
 .copy{
     font-size: 13px;
@@ -190,12 +209,6 @@ button[type="submit"]{
     cursor: pointer;
 }
 
-.logo svg,
-.tiks-inferior svg {
-    max-width: 100%;
-    height: auto;
-}
-
 @media (max-width: 1024px) {
     .log-esquerda {
         padding: 40px 32px;
@@ -271,10 +284,9 @@ button[type="submit"]{
         max-width: 100%;
     }
 
-    .tiks-inferior svg {
-        height: 20px;
-        width: auto;
-        max-width: 100%;
+    .tiks-inferior li {
+        font-size: 14px;
+        text-align: left;
     }
 
     .copy {
@@ -374,8 +386,8 @@ button[type="submit"]{
         font-size: 20px;
     }
 
-    .tiks-inferior svg {
-        height: 18px;
+    .tiks-inferior li {
+        font-size: 13px;
     }
 
     .log-direita {

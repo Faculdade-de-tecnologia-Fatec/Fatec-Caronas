@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicitações recebidas | FATEC Caronas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/solicitacao.css" />
+  <link rel="stylesheet" href="../css/solicitacoes-recebidas.css" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <main id="app" class="solicitacao_pagina recebidas">
+    <header class="solicitacao_cabecalho">
+      <a class="pagina_trilha" href="ofertas.html">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>
+        Minhas ofertas / Solicitações recebidas
+      </a>
+      <h1>Solicitações recebidas</h1>
+      <p>Confirme quem vai compartilhar o caminho com você.</p>
+    </header>
+
+    <section class="recebidas_indisponivel" id="recebidas-indisponivel" hidden>
+      <h2 id="indisponivel-titulo">Carona não encontrada</h2>
+      <p id="indisponivel-texto">Esta carona pode ter sido removida ou o link está incorreto.</p>
+      <a href="ofertas.html" class="botao botao--secundario">Voltar para minhas ofertas</a>
+    </section>
+
+    <div id="recebidas-conteudo" hidden>
+      <div class="recebidas_erro" id="recebidas-erro" role="alert" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 6v5M10 14h.01"/></svg>
+        <div>
+          <strong id="recebidas-erro-titulo">Não foi possível aceitar</strong>
+          <p id="recebidas-erro-texto"></p>
+        </div>
+      </div>
+
+      <section class="recebidas_resumo" aria-labelledby="resumo-trajeto">
+        <p class="recebidas_resumo-topo">
+          <span class="recebidas_sentido" id="resumo-sentido"></span>
+          <span id="resumo-ocupacao"></span>
+        </p>
+        <h2 id="resumo-trajeto"></h2>
+        <p class="recebidas_resumo-detalhe" id="resumo-detalhe"></p>
+      </section>
+
+      <section aria-labelledby="titulo-lista">
+        <div class="recebidas_lista-cabecalho">
+          <h2 id="titulo-lista" tabindex="-1">Solicitações para esta carona</h2>
+          <p id="contagem-solicitacoes"></p>
+        </div>
+        <div class="solicitacao_lista" id="lista-pendentes"></div>
+      </section>
+
+      <section class="recebidas_confirmados" aria-labelledby="titulo-confirmados">
+        <h2 id="titulo-confirmados">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="m6 9.2 2 2 4-4.2"/></svg>
+          <span id="confirmados-titulo"></span>
+        </h2>
+        <ul class="recebidas_confirmados-lista" id="lista-confirmados"></ul>
+        <p class="recebidas_confirmados-nota">Aceitar uma solicitação ocupa uma vaga. Recusar mantém a disponibilidade atual. O contato só aparece depois do aceite.</p>
+      </section>
+
+      <p class="sr-only" id="recebidas-anuncio" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <div id="nav-mobile"></div>
+
+  <script src="../js/dados.js"></script>
+  <script src="../js/servicos/armazenamento.js"></script>
+  <script src="../js/servicos/sessao.js"></script>
+  <script src="../js/servicos/curso.js"></script>
+  <script src="../js/servicos/aluno.js"></script>
+  <script src="../js/servicos/oferta.js"></script>
+  <script src="../js/servicos/solicitacao.js"></script>
+  <script src="../js/utils/protecao.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/utils/index.js"></script>
+  <script src="../js/utils/aluno.js"></script>
+  <script src="../js/utils/oferta.js"></script>
+  <script src="../js/solicitacoes-recebidas.js"></script>
+</body>
+</html>

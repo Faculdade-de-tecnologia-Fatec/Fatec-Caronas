@@ -179,10 +179,30 @@
   line-height: 1.6;
 }
 .detalhe-reserva_status {
-  margin-top: 16px;
-  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.detalhe-reserva_status .chip {
+  gap: 6px;
+}
+.detalhe-reserva_status svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.detalhe-reserva_erro {
+  margin: 0 0 20px;
   border-radius: 8px;
-  background: var(--cor-fundo);
+  background: var(--cor-primaria-clara);
   color: var(--cor-primaria);
   font-size: 13px;
   font-weight: 600;
@@ -224,6 +244,29 @@
 }
 .tipo-solicitacao input:focus-visible + span {
   outline: 2px solid var(--cor-primaria);
+}
+.detalhe-reserva_data {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.detalhe-reserva_data select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-cartao);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--cor-texto);
+}
+.detalhe-reserva_data select:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px var(--cor-foco);
 }
 .detalhe-reserva_solicitar,
 .detalhe-reserva_indisponivel,
@@ -302,6 +345,28 @@
 }
 .aviso--lotada {
   color: var(--cor-texto-secundario);
+}
+.detalhe-motorista_contato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--cor-sucesso-clara);
+  color: var(--cor-sucesso);
+}
+.detalhe-motorista_contato span {
+  font-size: 12px;
+}
+.detalhe-motorista_contato strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.aviso--enviada {
+  color: var(--cor-sucesso);
+  background: var(--cor-sucesso-clara);
+  border: 1px solid var(--cor-sucesso);
 }
 .aviso--cancelada {
   color: var(--cor-primaria);

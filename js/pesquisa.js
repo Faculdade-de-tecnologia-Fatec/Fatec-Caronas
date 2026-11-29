@@ -86,10 +86,8 @@ function iniciarPesquisa() {
 
 iniciarPesquisa();
 
-function criarCardOferta(oferta, motorista) {
-  const [origem, destino] = oferta.sentido
-    .split('→')
-    .map(local => local.trim().toLowerCase());
+function criarCardOferta(oferta, motorista, sentidoBuscado) {
+  const { origem, destino } = obterTrajeto(oferta, sentidoBuscado);
 
   const article = document.createElement('article');
   article.className = 'cartao carona';
@@ -97,15 +95,15 @@ function criarCardOferta(oferta, motorista) {
 
   article.innerHTML = `
     <div class="carona_cabecalho">
-      <span class="chip">${obterSentido(oferta)}</span>
-      <strong>${oferta.horarios}</strong>
+      <span class="chip">${escaparHTML(obterSentido(oferta))}</span>
+      <strong>${escaparHTML(obterHorario(oferta, sentidoBuscado))}</strong>
     </div>
     <div class="carona_trajeto">
       <div class="carona_ponto">
-        <strong>${String(origem).charAt(0).toUpperCase() + String(origem).slice(1)}</strong>
+        <strong>${escaparHTML(origem)}</strong>
       </div>
       <div class="carona_ponto">
-        ${String(destino).charAt(0).toUpperCase() + String(destino).slice(1)}
+        ${escaparHTML(destino)}
       </div>
     </div>
     <p class="carona_informacoes">
@@ -136,60 +134,6 @@ function criarCardOferta(oferta, motorista) {
   return article;
 }
 
-function filtrarOfertas(sentido, regiao, dia, horario, vagas) {
-  const aluno = obterAlunoAtual();
-
-  return listarOfertas().filter(oferta => {
-    const sentidoOferta = obterSentido(oferta)?.includes('Ida')
-      ? 'Ida'
-      : obterSentido(oferta)?.includes('Volta')
-        ? 'Volta'
-        : '';
-
-    const sentidoMatch = !sentido || sentidoOferta === sentido;
-    const regiaoMatch = !regiao || oferta.regiao === regiao;
-
-    const diaMatch = verificarDia(oferta.dias, dia);
-
-    const horarioMatch = !horario ||
-      Math.abs(
-        horarioParaMinutos(oferta.horarios) - horarioParaMinutos(horario)
-      ) <= 120;
-
-    const vagasLivres = calcularVagasLivres(oferta.id);
-    const vagasMatch = vagasLivres > 0 &&
-      (!vagas || vagasLivres >= Number(vagas));
-
-    const ofertaAtiva = oferta.status === 'Ativa';
-
-    const naoEOfertaPropria =
-      !aluno || String(oferta.raMotorista) !== String(aluno.ra);
-
-    return sentidoMatch && regiaoMatch && diaMatch &&
-      horarioMatch && vagasMatch && ofertaAtiva && naoEOfertaPropria;
-  }).sort((a, b) => {
-    if (!horario) return 0;
-
-    const horarioBusca = horarioParaMinutos(horario);
-
-    const diferencaA = Math.abs(
-      horarioParaMinutos(a.horarios) - horarioBusca
-    );
-
-    const diferencaB = Math.abs(
-      horarioParaMinutos(b.horarios) - horarioBusca
-    );
-
-    return diferencaA - diferencaB;
-  });
-}
-
-function filtrarOfertasPorMotorista(raMotorista) {
-  return listarOfertas().filter(
-    oferta => String(oferta.raMotorista) === String(raMotorista)
-  );
-}
-
 function obterFiltrosAtivos() {
   return {
     sentido: document.querySelector('input[name="sentido"]:checked')?.value || '',
@@ -218,13 +162,8 @@ function limparFiltros() {
 function listarResultadosFiltrados() {
   const filtros = obterFiltrosAtivos();
 
-  const resultados = filtrarOfertas(
-    filtros.sentido,
-    filtros.regiao,
-    filtros.dia,
-    filtros.horario,
-    filtros.vagas
-  );
+  const aluno = obterAlunoAtual();
+  const resultados = buscarCaronas({ ...filtros, raExcluido: aluno?.ra });
 
   atualizarResumoBusca(filtros);
 
@@ -245,7 +184,7 @@ function listarResultadosFiltrados() {
 
   resultados.forEach(oferta => {
     const motorista = buscarAluno(oferta.raMotorista);
-    listaResultados.appendChild(criarCardOferta(oferta, motorista));
+    listaResultados.appendChild(criarCardOferta(oferta, motorista, filtros.sentido));
   });
 }
 
@@ -269,34 +208,6 @@ function atualizarResumoBusca(filtros) {
 
   detalhes.push(sentido);
   resumoDetalhes.textContent = detalhes.join(' · ');
-}
-
-function horarioParaMinutos(horario) {
-  const [horas, minutos] = horario.split(':').map(Number);
-  return horas * 60 + minutos;
-}
-
-function verificarDia(diasOferta, diaPesquisado) {
-  if (!diaPesquisado) return true;
-
-  const normalizar = texto => texto.trim().toLowerCase();
-  const dias = normalizar(diasOferta);
-  const pesquisa = normalizar(diaPesquisado);
-
-  if (dias === 'segunda a sexta') {
-    return ['segunda', 'terça', 'quarta', 'quinta', 'sexta'].includes(pesquisa);
-  }
-
-  if (dias === 'todos os dias') {
-    return true;
-  }
-
-  const diasSeparados = dias
-    .split(/[,;]|\s+e\s+/)
-    .map(normalizar)
-    .filter(Boolean);
-
-  return diasSeparados.includes(pesquisa);
 }
 
 let inicioArrasto = null;

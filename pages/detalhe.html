@@ -19,6 +19,13 @@
 
     <div class="detalhe-layout">
       <div class="detalhe-conteudo">
+        <div class="aviso aviso--enviada" id="aviso-enviada" role="status" hidden><strong>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18.334 10C18.334 14.6028 14.6028 18.334 10 18.334C5.39727 18.334 1.66602 14.6028 1.66602 10C1.66602 5.39727 5.39727 1.66602 10 1.66602C14.6028 1.66602 18.334 5.39727 18.334 10Z" stroke-width="1.8" stroke="currentColor"/>
+            <path d="M6.66602 10L8.88867 12.2227L13.334 7.77734" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+          </svg>
+          Solicitação enviada</strong><p>Acompanhe em Minhas solicitações. Aguarde a confirmação.</p>
+        </div>
         <div class="aviso aviso--lotada" id="aviso-lotada" hidden><strong>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g clip-path="url(#clip0_134_949)">
@@ -70,16 +77,20 @@
         <section class="cartao detalhe-motorista" aria-labelledby="titulo-motorista">
           <h2 id="titulo-motorista">Quem vai dirigir</h2>
           <div class="detalhe-motorista_perfil"><span class="detalhe-motorista_avatar" id="motorista-avatar"></span><div style="min-width: 0"><strong id="motorista-nome"></strong><p id="motorista-curso"></p></div></div>
+          <div class="detalhe-motorista_contato" id="contato-motorista" hidden><span>Contato do motorista</span><strong id="contato-motorista-valor"></strong></div>
         </section>
       </div>
 
       <aside class="cartao detalhe-reserva" id="painel-solicitacao" aria-label="Solicitar uma vaga">
         <h2 id="titulo-vagas"></h2>
         <p class="detalhe-reserva_descricao" id="descricao-vagas"></p>
-        <p class="detalhe-reserva_status" id="status-solicitacao" role="status" hidden></p>
+        <ul class="detalhe-reserva_status" id="status-solicitacao" aria-label="Suas solicitações nesta carona" hidden></ul>
+        <p class="detalhe-reserva_erro" id="erro-solicitacao" role="alert" hidden></p>
         <fieldset class="tipo-solicitacao" id="tipo-solicitacao"><legend class="sr-only">Tipo de solicitação</legend><label><input type="radio" name="tipo" value="Avulsa" checked><span>↗ &nbsp;Avulsa</span></label><label><input type="radio" name="tipo" value="Fixa"><span>↙ &nbsp;Fixa</span></label></fieldset>
+        <div class="detalhe-reserva_data" id="campo-data-carona"><label for="data-carona">Data da carona</label><select id="data-carona"></select></div>
         <button class="botao botao--bloco detalhe-reserva_solicitar" type="button" id="solicitar-vaga">Solicitar vaga</button>
         <button class="botao botao--bloco detalhe-reserva_indisponivel" type="button" id="botao-indisponivel" disabled hidden>Sem vagas</button>
+        <a class="botao botao--secundario botao--bloco detalhe-reserva_outra" href="solicitacoes.html" id="ver-solicitacoes" hidden>Minhas solicitações</a>
         <a class="botao botao--secundario botao--bloco detalhe-reserva_outra" href="pesquisa.html" id="buscar-outra-carona" hidden>Buscar outra carona</a>
         <div class="detalhe-reserva_seguranca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><p>Encontre-se em um local público. Não compartilhe seu endereço residencial.</p></div>
       </aside>
@@ -98,13 +109,19 @@
     <div id="nav-mobile"></div>
 
     <script src="../js/dados.js"></script>
+
+
+    <script src="../js/servicos/armazenamento.js"></script>
     <script src="../js/servicos/sessao.js"></script>
     <script src="../js/servicos/curso.js"></script>
     <script src="../js/servicos/aluno.js"></script>
     <script src="../js/servicos/oferta.js"></script>
     <script src="../js/servicos/solicitacao.js"></script>
-    <script src="../js/servicos/protecao.js"></script>
+    <script src="../js/utils/protecao.js"></script>
     <script src="../js/components.js"></script>
+    <script src="../js/utils/index.js"></script>
+    <script src="../js/utils/aluno.js"></script>
+    <script src="../js/utils/oferta.js"></script>
     <script src="../js/detalhe.js"></script>
   </body>
 </html>
