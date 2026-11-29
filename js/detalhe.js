@@ -19,6 +19,8 @@ const ofertaNaoEncontrada = document.getElementById('oferta-nao-encontrada');
 const motoristaAvatar = document.getElementById('motorista-avatar');
 const motoristaNome = document.getElementById('motorista-nome');
 const motoristaCurso = document.getElementById('motorista-curso');
+const contatoMotorista = document.getElementById('contato-motorista');
+const contatoMotoristaValor = document.getElementById('contato-motorista-valor');
 
 const tituloVagas = document.getElementById('titulo-vagas');
 const descricaoVagas = document.getElementById('descricao-vagas');
@@ -129,6 +131,27 @@ function analisarReserva(oferta, aluno) {
   };
 }
 
+function estadoDaCarona(oferta, aluno, reserva) {
+  if (oferta.status === 'Cancelada') return 'cancelada';
+  if (oferta.status !== 'Ativa') return 'indisponivel';
+  if (!aluno) return 'semAluno';
+  if (String(aluno.ra) === String(oferta.raMotorista)) return 'propria';
+
+  const semOpcao = reserva.datasLivres.length === 0 && !reserva.permiteFixa;
+
+  if (semOpcao) return reserva.ativas.length ? 'jaSolicitada' : 'semVagas';
+
+  return 'normal';
+}
+
+function mostrarContatoDoMotorista(oferta, ativas) {
+  const motorista = buscarAluno(oferta.raMotorista);
+  const aceita = ativas.some(solicitacao => solicitacao.status === 'Aceita');
+
+  contatoMotorista.hidden = !(motorista && aceita);
+  contatoMotoristaValor.textContent = motorista && aceita ? motorista.contato : '';
+}
+
 function atualizarVagas(oferta, reserva) {
   const fixa = tipoEscolhido() === 'Fixa';
   const data = dataCarona.value;
@@ -158,30 +181,21 @@ function carregarDetalhesOferta() {
   mostrarDadosDaCarona(oferta);
 
   const aluno = obterAlunoAtual();
-  const ofertaAtiva = oferta.status === 'Ativa';
-  const ofertaCancelada = oferta.status === 'Cancelada';
-  const ofertaPropria = aluno && String(aluno.ra) === String(oferta.raMotorista);
   const reserva = analisarReserva(oferta, aluno);
-  const semOpcao = reserva.datasLivres.length === 0 && !reserva.permiteFixa;
-
-  let bloqueio = '';
-
-  if (!ofertaAtiva) bloqueio = ofertaCancelada ? 'cancelada' : 'indisponivel';
-  else if (ofertaPropria) bloqueio = 'propria';
-  else if (!aluno) bloqueio = 'sem-aluno';
-  else if (semOpcao) bloqueio = reserva.ativas.length ? 'ja-enviada' : 'lotada';
+  const estado = estadoDaCarona(oferta, aluno, reserva);
+  const bloqueio = estado === 'normal' ? '' : estado;
 
   const textos = {
-    cancelada: ['Oferta cancelada', 'Não é possível solicitar vagas nesta oferta.', 'Oferta cancelada'],
-    indisponivel: ['Oferta indisponível', 'Não é possível solicitar vagas nesta oferta.', 'Oferta indisponível'],
+    cancelada: ['Carona indisponível', 'Esta oferta não recebe novas solicitações.', 'Carona cancelada'],
+    indisponivel: ['Carona indisponível', 'Esta oferta não recebe novas solicitações.', 'Carona indisponível'],
     propria: ['Esta carona é sua', 'Você não pode solicitar uma vaga na própria carona.', 'Esta carona é sua'],
-    'sem-aluno': ['Aluno não selecionado', 'Entre com o seu RA antes de solicitar esta vaga.', 'Aluno não selecionado'],
-    'ja-enviada': [
+    semAluno: ['Aluno não selecionado', 'Entre com o seu RA antes de solicitar esta vaga.', 'Aluno não selecionado'],
+    jaSolicitada: [
       plural(calcularVagasLivres(oferta.id), 'vaga restante', 'vagas restantes'),
       reserva.ativas.length ? explicarSolicitacoesAtivas(oferta, reserva.ativas) : '',
       'Vaga já solicitada'
     ],
-    lotada: ['Todas as vagas foram preenchidas', 'Não há vaga nas próximas datas desta carona.', 'Sem vagas']
+    semVagas: ['0 vagas restantes', 'A capacidade desta carona foi atingida.', 'Sem vagas']
   };
 
   const opcaoAvulsa = tipoSolicitacao.querySelector('input[value="Avulsa"]');
@@ -212,12 +226,15 @@ function carregarDetalhesOferta() {
     atualizarVagas(oferta, reserva);
   }
 
-  mostrarSolicitacoesAtivas(bloqueio === 'propria' ? [] : reserva.ativas);
+  mostrarSolicitacoesAtivas(estado === 'propria' ? [] : reserva.ativas);
+  mostrarContatoDoMotorista(oferta, reserva.ativas);
   mostrarErroDaSolicitacao('');
 
-  avisoCancelada.hidden = !ofertaCancelada;
-  avisoLotada.hidden = !(ofertaAtiva && reserva.lotada);
-  botaoBuscarOutraCarona.hidden = !(ofertaCancelada || (ofertaAtiva && reserva.lotada));
+  const lotada = oferta.status === 'Ativa' && reserva.lotada;
+
+  avisoCancelada.hidden = estado !== 'cancelada';
+  avisoLotada.hidden = !lotada;
+  botaoBuscarOutraCarona.hidden = !(estado === 'cancelada' || lotada);
 }
 
 function criarSolicitacao() {
