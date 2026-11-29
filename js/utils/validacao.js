@@ -41,6 +41,8 @@ function validarOferta(dadosOferta) {
 
   if (!String(dadosOferta.pontoEncontro || '').trim()) {
     erros.push({ campo: 'pontoEncontro', mensagem: 'Informe o ponto aproximado de encontro.' });
+  } else if (pareceEnderecoCompleto(dadosOferta.pontoEncontro)) {
+    erros.push({ campo: 'pontoEncontro', mensagem: 'Use um local público, sem número de casa, apartamento ou CEP.' });
   }
 
   if (!dadosOferta.dias || (Array.isArray(dadosOferta.dias) && dadosOferta.dias.length === 0)) {

@@ -30,7 +30,6 @@ function obterPaginaAtual() {
     'editar-conta.html': 'conta',
     'editar-oferta.html': 'ofertas',
     'solicitacoes-recebidas.html': 'ofertas',
-    'resultados.html': 'inicio',
     'pesquisa.html': 'inicio',
     'detalhe.html': 'inicio'
   };

@@ -31,6 +31,10 @@ function montarDadosOferta(dadosOferta) {
     throw new Error('A quantidade de vagas deve ser maior que zero.');
   }
 
+  if (pareceEnderecoCompleto(dadosOferta.pontoEncontro)) {
+    throw new Error('Use um local público, sem número de casa, apartamento ou CEP.');
+  }
+
   return {
     sentido,
     regiao: dadosOferta.regiao,

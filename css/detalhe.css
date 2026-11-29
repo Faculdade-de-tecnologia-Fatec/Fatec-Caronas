@@ -346,6 +346,23 @@
 .aviso--lotada {
   color: var(--cor-texto-secundario);
 }
+.detalhe-motorista_contato {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--cor-sucesso-clara);
+  color: var(--cor-sucesso);
+}
+.detalhe-motorista_contato span {
+  font-size: 12px;
+}
+.detalhe-motorista_contato strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
 .aviso--enviada {
   color: var(--cor-sucesso);
   background: var(--cor-sucesso-clara);
