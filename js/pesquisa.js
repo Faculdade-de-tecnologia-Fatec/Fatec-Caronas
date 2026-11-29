@@ -197,9 +197,13 @@ function atualizarResumoBusca(filtros) {
   const sentido = filtros.sentido || 'Ida';
   const regiao = filtros.regiao;
 
-  resumoRota.textContent = sentido === 'Volta'
-    ? `FATEC → ${regiao || 'Todas as regiões'}`
-    : `${regiao || 'Todas as regiões'} → FATEC`;
+  const lugar = regiao || 'Todas as regiões';
+  const rotas = {
+    'Volta': `FATEC → ${lugar}`,
+    'Ida e volta': `${lugar} ↔ FATEC`
+  };
+
+  resumoRota.textContent = rotas[sentido] || `${lugar} → FATEC`;
 
   const detalhes = [];
   detalhes.push(filtros.dia || 'Todos os dias');

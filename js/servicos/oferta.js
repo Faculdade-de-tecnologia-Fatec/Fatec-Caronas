@@ -176,10 +176,16 @@ function horarioEmMinutos(horario) {
   return horas * 60 + minutos;
 }
 
+function horarioDeReferencia(oferta, sentido) {
+  if (sentido === 'Volta' || !temIda(oferta)) return oferta.horarioVolta;
+
+  return oferta.horarioIda;
+}
+
 function buscarCaronas(filtros = {}) {
   const { sentido, regiao, dia, horario, vagas, raExcluido } = filtros;
   const minutosBusca = horario ? horarioEmMinutos(horario) : null;
-  const distancia = oferta => Math.abs(horarioEmMinutos(obterHorario(oferta, sentido)) - minutosBusca);
+  const distancia = oferta => Math.abs(horarioEmMinutos(horarioDeReferencia(oferta, sentido)) - minutosBusca);
 
   const caronas = dados.ofertas.filter(oferta => {
     const vagasLivres = Math.max(0, ...proximasDatasDaOferta(oferta, 8).map(data => calcularVagasLivres(oferta.id, data)));
