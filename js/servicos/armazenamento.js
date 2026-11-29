@@ -28,4 +28,9 @@ function carregar() {
   return dados;
 }
 
+function restaurarDadosIniciais() {
+  dados = criarDadosIniciais();
+  salvar();
+}
+
 dados = carregar();

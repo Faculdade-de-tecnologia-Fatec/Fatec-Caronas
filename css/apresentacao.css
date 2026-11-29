@@ -1,0 +1,308 @@
+.apresentacao-topo_acao {
+  margin-left: auto;
+  border-radius: var(--raio-pill);
+}
+
+.apresentacao-abertura {
+  max-width: 760px;
+  margin-bottom: var(--espacamento-xl);
+}
+
+.apresentacao-abertura_contexto {
+  margin-bottom: 12px;
+  color: var(--cor-texto-secundario);
+  font-size: var(--texto-legenda);
+  font-weight: 600;
+}
+
+.apresentacao-abertura h1 {
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.apresentacao-abertura_texto {
+  margin-top: var(--espacamento-m);
+  color: var(--cor-texto-secundario);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.apresentacao-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--espacamento-l);
+  align-items: start;
+}
+
+.apresentacao-principal,
+.apresentacao-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-m);
+}
+
+.apresentacao-principal .cartao + .cartao,
+.apresentacao-lateral .cartao + .cartao {
+  margin-top: 0;
+}
+
+.apresentacao h2 {
+  font-size: var(--texto-titulo-3);
+}
+
+.apresentacao-secao_cabecalho {
+  margin-bottom: 20px;
+}
+
+.apresentacao-secao_cabecalho p {
+  margin-top: 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.apresentacao-alunos {
+  list-style: none;
+}
+
+.apresentacao-aluno {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-m);
+  padding: var(--espacamento-m) 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.apresentacao-aluno:last-child {
+  padding-bottom: 0;
+}
+
+.apresentacao-aluno_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.apresentacao-aluno_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.apresentacao-aluno_info strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.apresentacao-aluno_info strong .chip {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+.apresentacao-aluno_info span {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+}
+
+.apresentacao-aluno_info p {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.apresentacao-aluno .botao {
+  flex: none;
+  border-radius: var(--raio-pill);
+}
+
+.apresentacao-roteiro {
+  list-style: none;
+  counter-reset: passo;
+}
+
+.apresentacao-roteiro li {
+  counter-increment: passo;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.apresentacao-roteiro li:last-child {
+  padding-bottom: 0;
+}
+
+.apresentacao-roteiro li::before {
+  content: counter(passo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.apresentacao-roteiro p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.apresentacao-roteiro_acao {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  color: var(--cor-primaria);
+  font-family: inherit;
+  font-size: var(--texto-legenda);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.apresentacao-roteiro_acao:hover {
+  text-decoration: underline;
+}
+
+.apresentacao-roteiro_aviso {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+}
+
+.apresentacao-grupo,
+.apresentacao-links,
+.apresentacao-telas_grupo ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.apresentacao-grupo li,
+.apresentacao-links li,
+.apresentacao-telas_grupo li {
+  padding: 6px 0;
+  font-size: 14px;
+}
+
+.apresentacao-links a,
+.apresentacao-telas_grupo a {
+  font-weight: 600;
+}
+
+.apresentacao-links a:hover,
+.apresentacao-telas_grupo a:hover {
+  text-decoration: underline;
+}
+
+.apresentacao-telas_aviso {
+  margin-top: 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.apresentacao-telas_grupo {
+  margin-top: var(--espacamento-m);
+}
+
+.apresentacao-telas_grupo h3 {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.apresentacao-telas_grupo ul {
+  margin-top: 4px;
+}
+
+.apresentacao-restaurar p {
+  margin: 6px 0 var(--espacamento-m);
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.apresentacao-restaurar .botao {
+  border-radius: var(--raio-pill);
+}
+
+.apresentacao-restaurar_status:empty {
+  display: none;
+}
+
+.apresentacao-restaurar .apresentacao-restaurar_status {
+  margin: 12px 0 0;
+  color: var(--cor-sucesso);
+  font-weight: 600;
+}
+
+.apresentacao-vazio {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+.apresentacao button:focus-visible,
+.apresentacao a:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .apresentacao-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .apresentacao-abertura h1 {
+    font-size: 26px;
+  }
+
+  .apresentacao-abertura_texto {
+    font-size: 15px;
+  }
+
+  .apresentacao-aluno {
+    flex-wrap: wrap;
+  }
+
+  .apresentacao-aluno .botao {
+    width: 100%;
+  }
+
+  .apresentacao-roteiro li {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+
+  .apresentacao-roteiro_acao {
+    grid-column: 2;
+    justify-self: start;
+    padding-top: 0;
+  }
+
+  .cabecalho_nome {
+    font-size: 17px;
+  }
+
+  .apresentacao-topo_acao {
+    padding: 0 16px;
+  }
+}
